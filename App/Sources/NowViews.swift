@@ -44,6 +44,7 @@ struct OnScreenView: View {
                     Spacer()
                     Button { shown = cur + 1 } label: { Image(systemName: "chevron.right") }.disabled(cur >= now).buttonStyle(.bordered)
                 }
+                OnScreenStrip(index: cur, heading: "Faces, most seen first")
                 Text("\(people.count) people. The ones you have seen most come first.").font(.footnote).foregroundStyle(Theme.soft)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250), spacing: 10)], spacing: 10) {
                     ForEach(people) { c in

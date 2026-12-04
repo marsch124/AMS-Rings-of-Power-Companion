@@ -1,4 +1,4 @@
-# AMS Rings of Power Companion — specification (0.7)
+# AMS Rings of Power Companion — specification (0.8)
 
 Unofficial fan companion for *The Lord of the Rings: The Rings of Power* (seasons 1–3). iPad mini first (sidebar + large detail), also iPhone and split view next to a video. One iOS target, SwiftUI, iOS 17+. Public repository: nothing private in it.
 
@@ -69,6 +69,13 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Journey: `Data/journeys.json` (13 characters; steps = episode + place taken ONLY from the scene files, never invented). `Library.journey(of:upTo:)` cuts at the episode he is at. `RouteLayer` draws a gold dotted line (quad curves), animated trim 2.2 s, a ring on the last stop. Menu chip `journeyMenu`. Data test: ids exist and the cut works.
 - Official map: not an overlay. The only full map on the fan wiki (File:Amazon_Prime_Middle-earth.png) sits behind a Cloudflare check that refuses non-browser downloads, so a link-only layer cannot be fetched by the app and pins cannot be aligned. The chip `officialMap` opens the file page in the browser.
 - Tests: V07Tests (journeys valid and cut at the stop; NextToWatch rule). Not tried: real iPad/Mac, two-device iCloud sync.
+
+## 0.8 Story so far, house on the map, who is on screen
+- Story so far (Episodes, directly under `NextToWatchCard`, card id `storySoFar`): one line per watched episode, "S1 · E3 Title — first sentence of that episode's summary", in story order, newest last. Episodes strictly BEFORE the Next to watch episode only (a part-way stop leaves that episode out, so no spoiler). Words come only from the `summary` in Data/episodes.json; nothing invented. Shows the last 3; button "Show all N episodes" / "Show fewer" toggles. Hidden when nothing is watched. Respects the spoiler setting (never past the chosen episode).
+- House on the map: on a house's page (Families) the `Crest` is a button with the caption "Show on map". It opens Map with that house selected: the house's places are drawn full size with a gold ring, all other pins dimmed. Places = the places listed on the house's people. Only reached places are used (met places up to the stop mark / chosen episode), also when the fog switch is off. Without a progress point a note says the app does not know where he is. Chip "<family name> ✕" in the map's bottom bar names the house; tapping it clears the selection.
+- Who is on screen now strip: row of round faces, most-seen first, at most 12, small ×N (episodes so far, same meaning as ×N in On screen now) under each; at the top of Episodes and of On screen now. Follows the stop mark / chosen episode. Tap a face to open the person. Hidden until a progress point exists.
+- Signs: gold ring on a pin = place of the chosen house; dimmed pin = not part of it; ×N under a face = in N episodes so far; "Show on map" = crest button.
+- Guide: What's new 0.8; How it works lines of episodes, map, now, families; three new lines in Signs in this app.
 
 ## Colours (one meaning each)
 Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.

@@ -10,10 +10,12 @@ enum Guide {
             "Other names work too, and so does the actor's name.",
             "Tap an answer to open its card."], points: [CGPoint(x: 0.5, y: 0.11), CGPoint(x: 0.62, y: 0.32), CGPoint(x: 0.95, y: 0.25)]),
         GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
+            "Round faces at the top show who is on screen now; tap one to open the person.",
             "Next to watch opens where you stopped, or at the next episode.",
+            "Story so far recaps, in one sentence each, the episodes you have watched.",
             "I stopped at shows your mark; Change moves it.",
             "Every season is a banner, with its episodes below.",
-            "Open an episode for its recap, who is in it and where it happens."], points: [CGPoint(x: 0.14, y: 0.16), CGPoint(x: 0.5, y: 0.34), CGPoint(x: 0.5, y: 0.46), CGPoint(x: 0.26, y: 0.62)]),
+            "Open an episode for its recap, who is in it and where it happens."], points: [CGPoint(x: 0.3, y: 0.2), CGPoint(x: 0.5, y: 0.33), CGPoint(x: 0.5, y: 0.51), CGPoint(x: 0.5, y: 0.66), CGPoint(x: 0.5, y: 0.8), CGPoint(x: 0.26, y: 0.97)]),
         GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
             "The round badge colour shows the people: Elf, Dwarf, Harfoot, Human, Orc.",
             "The buttons at the top show one people only.",
@@ -22,8 +24,9 @@ enum Guide {
             "The map is drawn on leather; the round buttons zoom it, drag to move.",
             "Tap a pin and the map flies to it; open it to read what happened there.",
             "Fog of the unseen keeps places you have not reached dark.",
+            "A house chip shows which house is on; its places have a gold ring, the others fade. Tap the chip to clear it.",
             "Journey draws a character's route as a gold dotted line, up to where you are.",
-            "Fly to episode jumps to an episode's place. Official map opens the series' own map in your browser."], points: [CGPoint(x: 0.95, y: 0.34), CGPoint(x: 0.33, y: 0.45), CGPoint(x: 0.12, y: 0.96), CGPoint(x: 0.32, y: 0.55), CGPoint(x: 0.52, y: 0.96)]),
+            "Fly to episode jumps to an episode's place. Official map opens the series' own map in your browser."], points: [CGPoint(x: 0.95, y: 0.34), CGPoint(x: 0.52, y: 0.41), CGPoint(x: 0.12, y: 0.963), CGPoint(x: 0.34, y: 0.963), CGPoint(x: 0.5, y: 0.963), CGPoint(x: 0.64, y: 0.963)]),
         GuideSection(id: "mine", title: "My notes", symbol: "pencil.and.list.clipboard", tint: Theme.rose, lines: [
             "The banner is a scroll and quill; with no notes yet, a picture invites you to write the first.",
             "I stopped at: mark the episode and time where you paused.",
@@ -34,13 +37,14 @@ enum Guide {
             "Choose the episode you are up to, or follow your “I stopped at” mark.",
             "Later people, places, scenes and search results stay hidden, and twists sit behind Show spoiler."], points: [CGPoint(x: 0.72, y: 0.37), CGPoint(x: 0.42, y: 0.416), CGPoint(x: 0.46, y: 0.497)]),
         GuideSection(id: "now", title: "On screen now", symbol: "play.rectangle", tint: Theme.blue, lines: [
-            "Shows the episode you are up to; the arrows step to the episode before.",
-            "Who is in it, most-seen first; ×8 means they were in eight episodes so far.",
-            "Where it happens lists the places of the episode."], points: [CGPoint(x: 0.14, y: 0.153), CGPoint(x: 0.52, y: 0.242), CGPoint(x: 0.34, y: 0.805)]),
+            "The arrows step to the episode before.",
+            "Faces on top show who is on screen now, most-seen first; tap one to open the person.",
+            "Below, the same people as cards; ×8 means they were in eight episodes so far.",
+            "Where it happens lists the places of the episode."], points: [CGPoint(x: 0.06, y: 0.153), CGPoint(x: 0.5, y: 0.215), CGPoint(x: 0.52, y: 0.45), CGPoint(x: 0.34, y: 0.915)]),
         GuideSection(id: "families", title: "Families", symbol: "person.3.sequence", tint: Theme.violet, lines: [
-            "One card for each house, with its crest: the colour and mark of its people.",
+            "One card for each house; on its page the crest is a Show on map button.",
             "Tap one to open its family tree: a row for each generation, a line for each link.",
-            "A solid line is family; a dashed line is a friend or ally. Tap a face to open the person."], points: [CGPoint(x: 0.06, y: 0.16), CGPoint(x: 0.45, y: 0.45), CGPoint(x: 0.17, y: 0.39)]),
+            "A solid line is family; a dashed line is a friend or ally. Tap a face to open the person."], points: [CGPoint(x: 0.07, y: 0.19), CGPoint(x: 0.5, y: 0.4), CGPoint(x: 0.13, y: 0.47)]),
         GuideSection(id: "quiz", title: "Quiz", symbol: "questionmark.circle", tint: Theme.amber, lines: [
             "The banner is a piece of the map. Choose how far you have watched, so nothing is spoiled.",
             "Tick the topics you want questions on.",
@@ -60,10 +64,24 @@ enum Guide {
             "A photo has a small coloured badge: the people the character belongs to (leaf Elf, hammer Dwarf, crown Men, walker Harfoot).",
             "A shield = a house; its colour and mark are those of its people. A gold roman numeral beside a family tree row = the generation.",
             "On the map, a dark fog = a place you have not reached yet. A gold dotted line = a character's route; the ring is where they are now.",
+            "A gold ring on a map pin = a place of the house you chose with Show on map; a dimmed pin = not part of that house.",
+            "Show on map under a crest = the crest is a button; it opens the map with that house's places lit. The House chip with a cross in the map's bottom bar clears it.",
+            "×N under a round face = in N episodes so far; it means the same as ×N in On screen now.",
             "A round letter A, B, C or D in the quiz = the answer choice.",
             "Place pictures are old paintings chosen for the mood; they are not pictures from the series."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.8", date: "4 Dec 2026", items: [
+            "New: Story so far, a card on Episodes right under Next to watch. It lists one sentence for each episode you have watched, in story order, newest last, like S1 · E3 Title and then the first sentence of its recap. It shows the last 3; Show all N episodes opens the rest and Show fewer closes them again.",
+            "New: Story so far stops before the episode you are about to watch. If you stopped part-way in an episode, that episode is not in the list, so nothing is spoiled. The words are only the recaps already in the app; nothing is made up.",
+            "New: Story so far is hidden until you have watched something, and it never goes past the episode chosen in the spoiler setting.",
+            "New: House on the map. On a house's page the crest is now a button with the words Show on map under it. It opens the Map with that house's places ringed in gold at full size, and every other pin dimmed.",
+            "New: only places you have reached are used (up to your stop mark or chosen episode), even when Fog of the unseen is off. If you have not told the app where you are, a note says so. The places come from the places of the house's people.",
+            "New: a chip with the house name and a cross sits in the map's bottom bar and shows which house is on. Tap it to clear it.",
+            "New: Who is on screen now, a row of round faces at the top of Episodes and at the top of On screen now. The most-seen come first, up to 12, with a small ×N under each face for the number of episodes so far. It follows your stop mark or chosen episode. Tap a face to open the person.",
+            "New: the faces row stays hidden until you have told the app where you are.",
+            "Changed: the Families crest is now tappable on a house's page. Everything else about Families is as in 0.7.",
+            "Changed: How it works (Episodes, Map, On screen now, Families) and Signs in this app tell about the new parts."]),
         WhatsNewEntry(id: "0.7", date: "4 Dec 2026", items: [
             "New: Families are real family trees. Each person sits in a row for their generation (I, II, III) and a line joins every link: a solid line for family, a dashed line for friends and allies, with the link written on it. Tap a face to open the person. The old list is kept under All connections as a list.",
             "New: every house has a crest, a shield in the colour of its people (blue Elves, copper Dwarves, rose Men, green Harfoots) with their mark on it. It shows in the list and on the family page.",

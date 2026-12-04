@@ -43,6 +43,11 @@ final class AppModel: ObservableObject {
     @Published var bookmark: Bookmark?
     @Published var progress = SpoilerSetting()
     @Published var guesses: [Guess] = []
+    /// The house whose places the map highlights (set from a house page).
+    @Published var houseOnMap: String?
+    /// Counts every "Show on map" tap, so the tab switches even when the same house is chosen again.
+    @Published var mapRequest = 0
+    func showOnMap(_ f: Family) { houseOnMap = f.id; mapRequest += 1 }
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
         Pics.pickEpisodePlaces(lib.episodes)
@@ -222,6 +227,7 @@ struct RootView: View {
         .environment(\.ropNamespace, zoomNS)
         .background { ShortcutKeys(area: $area) }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .onChange(of: model.mapRequest) { _, _ in area = .map }
     }
 }
 

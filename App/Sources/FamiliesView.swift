@@ -30,7 +30,12 @@ struct FamilyDetail: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 12) { Crest(family: family, size: 54); Text(family.intro).foregroundStyle(Theme.ink) }
+                HStack(spacing: 12) {
+                    Button { model.showOnMap(family) } label: {
+                        VStack(spacing: 3) { Crest(family: family, size: 54); Text("Show on map").font(.caption2.weight(.semibold)).foregroundStyle(Theme.forest) }.frame(minWidth: 64, minHeight: 44)
+                    }.buttonStyle(.plain).accessibilityLabel("Show \(family.name) on the map").accessibilityIdentifier("crest-\(family.id)")
+                    Text(family.intro).foregroundStyle(Theme.ink)
+                }
                 SpoilerBox(text: family.spoiler)
                 FamilyTree(family: family)
                 let links = family.links.filter { model.character($0.from) != nil && model.character($0.to) != nil }

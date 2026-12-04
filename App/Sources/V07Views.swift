@@ -240,15 +240,8 @@ struct RuneBadge: View {
 /// The first card of Episodes: opens at his stop mark, or the next episode.
 struct NextToWatchCard: View {
     @EnvironmentObject var model: AppModel
-    /// His stop mark, unless he chose an "up to" episode that differs from it: then that episode counts as the mark.
-    var markForCard: Bookmark? {
-        if let i = model.nowIndex, model.lib.episodes.indices.contains(i), model.bookmark?.episodeID != model.lib.episodes[i].id {
-            return Bookmark(episodeID: model.lib.episodes[i].id, seconds: 0, savedAt: Date(), device: "")
-        }
-        return model.bookmark
-    }
     var body: some View {
-        if let n = NextToWatch.pick(episodes: model.lib.episodes, bookmark: markForCard, visible: { model.isVisible(episode: $0) }), let e = model.episode(n.episodeID) {
+        if let n = model.nextToWatch, let e = model.episode(n.episodeID) {
             let line = n.seconds.map { "Continue at \(Clock.format($0))" } ?? (n.started ? "Up next" : "Start the story here")
             NavigationLink(value: Route.episode(e.id)) {
                 ZStack(alignment: .bottomLeading) {

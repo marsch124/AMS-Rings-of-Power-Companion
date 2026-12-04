@@ -21,7 +21,9 @@ struct MapScreen: View {
     /// With the fog on, places he has not reached yet stay dark: no pin, no name.
     var fogOn: Bool { fog && model.nowIndex != nil }
     var reached: Set<String> { Set(model.metPlaces.map(\.id)) }
-    var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) && (!fogOn || reached.contains($0.id)) } }
+    var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) && (!fogOn || reached.contains($0.id) || housePins.contains($0.id)) } }
+    var house: Family? { model.houseOnMap.flatMap { id in model.lib.families.first { $0.id == id } } }
+    var housePins: Set<String> { house.map { model.housePlaceIDs($0) } ?? [] }
     var journeyChars: [Character] { model.lib.journeys.compactMap { j in model.character(j.character) }.sorted { $0.name < $1.name } }
     func routeStops() -> [Place] {
         guard let c = journeyChar else { return [] }
@@ -47,6 +49,13 @@ struct MapScreen: View {
                 if model.nowIndex != nil {
                     Button { withAnimation(.easeInOut(duration: 0.4)) { fog.toggle() } } label: { Chip(text: "Fog of the unseen", symbol: fog ? "cloud.fog.fill" : "cloud.fog", tint: fog ? Theme.indigo : Theme.soft) }
                         .buttonStyle(.plain).accessibilityIdentifier("fogToggle").accessibilityValue(fog ? "On" : "Off")
+                }
+                if let h = house {
+                    Button { withAnimation(.easeInOut(duration: 0.3)) { model.houseOnMap = nil } } label: { Chip(text: "\(h.name) ✕", symbol: "shield.fill", tint: Theme.gold) }
+                        .buttonStyle(.plain).accessibilityIdentifier("houseChip").accessibilityLabel("Showing \(h.name). Tap to clear.")
+                }
+                if house != nil && housePins.isEmpty {
+                    Chip(text: model.nowIndex == nil ? "Tell me where you are to see its places" : "No places reached yet", symbol: "info.circle", tint: Theme.soft)
                 }
                 if !journeyChars.isEmpty {
                     Menu {
@@ -117,13 +126,15 @@ struct MapScreen: View {
                         .onTapGesture(count: 2) { if zoom > 1.01 { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } } else { zoomBy(2.2, w, h) } }
                     if fogOn { FogLayer(places: model.metPlaces.filter { $0.id != "middle-earth" }, w: w, h: h).allowsHitTesting(false).transition(.opacity) }
                     if journeyChar != nil { RouteLayer(stops: routeStops(), w: w, h: h, zoom: zoom, draw: routeDraw).allowsHitTesting(false) }
-                    ForEach(visible.filter { selected == $0.id || zoom >= 1.6 || !kinds.isEmpty || !["Region", "Realm"].contains($0.kind) }) { p in
+                    ForEach(visible.filter { selected == $0.id || zoom >= 1.6 || !kinds.isEmpty || housePins.contains($0.id) || !["Region", "Realm"].contains($0.kind) }) { p in
                         let big = selected == p.id
+                        let inHouse = housePins.contains(p.id), dim = house != nil && !housePins.isEmpty && !inHouse
                         VStack(spacing: 1) {
                             Image(systemName: Theme.symbol(forKind: p.kind)).font(.system(size: big ? 15 : 10, weight: .bold)).foregroundStyle(Color(light: 0xFFF6DC, dark: 0xFFF6DC))
                                 .frame(width: big ? 32 : 22, height: big ? 32 : 22)
                                 .background(RadialGradient(colors: [Theme.tint(forKind: p.kind), Theme.tint(forKind: p.kind).opacity(0.75)], center: .topLeading, startRadius: 1, endRadius: 30), in: Circle())
-                                .overlay(Circle().stroke(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: big ? 3 : 1.5))
+                                .overlay(Circle().stroke(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: big || inHouse ? 3 : 1.5))
+                                .overlay(Circle().stroke(Color.white.opacity(inHouse ? 0.9 : 0), lineWidth: 1).padding(-3))
                                 .shadow(color: .black.opacity(0.45), radius: 2, y: 1)
                             if big || zoom >= 1.5 {
                                 Text(p.name).font(.system(.caption2, design: .serif).weight(.semibold)).foregroundStyle(Color(light: 0x2B2014, dark: 0x2B2014))
@@ -131,10 +142,10 @@ struct MapScreen: View {
                             }
                         }
                         .frame(minWidth: zoom >= 2 ? 44 : 30, minHeight: zoom >= 2 ? 44 : 30)
-                        .scaleEffect(1 / zoom).contentShape(Rectangle())
+                        .opacity(dim ? 0.3 : 1).scaleEffect(1 / zoom).contentShape(Rectangle())
                         .position(x: p.x / 1000 * w, y: p.y / 700 * h)
                         .onTapGesture { fly(to: p, w, h) }
-                        .accessibilityElement(children: .ignore).accessibilityLabel("\(p.name), \(p.kind)").accessibilityAddTraits(.isButton)
+                        .accessibilityElement(children: .ignore).accessibilityLabel("\(p.name), \(p.kind)").accessibilityValue(inHouse ? "Place of \(house?.name ?? "the house")" : "").accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("pin-\(p.id)")
                     }
                 }

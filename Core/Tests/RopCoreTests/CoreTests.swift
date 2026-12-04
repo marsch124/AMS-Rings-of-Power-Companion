@@ -78,3 +78,34 @@ final class QuizTests: XCTestCase {
         }
     }
 }
+
+final class V08Tests: XCTestCase {
+    var dir: URL { URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data") }
+    func testStorySoFarUsesOnlyEpisodesBeforeTheNextOne() {
+        let lib = Library.load(directory: dir)
+        XCTAssertEqual(lib.storySoFar(before: 0), [])
+        let r = lib.storySoFar(before: 3)
+        XCTAssertEqual(r.map(\.id), lib.episodes.prefix(3).map(\.id))
+        XCTAssertTrue(lib.episodes[0].summary.hasPrefix(String(r[0].sentence.dropLast())))
+        XCTAssertFalse(r.contains { $0.id == lib.episodes[3].id })
+    }
+    func testHousePlacesRespectWhatHeHasReached() {
+        let lib = Library.load(directory: dir)
+        let f = lib.families[0], people = Set(f.gens.flatMap { $0 })
+        let all = lib.housePlaces(f, knownPeople: people, reachedPlaces: Set(lib.places.map(\.id)), seenUpTo: 99)
+        XCTAssertFalse(all.isEmpty)
+        XCTAssertEqual(lib.housePlaces(f, knownPeople: people, reachedPlaces: [], seenUpTo: 99), [])
+        let one = Set([all.first!])
+        XCTAssertEqual(lib.housePlaces(f, knownPeople: people, reachedPlaces: one, seenUpTo: 99), one)
+        XCTAssertEqual(lib.housePlaces(f, knownPeople: [], reachedPlaces: Set(lib.places.map(\.id)), seenUpTo: 99), [])
+        XCTAssertEqual(lib.housePlaces(f, knownPeople: people, reachedPlaces: Set(lib.places.map(\.id)), seenUpTo: -1), [])
+        XCTAssertEqual(Library.firstSentence("Mt. Doom erupts. Then more."), "Mt. Doom erupts.")
+    }
+    func testOnScreenIsMostSeenFirst() {
+        let lib = Library.load(directory: dir)
+        let r = lib.onScreen(at: 3)
+        XCTAssertFalse(r.isEmpty)
+        XCTAssertEqual(r.map(\.seen), r.map(\.seen).sorted(by: >))
+        XCTAssertTrue(r.allSatisfy { lib.episodes[3].characters.contains($0.character.id) })
+    }
+}
