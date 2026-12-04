@@ -12,7 +12,8 @@ enum Guide {
         GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
             "Every season and episode, with a short recap.",
             "Open an episode to see who is in it and where it happens.",
-            "Tap any character or place to read about them."]),
+            "Tap any character or place to read about them.",
+            "Names in blue inside a text can be tapped too: Finrod, Sauron or Eregion open their card."]),
         GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
             "Every character with a drawn badge: its colour shows the people (Elf, Dwarf, Harfoot, Human, Orc).",
             "The buttons at the top show one people only.",
@@ -52,7 +53,8 @@ enum Guide {
             "Write your guess; the answer unlocks once you have watched past it.",
             "Then mark it Nailed it, Close or Missed."]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
-            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
+            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search, and names you can tap. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
+            "A name in blue inside a text = tap it to open that character or place. Names you have not met yet stay plain.",
             "A round badge with letters = a character; its colour shows the people they belong to.",
             "A round pin with a symbol on the map = a place; the symbol shows the kind (city, sea, mountains, forest, island, realm).",
             "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
@@ -61,6 +63,16 @@ enum Guide {
             "Place pictures are old paintings chosen for the mood; they are not pictures from the series."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.6", date: "4 Dec 2026", items: [
+            "New: names inside the texts are links. Tap Finrod, Sauron, Galadriel, Eregion or any other character or place to open its card; Back brings you to where you were.",
+            "Where: episode recaps and Things to notice, character and place texts, the spoiler texts, What happened here (the scene and what it led to), family introductions and How they are connected, and Predictions (setup, question, hints and answer).",
+            "The links are blue and not underlined, so the text stays calm to read.",
+            "Short names work too: Nori, Poppy, Bombadil, the Stranger. Accents do not matter (Numenor finds Númenor).",
+            "A name that belongs to two people, such as plain Durin, stays plain, so a link never opens the wrong card.",
+            "With Hide what I haven't watched yet on, names you have not met yet stay plain words, so a link never spoils.",
+            "A page does not link to itself: on Galadriel's page her own name stays plain.",
+            "Changed: a family now opens the same way as every other page.",
+            "Not linked: the quiz (a link could give the answer away) and your own notes (a tap there opens the note to edit)."]),
         WhatsNewEntry(id: "0.5", date: "4 Dec 2026", items: [
             "New: a painted map of the whole Second Age, from Valinor and Númenor in the west to Rhûn in the east and Harad in the south. It fills the screen, and you can drag and zoom it.",
             "New: every character shows their picture from the series, as they look on screen. The pictures come from the Rings of Power fan wiki and are kept on your iPad after the first time, so they also show without internet.",

@@ -16,7 +16,7 @@ struct QuizHome: View {
         return i
     }
     var body: some View {
-        NavigationStack {
+        RopStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Questions are made from what you have seen, so nothing is spoiled.").font(.subheadline).foregroundStyle(Theme.soft)

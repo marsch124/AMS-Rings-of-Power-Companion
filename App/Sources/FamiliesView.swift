@@ -5,9 +5,9 @@ struct FamiliesView: View {
     @EnvironmentObject var model: AppModel
     var shown: [Family] { model.lib.families.filter { model.isVisible(episode: $0.unlockAt) || $0.unlockAt.isEmpty } }
     var body: some View {
-        NavigationStack {
+        RopStack {
             List(shown) { f in
-                NavigationLink { FamilyDetail(family: f) } label: {
+                NavigationLink(value: Route.family(f.id)) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(f.name).font(.headline).foregroundStyle(Theme.violet)
                         Text(f.intro).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(2)
@@ -26,7 +26,7 @@ struct FamilyDetail: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(family.intro).foregroundStyle(Theme.ink)
+                LinkedText(family.intro).foregroundStyle(Theme.ink)
                 SpoilerBox(text: family.spoiler)
                 ForEach(Array(family.gens.enumerated()), id: \.offset) { i, g in
                     let people = g.compactMap { model.character($0) }
@@ -42,9 +42,9 @@ struct FamilyDetail: View {
                     Text("How they are connected").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
                     ForEach(links, id: \.self) { l in
                         HStack(spacing: 8) {
-                            Text(model.character(l.from)?.name ?? "").fontWeight(.semibold)
+                            LinkedText(model.character(l.from)?.name ?? "").fontWeight(.semibold)
                             Text(l.how).foregroundStyle(Theme.violet)
-                            Text(model.character(l.to)?.name ?? "").fontWeight(.semibold)
+                            LinkedText(model.character(l.to)?.name ?? "").fontWeight(.semibold)
                             Spacer()
                         }.font(.subheadline).foregroundStyle(Theme.ink).padding(8).background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
                     }
@@ -52,5 +52,14 @@ struct FamilyDetail: View {
             }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
         }
         .background(Theme.paper).navigationTitle(family.name).navigationBarTitleDisplayMode(.large)
+    }
+}
+
+/// A family opened by its id (from a link), so the families list can use the same navigation as every other page.
+struct FamilyByID: View {
+    @EnvironmentObject var model: AppModel
+    let id: String
+    var body: some View {
+        if let f = model.lib.families.first(where: { $0.id == id }) { FamilyDetail(family: f) }
     }
 }

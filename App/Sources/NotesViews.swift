@@ -124,7 +124,7 @@ struct MyNotesView: View {
     @EnvironmentObject var model: AppModel
     @State private var adding = false
     var body: some View {
-        NavigationStack {
+        RopStack {
             List {
                 Section { BookmarkCard() }
                 Section {

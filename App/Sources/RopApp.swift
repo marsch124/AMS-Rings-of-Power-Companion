@@ -38,6 +38,8 @@ final class AppModel: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "deviceName") }
     }
     let lib: Library
+    /// Finds character and place names inside texts, to make them links (Links.swift).
+    let names: NameIndex
     private let store: NoteStore
     @Published var notes: [Note] = []
     @Published var bookmark: Bookmark?
@@ -45,6 +47,7 @@ final class AppModel: ObservableObject {
     @Published var guesses: [Guess] = []
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
+        names = NameIndex(lib)
         Pics.pickEpisodePlaces(lib.episodes)
         let demo = CommandLine.arguments.contains("-demo")
         store = NoteStore(backing: demo ? MemoryBacking() : CloudBacking())
@@ -124,7 +127,7 @@ final class CloudBacking: KeyValueBacking {
     }
 }
 
-enum Route: Hashable { case character(String), place(String), episode(String) }
+enum Route: Hashable { case character(String), place(String), episode(String), family(String) }
 
 enum Area: String, CaseIterable, Identifiable {
     case search = "Search", whoWas = "Who was that?", now = "On screen now"
@@ -198,13 +201,14 @@ struct RootView: View {
 }
 
 extension View {
-    /// Every screen can open a character, a place or an episode.
+    /// Every screen can open a character, a place, an episode or a family.
     func ropDestinations() -> some View {
         navigationDestination(for: Route.self) { r in
             switch r {
             case .character(let id): CharacterDetail(id: id)
             case .place(let id): PlaceDetail(id: id)
             case .episode(let id): EpisodeDetail(id: id)
+            case .family(let id): FamilyByID(id: id)
             }
         }
     }

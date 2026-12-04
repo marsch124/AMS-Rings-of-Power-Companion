@@ -46,8 +46,15 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Pictures: Data/Pictures is a folder resource (chars/<id>.jpg, places/<id>.jpg). Character photos are free (CC/PD) photos of the actors from Wikimedia Commons; place pictures are public-domain paintings matched to the mood. Credits are in picture_credits_chars.json and picture_credits_places.json, shown in Settings › Picture credits. No stills or promo images from the series.
 - Look: HeroHeader (picture, dark fade, serif title, credit), EpisodeCard (place painting with the number and title), PersonCard (photo card with a people badge), season banners (S1 Númenor, S2 Eregion, S3 Mordor).
 
+## 0.6 name links
+- `RopCore/NameLinks.swift` — `NameIndex(lib)` finds character and place names in any text. Surfaces: each card's name, its other names (except "Nobody", "The Father", "Dark Lord"), the first and last word of a character's full name when only one card has it (Nori, Poppy, Bombadil; not Durin, not Brandyfoot, no roman numerals or apostrophes), a place name before " the " (Greenwood), and "the X" for every "The X". At least 3 letters; names with brackets skipped.
+- Matching: case-sensitive, accents ignored, whole words only (a hyphen counts as a word edge), longest name first, no overlaps. A surface two cards share at the same rank is never linked. If the longest name at a spot is not allowed, nothing shorter is tried there.
+- App (`Links.swift`): `AppModel.linked(text, except:)` makes an AttributedString with `rop://character/<id>` / `rop://place/<id>` links; allowed only when `model.character/place(id)` is visible (spoiler setting) and not the page's own card. `LinkedText` shows it with blue links (`.tint(Theme.blue)` + per-run foreground), no underline.
+- `RopStack` = NavigationStack with a path; its `openURL` turns a `rop://` link into a `Route` pushed on the path. All area screens use it (not the editor sheets or Settings). `Route.family(id)` added so Families uses value navigation too (`FamilyByID`).
+- Linked texts: episode summary + Things to notice; character who + spoiler; place who + spoiler; scene what + result; family intro + the names in How they are connected; prediction setup, question, hints, answer. Not linked: quiz, notes, text inside tappable cards/rows.
+
 ## Colours (one meaning each)
-Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
+Gold episodes · violet characters · green places/map · blue search and tappable names · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
 
 ## Build / tests
-`xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.
+`xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes, name links). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.

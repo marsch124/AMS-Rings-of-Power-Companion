@@ -126,11 +126,13 @@ struct Chip: View {
 /// The Reveal button: later twists stay hidden until tapped.
 struct SpoilerBox: View {
     let text: String
+    /// The page's own card, which stays a plain word inside the spoiler text.
+    var except: Route? = nil
     @State private var shown = false
     var body: some View {
         if !text.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                if shown { Text(text).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading) }
+                if shown { LinkedText(text, except: except).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading) }
                 Button { withAnimation { shown.toggle() } } label: {
                     Label(shown ? "Hide spoiler" : "Show spoiler", systemImage: shown ? "eye.slash" : "eye")
                 }.font(.subheadline.weight(.semibold)).foregroundStyle(Theme.rust).accessibilityIdentifier("spoilerButton")

@@ -18,7 +18,7 @@ struct OnScreenView: View {
     @EnvironmentObject var model: AppModel
     @State private var shown: Int?
     var body: some View {
-        NavigationStack {
+        RopStack {
             Group {
                 if let now = model.nowIndex {
                     let cur = min(shown ?? now, now)

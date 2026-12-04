@@ -7,7 +7,7 @@ struct CharactersView: View {
     var peoples: [String] { ["All"] + Array(Set(model.characters.map(\.people))).sorted() }
     var shown: [Character] { model.characters.filter { filter == "All" || $0.people == filter } }
     var body: some View {
-        NavigationStack {
+        RopStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -50,8 +50,8 @@ struct CharacterDetail: View {
                         }.accessibilityElement(children: .combine)
                     }
                     if !c.aka.isEmpty { Text("Also called: " + c.aka.joined(separator: ", ")).font(.subheadline).foregroundStyle(Theme.soft) }
-                    Text(c.who).font(.body).foregroundStyle(Theme.ink)
-                    SpoilerBox(text: c.spoiler)
+                    LinkedText(c.who, except: .character(c.id)).font(.body).foregroundStyle(Theme.ink)
+                    SpoilerBox(text: c.spoiler, except: .character(c.id))
                     if !c.relations.isEmpty {
                         Text("Connected to").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {

@@ -53,3 +53,20 @@ final class QuizTests: XCTestCase {
         }
     }
 }
+
+final class NameLinkTests: XCTestCase {
+    func testNamesInTextBecomeLinks() {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data")
+        let names = NameIndex(Library.load(directory: dir))
+        func ids(_ s: String, allow: (NameIndex.Kind, String) -> Bool = { _, _ in true }) -> [String] { names.matches(in: s, allow: allow).map(\.id) }
+        let s = "Finrod dies hunting Sauron; Galadriel takes up the search"
+        XCTAssertEqual(ids(s), ["finrod", "sauron", "galadriel"])
+        XCTAssertEqual(names.matches(in: s).map { String(s[$0.range]) }, ["Finrod", "Sauron", "Galadriel"])
+        XCTAssertEqual(ids("Nori finds the man in the crater (the Stranger)"), ["nori", "the-stranger"])
+        XCTAssertEqual(ids("Theo finds a broken sword marked with Sauron's sign"), ["theo", "sauron"])
+        XCTAssertEqual(ids("Durin IV and his father King Durin argue; Durin leaves"), ["durin-iv", "durin-iii"])   // bare "Durin" is two people: plain
+        XCTAssertEqual(ids("Elendil sails from Numenor to the Southlands"), ["elendil", "numenor", "southlands"])   // accents ignored
+        XCTAssertEqual(ids("Nobody knows. Theodore is not Theo."), ["theo"])   // whole words only, ordinary words stay plain
+        XCTAssertEqual(ids("Galadriel meets Sauron", allow: { $1 != "sauron" }), ["galadriel"])   // hidden by the spoiler setting
+    }
+}

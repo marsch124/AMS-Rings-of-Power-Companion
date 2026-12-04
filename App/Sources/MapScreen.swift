@@ -15,7 +15,7 @@ struct MapScreen: View {
     var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) } }
 
     var body: some View {
-        NavigationStack {
+        RopStack {
             VStack(spacing: 8) {
                 Picker("View", selection: $mode) { Text("Map").tag("Map"); Text("List").tag("List") }.pickerStyle(.segmented).padding(.horizontal)
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -116,8 +116,8 @@ struct PlaceDetail: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HeroHeader(key: "places/\(p.id)", image: Pics.place(p.id), title: p.name, subtitle: p.kind, credit: Credits.forFile("places/\(p.id).jpg"), height: 300)
                     FlowChips { Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); if let r = model.place(p.region) { NavigationLink(value: Route.place(r.id)) { Chip(text: "In \(r.name)", tint: Theme.forest) }.buttonStyle(.plain) } }
-                    Text(p.who).font(.body).foregroundStyle(Theme.ink)
-                    SpoilerBox(text: p.spoiler)
+                    LinkedText(p.who, except: .place(p.id)).font(.body).foregroundStyle(Theme.ink)
+                    SpoilerBox(text: p.spoiler, except: .place(p.id))
                     let inside = model.places.filter { $0.region == p.id }
                     if !inside.isEmpty {
                         Text("Inside it").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
@@ -162,12 +162,12 @@ struct PlaceEvents: View {
                             Spacer()
                             Button { noteFor = ev } label: { Label("My note", systemImage: "pencil") }.font(.footnote).buttonStyle(.bordered).tint(Theme.rose)
                         }
-                        Text(ev.what).foregroundStyle(Theme.ink)
+                        LinkedText(ev.what, except: .place(placeID)).foregroundStyle(Theme.ink)
                         let people = ev.who.compactMap { model.character($0) }
                         if !people.isEmpty {
                             FlowChips { ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { Chip(text: c.name, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)) }.buttonStyle(.plain) } }
                         }
-                        if !ev.result.isEmpty { Label(ev.result, systemImage: "arrow.right").font(.subheadline).foregroundStyle(Theme.soft).labelStyle(.titleAndIcon) }
+                        if !ev.result.isEmpty { Label { LinkedText(ev.result, except: .place(placeID)) } icon: { Image(systemName: "arrow.right") }.font(.subheadline).foregroundStyle(Theme.soft).labelStyle(.titleAndIcon) }
                     }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
                 }
             }

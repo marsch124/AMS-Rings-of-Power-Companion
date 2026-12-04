@@ -9,7 +9,7 @@ struct SearchView: View {
     var hits: [Search.Hit] { Search.run(q, in: metOnly ? Library(characters: model.metCharacters, places: model.metPlaces, episodes: []) : Library(characters: model.characters, places: model.places, episodes: model.episodes)) }
 
     var body: some View {
-        NavigationStack {
+        RopStack {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Theme.blue)

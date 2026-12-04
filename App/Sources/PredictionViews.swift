@@ -6,7 +6,7 @@ struct PredictionsView: View {
     @EnvironmentObject var model: AppModel
     func idx(_ id: String) -> Int { model.index(of: id) ?? Int.max }
     var body: some View {
-        NavigationStack {
+        RopStack {
             Group {
                 if let now = model.nowIndex {
                     let asked = model.lib.predictions.filter { idx($0.askAt) <= now }.sorted { (idx($0.askAt), $0.id) < (idx($1.askAt), $1.id) }
@@ -41,10 +41,10 @@ struct PredictionCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack { Chip(text: "After \(epName(p.askAt))", symbol: "clock", tint: Theme.indigo); Spacer() }
             Text(p.title).font(.headline).foregroundStyle(Theme.indigo)
-            Text(p.setup).font(.subheadline).foregroundStyle(Theme.ink)
-            Text(p.question).font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
+            LinkedText(p.setup).font(.subheadline).foregroundStyle(Theme.ink)
+            LinkedText(p.question).font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
             if !revealed {
-                ForEach(Array(p.hints.prefix(hintsShown).enumerated()), id: \.offset) { _, h in Label(h, systemImage: "lightbulb").font(.footnote).foregroundStyle(Theme.soft) }
+                ForEach(Array(p.hints.prefix(hintsShown).enumerated()), id: \.offset) { _, h in Label { LinkedText(h) } icon: { Image(systemName: "lightbulb") }.font(.footnote).foregroundStyle(Theme.soft) }
                 if hintsShown < p.hints.count { Button { hintsShown += 1 } label: { Label("Give me a hint", systemImage: "lightbulb") }.font(.footnote).buttonStyle(.bordered).tint(Theme.indigo) }
                 TextField("My guess…", text: $text, axis: .vertical).lineLimit(2...5).padding(10).background(Theme.card, in: RoundedRectangle(cornerRadius: 10)).accessibilityIdentifier("guess-\(p.id)")
                 HStack {
@@ -58,7 +58,7 @@ struct PredictionCard: View {
                     Text("My guess").font(.caption.weight(.semibold)).foregroundStyle(Theme.soft)
                     Text(g?.text.isEmpty == false ? g!.text : "I did not write a guess.").foregroundStyle(Theme.ink)
                     Text("What happened — \(epName(p.answerEpisode))").font(.caption.weight(.semibold)).foregroundStyle(Theme.indigo)
-                    Text(p.answer).foregroundStyle(Theme.ink)
+                    LinkedText(p.answer).foregroundStyle(Theme.ink)
                     let people = p.who.compactMap { model.lib.character($0) }
                     if !people.isEmpty { FlowChips { ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { Chip(text: c.name, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)) }.buttonStyle(.plain) } } }
                     HStack {
