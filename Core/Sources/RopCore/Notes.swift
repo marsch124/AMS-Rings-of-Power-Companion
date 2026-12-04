@@ -83,3 +83,25 @@ public final class NoteStore {
 
 extension JSONEncoder { static var iso: JSONEncoder { let e = JSONEncoder(); e.dateEncodingStrategy = .iso8601; return e } }
 extension JSONDecoder { static var iso: JSONDecoder { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d } }
+
+/// The spoiler setting: when `enabled`, everything after the episode he is up to stays hidden.
+/// `upTo` is an episode id, or nil to follow the "I stopped at" mark.
+public struct SpoilerSetting: Codable, Hashable, Sendable {
+    public var enabled: Bool
+    public var upTo: String?
+    public init(enabled: Bool = false, upTo: String? = nil) { self.enabled = enabled; self.upTo = upTo }
+
+    /// Index in `episodes` of the last visible episode; nil = nothing hidden. With no mark and no choice, only the first episode shows.
+    public func limit(episodes: [Episode], bookmark: Bookmark?) -> Int? {
+        guard enabled else { return nil }
+        let id = upTo ?? bookmark?.episodeID
+        guard let id, let i = episodes.firstIndex(where: { $0.id == id }) else { return 0 }
+        return i
+    }
+}
+
+public extension NoteStore {
+    static let progressKey = "progress"
+    func progress() -> SpoilerSetting { backing.data(forKey: Self.progressKey).flatMap { try? JSONDecoder.iso.decode(SpoilerSetting.self, from: $0) } ?? SpoilerSetting() }
+    func saveProgress(_ p: SpoilerSetting) { if let d = try? JSONEncoder.iso.encode(p) { backing.set(d, forKey: Self.progressKey) } }
+}

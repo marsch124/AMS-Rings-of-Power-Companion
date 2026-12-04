@@ -1,11 +1,22 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var device = AppModel.deviceName
     var body: some View {
         NavigationStack {
             Form {
+                Section("Spoilers") {
+                    Toggle("Hide what I haven't watched yet", isOn: Binding(get: { model.progress.enabled }, set: { var p = model.progress; p.enabled = $0; model.setProgress(p) })).accessibilityIdentifier("hideToggle")
+                    if model.progress.enabled {
+                        Picker("I have watched up to", selection: Binding(get: { model.progress.upTo }, set: { var p = model.progress; p.upTo = $0; model.setProgress(p) })) {
+                            Text("Follow my “I stopped at” mark").tag(String?.none)
+                            ForEach(model.allEpisodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
+                        }.accessibilityIdentifier("upTo")
+                    }
+                    Text(model.progress.enabled ? "Later episodes, the characters and places first seen in them, and their scenes stay hidden. Search and the map follow." : "Everything is shown. Turn this on to keep later episodes a surprise.").font(.footnote).foregroundStyle(Theme.soft)
+                }
                 Section("This device") {
                     TextField("Name shown on my stop mark", text: $device).onChange(of: device) { _, v in AppModel.deviceName = v }.accessibilityIdentifier("deviceName")
                     Text("For example “iPad mini” or “Anna's iPad”, so you can tell which device saved the mark.").font(.footnote).foregroundStyle(Theme.soft)

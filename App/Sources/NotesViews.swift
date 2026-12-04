@@ -36,7 +36,7 @@ struct BookmarkEditor: View {
             Form {
                 Picker("Episode", selection: $episodeID) {
                     Text("Choose…").tag(String?.none)
-                    ForEach(model.lib.episodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
+                    ForEach(model.allEpisodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
                 }.accessibilityIdentifier("bookmarkEpisode")
                 TextField("Time, for example 24:10", text: $time).keyboardType(.numbersAndPunctuation).accessibilityIdentifier("bookmarkTime")
                 if timeBad { Text("Write the time like 24:10, or leave it empty.").font(.footnote).foregroundStyle(Theme.rust) }
@@ -62,7 +62,7 @@ struct NoteEditor: View {
         NavigationStack {
             Form {
                 Picker("Episode", selection: $note.episodeID) {
-                    ForEach(model.lib.episodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(e.id) }
+                    ForEach(model.allEpisodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(e.id) }
                 }
                 TextField("Time in the episode, for example 24:10 (optional)", text: $time).keyboardType(.numbersAndPunctuation).accessibilityIdentifier("noteTime")
                 Section("Comment") {
@@ -131,7 +131,7 @@ struct MyNotesView: View {
                     Button { adding = true } label: { Label("Add comment", systemImage: "plus") }.buttonStyle(MainButtonStyleRose()).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).accessibilityIdentifier("addCommentMain")
                 }
                 if model.notes.isEmpty { Section { Text("Your comments will appear here, in story order.").foregroundStyle(Theme.soft) } }
-                ForEach(model.lib.episodes.filter { e in !model.notes(for: e.id).isEmpty }) { e in
+                ForEach(model.allEpisodes.filter { e in !model.notes(for: e.id).isEmpty }) { e in
                     Section {
                         ForEach(model.notes(for: e.id)) { NoteRow(n: $0) }
                     } header: {
@@ -142,7 +142,7 @@ struct MyNotesView: View {
             .navigationTitle("My notes").ropDestinations()
             .sheet(isPresented: $adding) {
                 let b = model.bookmark
-                NoteEditor(note: Note(episodeID: b?.episodeID ?? model.lib.episodes.first?.id ?? "", seconds: b?.seconds, text: ""), isNew: true)
+                NoteEditor(note: Note(episodeID: b?.episodeID ?? model.allEpisodes.first?.id ?? "", seconds: b?.seconds, text: ""), isNew: true)
             }
         }
     }

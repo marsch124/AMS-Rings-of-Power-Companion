@@ -26,3 +26,14 @@ final class NotesTests: XCTestCase {
         s.saveBookmark(Bookmark(episodeID: "s2e03", seconds: 1450, device: "iPad")); XCTAssertEqual(s.bookmark()?.seconds, 1450)
     }
 }
+
+final class SpoilerTests: XCTestCase {
+    func testLimit() throws {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data")
+        let eps = Library.load(directory: dir).episodes
+        XCTAssertNil(SpoilerSetting().limit(episodes: eps, bookmark: nil))
+        XCTAssertEqual(SpoilerSetting(enabled: true, upTo: "s1e03").limit(episodes: eps, bookmark: nil), 2)
+        XCTAssertEqual(SpoilerSetting(enabled: true).limit(episodes: eps, bookmark: Bookmark(episodeID: "s1e05", seconds: 1, device: "x")), 4)
+        XCTAssertEqual(SpoilerSetting(enabled: true).limit(episodes: eps, bookmark: nil), 0)
+    }
+}

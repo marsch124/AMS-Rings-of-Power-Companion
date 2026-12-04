@@ -6,7 +6,7 @@ struct SearchView: View {
     var jump: (Area) -> Void
     @State private var q = ""
     @FocusState private var focus: Bool
-    var hits: [Search.Hit] { Search.run(q, in: model.lib) }
+    var hits: [Search.Hit] { Search.run(q, in: Library(characters: model.characters, places: model.places, episodes: model.episodes)) }
 
     var body: some View {
         NavigationStack {

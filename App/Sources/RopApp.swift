@@ -27,6 +27,7 @@ final class AppModel: ObservableObject {
     private let store: NoteStore
     @Published var notes: [Note] = []
     @Published var bookmark: Bookmark?
+    @Published var progress = SpoilerSetting()
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
         let demo = CommandLine.arguments.contains("-demo")
@@ -42,7 +43,25 @@ final class AppModel: ObservableObject {
     func reload() {
         notes = store.notes().sorted { ($0.episodeID, $0.seconds ?? Int.max, $0.created) < ($1.episodeID, $1.seconds ?? Int.max, $1.created) }
         bookmark = store.bookmark()
+        progress = store.progress()
     }
+    func setProgress(_ p: SpoilerSetting) { store.saveProgress(p); reload() }
+
+    // What he may see: with the spoiler setting on, nothing after the episode he is up to.
+    var limit: Int? { progress.limit(episodes: lib.episodes, bookmark: bookmark) }
+    var allEpisodes: [Episode] { lib.episodes }
+    var episodes: [Episode] { guard let l = limit else { return lib.episodes }; return Array(lib.episodes.prefix(l + 1)) }
+    func isVisible(episode id: String) -> Bool { episodes.contains { $0.id == id } }
+    private func seen(_ firstSeen: String) -> Bool { firstSeen.isEmpty || limit == nil || isVisible(episode: firstSeen) }
+    var characters: [Character] { lib.characters.filter { seen($0.firstSeen) } }
+    var places: [Place] { lib.places.filter { seen($0.firstSeen) } }
+    func character(_ id: String) -> Character? { lib.character(id).flatMap { seen($0.firstSeen) ? $0 : nil } }
+    func place(_ id: String) -> Place? { lib.place(id).flatMap { seen($0.firstSeen) ? $0 : nil } }
+    func episode(_ id: String) -> Episode? { episodes.first { $0.id == id } }
+    func episodes(of characterID: String) -> [Episode] { lib.episodes(of: characterID).filter { isVisible(episode: $0.id) } }
+    func episodes(at placeID: String) -> [Episode] { lib.episodes(at: placeID).filter { isVisible(episode: $0.id) } }
+    func characters(at placeID: String) -> [Character] { lib.characters(at: placeID).filter { seen($0.firstSeen) } }
+    func events(at placeID: String) -> [PlaceEvent] { lib.events(at: placeID).filter { isVisible(episode: $0.episode) } }
     func save(_ n: Note) { store.save(n); reload() }
     func remove(_ n: Note) { store.remove(n); reload() }
     func setBookmark(episodeID: String, seconds: Int) { store.saveBookmark(Bookmark(episodeID: episodeID, seconds: seconds, device: AppModel.deviceName)); reload() }
@@ -50,13 +69,34 @@ final class AppModel: ObservableObject {
     func notes(for episodeID: String) -> [Note] { notes.filter { $0.episodeID == episodeID } }
 }
 
-/// Notes and the stop mark live in iCloud's key-value store, so they follow him between devices; the app also works without iCloud.
+/// Notes and the stop mark live in iCloud's key-value store, so they follow him between devices.
+/// Every write is also kept on this device; when iCloud is off or unavailable the device copy is used, so nothing is lost.
 final class CloudBacking: KeyValueBacking {
     private let kv = NSUbiquitousKeyValueStore.default
-    init() { kv.synchronize() }
-    func data(forKey key: String) -> Data? { kv.data(forKey: key) }
-    func set(_ data: Data?, forKey key: String) { if let data { kv.set(data, forKey: key) } else { kv.removeObject(forKey: key) }; kv.synchronize() }
-    func allKeys() -> [String] { Array(kv.dictionaryRepresentation.keys) }
+    private let local = UserDefaults.standard
+    private let prefix = "rop."
+    private var useCloud: Bool { FileManager.default.ubiquityIdentityToken != nil }
+    private var localKeys: [String] { local.dictionaryRepresentation().keys.filter { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) } }
+    init() {
+        guard useCloud else { return }
+        kv.synchronize()
+        // keep the device copy equal to iCloud, so it is a true fallback
+        let cloud = Set(kv.dictionaryRepresentation.keys)
+        for k in cloud { if let d = kv.data(forKey: k) { local.set(d, forKey: prefix + k) } }
+        for k in localKeys where !cloud.contains(k) { local.removeObject(forKey: prefix + k) }
+    }
+    func data(forKey key: String) -> Data? {
+        if useCloud { return kv.data(forKey: key) }
+        return local.data(forKey: prefix + key) ?? kv.data(forKey: key)   // kv: what 0.2 saved before the device copy existed
+    }
+    func set(_ data: Data?, forKey key: String) {
+        if let data { local.set(data, forKey: prefix + key) } else { local.removeObject(forKey: prefix + key) }
+        if let data { kv.set(data, forKey: key) } else { kv.removeObject(forKey: key) }
+        if useCloud { kv.synchronize() }
+    }
+    func allKeys() -> [String] {
+        useCloud ? Array(kv.dictionaryRepresentation.keys) : Array(Set(localKeys + kv.dictionaryRepresentation.keys))
+    }
 }
 
 enum Route: Hashable { case character(String), place(String), episode(String) }

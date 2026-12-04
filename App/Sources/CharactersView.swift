@@ -4,8 +4,8 @@ import RopCore
 struct CharactersView: View {
     @EnvironmentObject var model: AppModel
     @State private var filter = "All"
-    var peoples: [String] { ["All"] + Array(Set(model.lib.characters.map(\.people))).sorted() }
-    var shown: [Character] { model.lib.characters.filter { filter == "All" || $0.people == filter } }
+    var peoples: [String] { ["All"] + Array(Set(model.characters.map(\.people))).sorted() }
+    var shown: [Character] { model.characters.filter { filter == "All" || $0.people == filter } }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -29,7 +29,7 @@ struct CharacterDetail: View {
     @EnvironmentObject var model: AppModel
     let id: String
     var body: some View {
-        if let c = model.lib.character(id) {
+        if let c = model.character(id) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 16) {
@@ -47,7 +47,7 @@ struct CharacterDetail: View {
                         Text("Connected to").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
                             ForEach(c.relations, id: \.self) { r in
-                                if let o = model.lib.character(r.id) {
+                                if let o = model.character(r.id) {
                                     NavigationLink(value: Route.character(o.id)) {
                                         HStack(spacing: 8) { Portrait(name: o.name, people: o.people, size: 40)
                                             VStack(alignment: .leading) { Text(o.name).font(.subheadline.weight(.semibold)); Text(r.how).font(.caption).foregroundStyle(Theme.soft) }
@@ -58,12 +58,12 @@ struct CharacterDetail: View {
                             }
                         }
                     }
-                    let places = c.places.compactMap { model.lib.place($0) }
+                    let places = c.places.compactMap { model.place($0) }
                     if !places.isEmpty {
                         Text("Places").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
                         FlowChips { ForEach(places) { p in NavigationLink(value: Route.place(p.id)) { Chip(text: p.name, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)) }.buttonStyle(.plain) } }
                     }
-                    let eps = model.lib.episodes(of: c.id)
+                    let eps = model.episodes(of: c.id)
                     if !eps.isEmpty {
                         Text("Seen in (\(eps.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
                         FlowChips { ForEach(eps) { e in NavigationLink(value: Route.episode(e.id)) { Chip(text: "S\(e.season)·E\(e.number) \(e.title)", tint: Theme.gold) }.buttonStyle(.plain) } }

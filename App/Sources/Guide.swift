@@ -29,6 +29,9 @@ enum Guide {
             "Comments sit in story order, and also on their episode page. Swipe a comment to Remove it.",
             "Everything is kept in iCloud, so it follows you to your other devices."]),
         GuideSection(id: "spoilers", title: "Spoilers", symbol: "eye", tint: Theme.rust, lines: [
+            "Settings › Hide what I haven't watched yet: later episodes show as locked.",
+            "Choose the episode you are up to, or follow your “I stopped at” mark.",
+            "Characters, places, scenes and search results first seen later are hidden too.",
             "A card tells only what you know by that point.",
             "Later twists sit behind Show spoiler; tap it only if you want to know."]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
@@ -39,6 +42,11 @@ enum Guide {
             "The little number with two people = how many characters are in that episode."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.3", date: "4 Dec 2026", items: [
+            "New: Settings › Hide what I haven't watched yet. Later episodes show as a locked line; characters, places, scenes and search results from later episodes are hidden too.",
+            "Choose the episode you are up to, or let it follow your “I stopped at” mark.",
+            "With the setting on and no choice made yet, only the first episode shows.",
+            "Fixed: notes and the stop mark are now also kept on the device, so they are not lost when iCloud is off."]),
         WhatsNewEntry(id: "0.2", date: "4 Dec 2026", items: [
             "New: tap a place on the map, then open it, to see what happened there — 174 scenes across 3 seasons, each with the episode, what happens, who is involved and what it led to.",
             "New: each scene has a My note button that opens a comment for that episode.",

@@ -7,9 +7,16 @@ struct EpisodesView: View {
         NavigationStack {
             List {
                 Section { BookmarkCard() }
-                ForEach(Array(Set(model.lib.episodes.map(\.season))).sorted(), id: \.self) { s in
+                ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
                     Section {
-                        ForEach(model.lib.episodes.filter { $0.season == s }) { e in
+                        ForEach(model.allEpisodes.filter { $0.season == s }) { e in
+                            if !model.isVisible(episode: e.id) {
+                                HStack(spacing: 12) {
+                                    Text("\(e.number)").font(.title2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.soft).frame(width: 34)
+                                    Text("Hidden until you get here").foregroundStyle(Theme.soft)
+                                    Spacer(); Image(systemName: "lock.fill").foregroundStyle(Theme.soft)
+                                }.padding(.vertical, 4).accessibilityIdentifier("locked-\(e.id)")
+                            } else {
                             NavigationLink(value: Route.episode(e.id)) {
                                 HStack(spacing: 12) {
                                     Text("\(e.number)").font(.title2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.gold).frame(width: 34)
@@ -18,9 +25,10 @@ struct EpisodesView: View {
                                         Text(e.airDate).font(.footnote).foregroundStyle(Theme.soft)
                                     }
                                     Spacer()
-                                    Label("\(e.characters.count)", systemImage: "person.2").font(.footnote).foregroundStyle(Theme.violet)
+                                    Label("\(e.characters.filter { model.character($0) != nil }.count)", systemImage: "person.2").font(.footnote).foregroundStyle(Theme.violet)
                                 }.padding(.vertical, 4)
                             }.accessibilityIdentifier("episode-\(e.id)")
+                            }
                         }
                     } header: { Text("Season \(s)").font(.title3.weight(.bold)).foregroundStyle(Theme.gold).textCase(nil) }
                 }
@@ -34,7 +42,7 @@ struct EpisodeDetail: View {
     @EnvironmentObject var model: AppModel
     let id: String
     var body: some View {
-        if let e = model.lib.episodes.first(where: { $0.id == id }) {
+        if let e = model.episode(id) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Season \(e.season) · Episode \(e.number) · \(e.airDate)").font(.subheadline).foregroundStyle(Theme.soft)
@@ -44,15 +52,15 @@ struct EpisodeDetail: View {
                         Text("Things to notice").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
                         ForEach(e.keyMoments, id: \.self) { Label($0, systemImage: "circle.fill").labelStyle(Bullet()) }
                     }
-                    Text("Who is in it (\(e.characters.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
+                    Text("Who is in it (\(e.characters.filter { model.character($0) != nil }.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
                         ForEach(e.characters, id: \.self) { cid in
-                            if let c = model.lib.character(cid) { NavigationLink(value: Route.character(cid)) { CharacterTile(c: c) }.buttonStyle(.plain) }
+                            if let c = model.character(cid) { NavigationLink(value: Route.character(cid)) { CharacterTile(c: c) }.buttonStyle(.plain) }
                         }
                     }
                     Text("Where it happens").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
                     FlowChips { ForEach(e.places, id: \.self) { pid in
-                        if let p = model.lib.place(pid) { NavigationLink(value: Route.place(pid)) { Chip(text: p.name, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)) }.buttonStyle(.plain) }
+                        if let p = model.place(pid) { NavigationLink(value: Route.place(pid)) { Chip(text: p.name, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)) }.buttonStyle(.plain) }
                     } }
                 }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
             }

@@ -11,8 +11,8 @@ struct MapScreen: View {
     @State private var dragBase: CGSize = .zero
     @State private var kinds: Set<String> = []
 
-    var allKinds: [String] { Array(Set(model.lib.places.map(\.kind))).sorted() }
-    var visible: [Place] { model.lib.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) } }
+    var allKinds: [String] { Array(Set(model.places.map(\.kind))).sorted() }
+    var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) } }
 
     var body: some View {
         NavigationStack {
@@ -80,12 +80,12 @@ struct MapScreen: View {
                     Button { zoom = max(1, zoom / 1.5); base = zoom; offset = clamp(offset, w, h); dragBase = offset } label: { Image(systemName: "minus") }.accessibilityLabel("Zoom out")
                     Button { zoom = 1; base = 1; offset = .zero; dragBase = .zero } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
                 }.buttonStyle(.bordered).padding(8).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                if let id = selected, let p = model.lib.place(id) {
+                if let id = selected, let p = model.place(id) {
                     NavigationLink(value: Route.place(id)) {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack { Text(p.name).font(.headline); Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); Spacer(); Image(systemName: "chevron.right") }
                             Text(p.who).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(2)
-                            let evs = model.lib.events(at: p.id)
+                            let evs = model.events(at: p.id)
                             if !evs.isEmpty { Label("\(evs.count) scenes here — open for what happened, who and what it led to", systemImage: "list.bullet.rectangle").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold) }
                         }.padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)).padding(8)
                     }.buttonStyle(.plain).foregroundStyle(Theme.ink)
@@ -135,26 +135,26 @@ struct PlaceDetail: View {
     @EnvironmentObject var model: AppModel
     let id: String
     var body: some View {
-        if let p = model.lib.place(id) {
+        if let p = model.place(id) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    FlowChips { Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); if let r = model.lib.place(p.region) { NavigationLink(value: Route.place(r.id)) { Chip(text: "In \(r.name)", tint: Theme.forest) }.buttonStyle(.plain) } }
+                    FlowChips { Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); if let r = model.place(p.region) { NavigationLink(value: Route.place(r.id)) { Chip(text: "In \(r.name)", tint: Theme.forest) }.buttonStyle(.plain) } }
                     Text(p.who).font(.body).foregroundStyle(Theme.ink)
                     SpoilerBox(text: p.spoiler)
-                    let inside = model.lib.places.filter { $0.region == p.id }
+                    let inside = model.places.filter { $0.region == p.id }
                     if !inside.isEmpty {
                         Text("Inside it").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
                         FlowChips { ForEach(inside) { q in NavigationLink(value: Route.place(q.id)) { Chip(text: q.name, symbol: Theme.symbol(forKind: q.kind), tint: Theme.tint(forKind: q.kind)) }.buttonStyle(.plain) } }
                     }
                     PlaceEvents(placeID: p.id)
-                    let people = model.lib.characters(at: p.id)
+                    let people = model.characters(at: p.id)
                     if !people.isEmpty {
                         Text("Who is connected to it").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
                             ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { CharacterTile(c: c) }.buttonStyle(.plain) }
                         }
                     }
-                    let eps = model.lib.episodes(at: p.id)
+                    let eps = model.episodes(at: p.id)
                     if !eps.isEmpty {
                         Text("Seen in (\(eps.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
                         FlowChips { ForEach(eps) { e in NavigationLink(value: Route.episode(e.id)) { Chip(text: "S\(e.season)·E\(e.number) \(e.title)", tint: Theme.gold) }.buttonStyle(.plain) } }
@@ -172,12 +172,12 @@ struct PlaceEvents: View {
     let placeID: String
     @State private var noteFor: PlaceEvent?
     var body: some View {
-        let evs = model.lib.events(at: placeID)
+        let evs = model.events(at: placeID)
         if !evs.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 Text("What happened here").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
                 ForEach(evs) { ev in
-                    let ep = model.lib.episodes.first { $0.id == ev.episode }
+                    let ep = model.episode(ev.episode)
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             if let ep { NavigationLink(value: Route.episode(ep.id)) { Chip(text: "S\(ep.season)·E\(ep.number) \(ep.title)", tint: Theme.gold) }.buttonStyle(.plain) }
@@ -186,7 +186,7 @@ struct PlaceEvents: View {
                             Button { noteFor = ev } label: { Label("My note", systemImage: "pencil") }.font(.footnote).buttonStyle(.bordered).tint(Theme.rose)
                         }
                         Text(ev.what).foregroundStyle(Theme.ink)
-                        let people = ev.who.compactMap { model.lib.character($0) }
+                        let people = ev.who.compactMap { model.character($0) }
                         if !people.isEmpty {
                             FlowChips { ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { Chip(text: c.name, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)) }.buttonStyle(.plain) } }
                         }

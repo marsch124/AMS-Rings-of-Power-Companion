@@ -23,6 +23,11 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Place page "What happened here": episode chip, scene or time, My note (comment for that episode), who chips, result. Map card shows the scene count.
 - Data test also checks event place, episode and character ids.
 
+## Spoiler setting (0.3)
+- Settings › "Hide what I haven't watched yet" + "I have watched up to" (an episode, or follow the stop mark). Stored like notes (key `progress`).
+- When on: later episodes are locked rows; characters and places whose firstSeen is a later episode are hidden (cards with no episode stay); "Seen in", scenes, search, map follow. No choice and no mark = only episode 1.
+- Notes storage: iCloud key-value when iCloud is available, else a device copy (UserDefaults, prefix `rop.`); every write also goes to the device copy.
+
 ## My notes and the stop mark
 - Comment: episode, optional time (24:10, 1:02:03, or minutes), text. Return = new line, ⌘Return saves, Esc cancels. Swipe → Remove.
 - Stop mark: one per account; episode + time; shows when and on which device it was saved. Newest save wins. It is manual: the app cannot see what a streaming app is playing.
