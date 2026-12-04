@@ -9,7 +9,9 @@ struct EpisodesView: View {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     BookmarkCard()
                     ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
-                        HeroHeader(key: "places/\(Pics.seasonPlace(s))", image: Pics.place(Pics.seasonPlace(s)), title: "Season \(s)", subtitle: "\(model.allEpisodes.filter { $0.season == s }.count) episodes", height: 170)
+                        let reached = model.allEpisodes.contains { $0.season == s && model.isVisible(episode: $0.id) }
+                        HeroHeader(key: reached ? "places/\(Pics.seasonPlace(s))" : "", image: reached ? Pics.place(Pics.seasonPlace(s)) : nil, title: "Season \(s)",
+                                   subtitle: reached ? "\(model.allEpisodes.filter { $0.season == s }.count) episodes" : "Not reached yet", height: 170)
                             .accessibilityIdentifier("season-\(s)")
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12)], spacing: 12) {
                             ForEach(model.allEpisodes.filter { $0.season == s }) { e in

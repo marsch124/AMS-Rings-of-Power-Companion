@@ -20,7 +20,7 @@ struct RopApp: App {
     }
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(model).tint(Theme.gold).task { await WikiPics.prefetchAll() }.onAppear { Pics.pickEpisodePlaces(model.lib.episodes) }
+            RootView().environmentObject(model).tint(Theme.gold).task(priority: .utility) { await WikiPics.prefetchAll() }
         }
     }
 }
@@ -45,6 +45,7 @@ final class AppModel: ObservableObject {
     @Published var guesses: [Guess] = []
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
+        Pics.pickEpisodePlaces(lib.episodes)
         let demo = CommandLine.arguments.contains("-demo")
         store = NoteStore(backing: demo ? MemoryBacking() : CloudBacking())
         if demo {

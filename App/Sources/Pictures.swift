@@ -1,14 +1,16 @@
 import SwiftUI
 import UIKit
+import ImageIO
 import RopCore
 
 /// Pictures shipped with the app: free photos of the actors, public-domain paintings for places, and the painted map.
 enum Pics {
-    private static let cache = NSCache<NSString, UIImage>()
+    private static let cache: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.totalCostLimit = 60_000_000; return c }()
     private static func load(_ path: String) -> UIImage? {
         if let i = cache.object(forKey: path as NSString) { return i }
-        guard let url = Bundle.main.url(forResource: "Pictures/" + path, withExtension: nil), let i = UIImage(contentsOfFile: url.path) else { return nil }
-        cache.setObject(i, forKey: path as NSString)
+        guard let url = Bundle.main.url(forResource: "Pictures/" + path, withExtension: nil), let d = try? Data(contentsOf: url),
+              let i = WikiPics.downsample(d, max: path == "map.jpg" ? 3000 : 1200) else { return nil }
+        cache.setObject(i, forKey: path as NSString, cost: Int(i.size.width * i.size.height * 4))
         return i
     }
     static func character(_ id: String) -> UIImage? { load("chars/\(id).jpg") }
@@ -19,6 +21,7 @@ enum Pics {
     /// One place per episode, varied within a season: the first place with a picture not already used by an earlier episode.
     static var episodePicks: [String: String] = [:]
     static func pickEpisodePlaces(_ all: [Episode]) {
+        guard episodePicks.isEmpty else { return }
         var picks: [String: String] = [:]
         for s in Set(all.map(\.season)) {
             var used: Set<String> = [seasonPlace(s)]
@@ -66,7 +69,7 @@ struct HeroHeader: View {
                 Text(title).font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(.white).shadow(radius: 6)
                 if !subtitle.isEmpty { Text(subtitle).font(.system(.headline, design: .serif)).foregroundStyle(Theme.goldLight) }
             }.padding(18)
-            if let line = WikiPics.has(key) ? "From the series · The Rings of Power fan wiki" : credit?.subject {
+            if let line = WikiPics.memory(key) != nil || (WikiPics.has(key) && image == nil) ? "From the series · The Rings of Power fan wiki" : credit?.subject {
                 Text(line).font(.system(size: 9)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                     .padding(6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             }
@@ -119,7 +122,14 @@ enum WikiPics {
         guard let u = Bundle.main.url(forResource: "wiki_images.json", withExtension: nil), let d = try? Data(contentsOf: u) else { return [:] }
         return (try? JSONDecoder().decode([String: Entry].self, from: d)) ?? [:]
     }()
-    private static let mem = NSCache<NSString, UIImage>()
+    private static let mem: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.totalCostLimit = 60_000_000; return c }()
+    private static func remember(_ i: UIImage, _ key: String) { mem.setObject(i, forKey: key as NSString, cost: Int(i.size.width * i.size.height * i.scale * i.scale * 4)) }
+    /// Decodes a picture at most `max` pixels on its long side (keeps memory low).
+    static func downsample(_ d: Data, max: Int = 900) -> UIImage? {
+        guard let src = CGImageSourceCreateWithData(d as CFData, nil) else { return nil }
+        let o: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: max, kCGImageSourceCreateThumbnailWithTransform: true]
+        return CGImageSourceCreateThumbnailAtIndex(src, 0, o as CFDictionary).map { UIImage(cgImage: $0) }
+    }
     private static let dir: URL = {
         let u = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("wiki", isDirectory: true)
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
@@ -127,20 +137,34 @@ enum WikiPics {
     }()
     private static func file(_ key: String) -> URL { dir.appendingPathComponent(key.replacingOccurrences(of: "/", with: "_") + ".img") }
     static func has(_ key: String) -> Bool { entries[key] != nil }
+    /// Only the in-memory copy: cheap enough to call while drawing.
+    static func memory(_ key: String) -> UIImage? { mem.object(forKey: key as NSString) }
+    static func onDisk(_ key: String) -> Bool { FileManager.default.fileExists(atPath: file(key).path) }
+    /// Memory, else the device copy (read and decoded off the main thread by callers).
     static func cached(_ key: String) -> UIImage? {
-        if let i = mem.object(forKey: key as NSString) { return i }
-        guard let d = try? Data(contentsOf: file(key)), let i = UIImage(data: d) else { return nil }
-        mem.setObject(i, forKey: key as NSString); return i
+        if let i = memory(key) { return i }
+        guard let d = try? Data(contentsOf: file(key)), let i = downsample(d) else { return nil }
+        remember(i, key); return i
     }
-    static func fetch(_ key: String) async -> UIImage? {
+    static func fetch(_ key: String, session: URLSession = .shared) async -> UIImage? {
         if let i = cached(key) { return i }
         guard let e = entries[key], let u = URL(string: e.url) else { return nil }
         var r = URLRequest(url: u); r.setValue("RoP-Companion/0.5 (personal app)", forHTTPHeaderField: "User-Agent")
-        guard let (d, resp) = try? await URLSession.shared.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200, let i = UIImage(data: d) else { return nil }
-        try? d.write(to: file(key)); mem.setObject(i, forKey: key as NSString); return i
+        guard let (d, resp) = try? await session.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200, let i = downsample(d) else { return nil }
+        if let j = i.jpegData(compressionQuality: 0.8) { try? j.write(to: file(key)) }
+        remember(i, key); return i
     }
-    /// Fetch every picture once in the background, so the app works offline while watching.
-    static func prefetchAll() async { for k in entries.keys.sorted() where cached(k) == nil { _ = await fetch(k) } }
+    /// Fetch every missing picture once, quietly, on Wi-Fi only, so the app works offline while watching.
+    static func prefetchAll() async {
+        let cfg = URLSessionConfiguration.default; cfg.allowsExpensiveNetworkAccess = false; cfg.allowsConstrainedNetworkAccess = false
+        let s = URLSession(configuration: cfg)
+        for k in entries.keys.sorted() where !onDisk(k) {
+            guard let e = entries[k], let u = URL(string: e.url) else { continue }
+            var r = URLRequest(url: u); r.setValue("RoP-Companion/0.5 (personal app)", forHTTPHeaderField: "User-Agent")
+            guard let (d, resp) = try? await s.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200, let i = downsample(d), let j = i.jpegData(compressionQuality: 0.8) else { continue }
+            try? j.write(to: file(k))
+        }
+    }
 }
 
 /// Shows the series picture for `key` ("chars/<id>" or "places/<id>"), else the fallback picture, else nothing.
@@ -151,10 +175,15 @@ struct PicView: View {
     @State private var img: UIImage?
     var body: some View {
         Color.clear.overlay(alignment: alignment) {
-            if let i = img ?? WikiPics.cached(key) ?? fallback { Image(uiImage: i).resizable().scaledToFill() }
+            if let i = img ?? WikiPics.memory(key) ?? fallback { Image(uiImage: i).resizable().scaledToFill() }
         }
         .clipped()
-        .task(id: key) { if WikiPics.cached(key) == nil, let i = await WikiPics.fetch(key) { img = i } }
+        .task(id: key) {
+            guard WikiPics.has(key), WikiPics.memory(key) == nil else { return }
+            let k = key
+            if let i = await Task.detached(priority: .userInitiated, operation: { WikiPics.cached(k) }).value { img = i; return }
+            if let i = await WikiPics.fetch(k) { img = i }
+        }
     }
 }
 

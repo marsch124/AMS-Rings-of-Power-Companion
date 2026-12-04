@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finds each character's and place's picture on the Rings of Power fan wiki and stores only the LINK
 (Data/wiki_images.json). The app shows the picture from the wiki and keeps a copy on the device; no picture is put in this repo."""
-import json, os, subprocess, urllib.parse
+import json, os, re, subprocess, urllib.parse
 API = "https://the-rings-of-power.fandom.com/api.php"
 D = os.path.join(os.path.dirname(__file__), "..", "Data")
 
@@ -43,5 +43,7 @@ for k, it in items:
             out[key] = {"url": pg["thumbnail"]["source"], "page": pg.get("fullurl", ""), "title": pg["title"]}; break
 for bad in ["chars/halbrand", "chars/high-priest", "places/harad", "places/bombadils-forest", "places/gundabad"]:  # wrong page or spoils a twist
     out.pop(bad, None)
+for v in out.values():  # always ask the wiki for an 800-pixel copy
+    v["url"] = re.sub(r"scale-to-width-down/\d+", "scale-to-width-down/800", v["url"]) if "scale-to-width-down" in v["url"] else v["url"].replace("/revision/latest", "/revision/latest/scale-to-width-down/800", 1)
 json.dump(out, open(os.path.join(D, "wiki_images.json"), "w"), indent=1, ensure_ascii=False)
 print(len(out), "found;", sum(k.startswith("chars/") for k in out), "characters,", sum(k.startswith("places/") for k in out), "places")

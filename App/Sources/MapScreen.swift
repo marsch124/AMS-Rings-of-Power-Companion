@@ -76,7 +76,7 @@ struct MapScreen: View {
                 .frame(width: w, height: h)
                 .scaleEffect(zoom).offset(offset)
                 .gesture(DragGesture().onChanged { offset = clamp(CGSize(width: dragBase.width + $0.translation.width, height: dragBase.height + $0.translation.height), w, h) }.onEnded { _ in dragBase = offset })
-                .gesture(MagnifyGesture().onChanged { zoom = min(5, max(1, base * $0.magnification)) }.onEnded { _ in base = zoom })
+                .gesture(MagnifyGesture().onChanged { zoom = min(5, max(1, base * $0.magnification)); offset = clamp(offset, w, h) }.onEnded { _ in base = zoom; offset = clamp(offset, w, h); dragBase = offset })
                 .frame(width: geo.size.width, height: geo.size.height, alignment: .center).clipped().background(Theme.night)
                 .onAppear { view = geo.size }.onChange(of: geo.size) { _, n in view = n; offset = clamp(offset, w, h); dragBase = offset }
                 HStack {
