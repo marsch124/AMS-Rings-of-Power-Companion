@@ -16,7 +16,7 @@ struct QuizHome: View {
         return i
     }
     var body: some View {
-        NavigationStack {
+        RopStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     ArtBanner(kind: .quiz, title: "Test your memory", subtitle: "Questions made only from what you have seen")

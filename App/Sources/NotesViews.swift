@@ -128,7 +128,7 @@ struct MyNotesView: View {
     @EnvironmentObject var model: AppModel
     @State private var adding = false
     var body: some View {
-        NavigationStack {
+        RopStack {
             List {
                 Section { ArtBanner(kind: .notes, title: "Your margin notes", subtitle: "Comments in story order, kept on every device") }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 Section { BookmarkCard() }

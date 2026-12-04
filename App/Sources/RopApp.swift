@@ -38,7 +38,9 @@ final class AppModel: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "deviceName") }
     }
     let lib: Library
-    let store: NoteStore
+    /// Finds character and place names inside texts, to make them links (Links.swift).
+    let names: NameIndex
+    private let store: NoteStore
     @Published var theories: [Theory] = []
     @Published var retries: [Retry] = []
     /// The name of the last person or place he opened: the "Wait, who?" button starts its search with it.
@@ -57,6 +59,7 @@ final class AppModel: ObservableObject {
     func showOnMap(_ f: Family) { houseOnMap = f.id; mapRequest += 1 }
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
+        names = NameIndex(lib)
         Pics.pickEpisodePlaces(lib.episodes)
         let demo = CommandLine.arguments.contains("-demo")
         store = NoteStore(backing: demo ? MemoryBacking() : CloudBacking())
@@ -151,7 +154,7 @@ final class CloudBacking: KeyValueBacking {
     }
 }
 
-enum Route: Hashable { case character(String), place(String), episode(String) }
+enum Route: Hashable { case character(String), place(String), episode(String), family(String) }
 
 enum Area: String, CaseIterable, Identifiable {
     case search = "Search", whoWas = "Who was that?", now = "On screen now"
@@ -273,7 +276,7 @@ struct RootView: View {
 }
 
 extension View {
-    /// Every screen can open a character, a place or an episode.
+    /// Every screen can open a character, a place, an episode or a family.
     func ropDestinations() -> some View { modifier(RopDestinations()) }
 }
 
@@ -286,6 +289,7 @@ struct RopDestinations: ViewModifier {
                 case .character(let id): CharacterDetail(id: id)
                 case .place(let id): PlaceDetail(id: id)
                 case .episode(let id): EpisodeDetail(id: id)
+                case .family(let id): FamilyByID(id: id)
                 }
             }.zoomDestination(r, ns)
         }

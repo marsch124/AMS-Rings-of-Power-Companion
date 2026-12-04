@@ -15,7 +15,8 @@ enum Guide {
             "Story so far folds out one season at a time, one sentence for each episode watched.",
             "I stopped at shows your mark; Names to learn are 5 flash cards of people met lately.",
             "Every season is a banner, with its episodes below.",
-            "Open an episode for its recap, who is in it and where it happens."], points: [CGPoint(x: 0.3, y: 0.18), CGPoint(x: 0.5, y: 0.33), CGPoint(x: 0.5, y: 0.55), CGPoint(x: 0.5, y: 0.8), CGPoint(x: 0.5, y: 0.975), CGPoint(x: 0.9, y: 0.975)]),
+            "Open an episode for its recap, who is in it and where it happens.",
+            "Names in blue inside a text can be tapped too: Finrod, Sauron or Eregion open their card."], points: [CGPoint(x: 0.3, y: 0.18), CGPoint(x: 0.5, y: 0.33), CGPoint(x: 0.5, y: 0.55), CGPoint(x: 0.5, y: 0.8), CGPoint(x: 0.5, y: 0.975), CGPoint(x: 0.9, y: 0.975)]),
         GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
             "The round badge colour shows the people: Elf, Dwarf, Harfoot, Human, Orc.",
             "The buttons at the top show one people only.",
@@ -74,7 +75,8 @@ enum Guide {
             "It opens Who was that? with the last person or place you opened already filled in.",
             "It only finds people and places you have met so far."]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
-            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
+            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search, and names you can tap. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
+            "A name in blue inside a text = tap it to open that character or place. Names you have not met yet stay plain.",
             "A round badge with letters = a character; its colour shows the people they belong to.",
             "A round pin with a symbol on the map = a place; the symbol shows the kind (city, sea, mountains, forest, island, realm).",
             "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
@@ -95,6 +97,17 @@ enum Guide {
             "The speech-bubble button Wait, who? = look up the last person or place you opened."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.10", date: "4 Dec 2026", items: [
+            "New: names inside the texts are links. Tap Finrod, Sauron, Galadriel, Eregion or any other character or place to open its card; Back brings you to where you were.",
+            "Where: episode recaps and Things to notice, character and place texts, the spoiler texts, What happened here (the scene and what it led to), family introductions and How they are connected, and Predictions (setup, question, hints and answer).",
+            "The links are blue and not underlined, so the text stays calm to read.",
+            "Short names work too: Nori, Poppy, Bombadil, the Stranger. Accents do not matter (Numenor finds Númenor).",
+            "A name that belongs to two people, such as plain Durin, stays plain, so a link never opens the wrong card.",
+            "With Hide what I haven't watched yet on, names you have not met yet stay plain words, so a link never spoils.",
+            "A page does not link to itself: on Galadriel's page her own name stays plain.",
+            "Changed: a family now opens the same way as every other page.",
+            "Not linked: the quiz (a link could give the answer away) and your own notes (a tap there opens the note to edit).",
+            "Changed: How it works (Episodes) tells about the name links."]),
         WhatsNewEntry(id: "0.9", date: "4 Dec 2026", items: [
             "New: Last time on… on Episodes, a closed card with the full recap of the episode just before the one you watch next.",
             "Changed: Story so far is now one fold-out for each season, the current season open, with one sentence for each watched episode.",

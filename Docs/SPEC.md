@@ -92,8 +92,15 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Signs: "Journeys: N" chip; route colours; ruler chip "Measure" (green when on); dashed dark line = measured distance; "!" triangle box = not to be confused with; theory marks (hourglass Open, star Right, half circle Close, cross Wrong); grey-toned face = has died; speech-bubble "Wait, who?".
 - Guide: What's new 0.9; How it works lines of episodes, map, mine, families, quiz; new sections lore, theories, modes, waitwho (lines only, no pictures); six new lines in Signs in this app.
 
+## 0.10 name links
+- `RopCore/NameLinks.swift` — `NameIndex(lib)` finds character and place names in any text. Surfaces: each card's name, its other names (except "Nobody", "The Father", "Dark Lord"), the first and last word of a character's full name when only one card has it (Nori, Poppy, Bombadil; not Durin, not Brandyfoot, no roman numerals or apostrophes), a place name before " the " (Greenwood), and "the X" for every "The X". At least 3 letters; names with brackets skipped.
+- Matching: case-sensitive, accents ignored, whole words only (a hyphen counts as a word edge), longest name first, no overlaps. A surface two cards share at the same rank is never linked. If the longest name at a spot is not allowed, nothing shorter is tried there.
+- App (`Links.swift`): `AppModel.linked(text, except:)` makes an AttributedString with `rop://character/<id>` / `rop://place/<id>` links; allowed only when `model.character/place(id)` is visible (spoiler setting) and not the page's own card. `LinkedText` shows it with blue links (`.tint(Theme.blue)` + per-run foreground), no underline.
+- `RopStack` = NavigationStack with a path; its `openURL` turns a `rop://` link into a `Route` pushed on the path. All area screens use it (not the editor sheets or Settings). `Route.family(id)` added so Families uses value navigation too (`FamilyByID`).
+- Linked texts: episode summary + Things to notice; character who + spoiler; place who + spoiler; scene what + result; family intro + the names in How they are connected; prediction setup, question, hints, answer. Not linked: quiz, notes, text inside tappable cards/rows.
+
 ## Colours (one meaning each)
-Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
+Gold episodes · violet characters · green places/map · blue search and tappable names · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
 
 ## Build / tests
-`xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.
+`xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes, name links). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.

@@ -6,12 +6,12 @@ struct FamiliesView: View {
     @State private var tab = "Houses"
     var shown: [Family] { model.lib.families.filter { model.isVisible(episode: $0.unlockAt) || $0.unlockAt.isEmpty } }
     var body: some View {
-        NavigationStack {
+        RopStack {
             VStack(spacing: 0) {
             Picker("Show", selection: $tab) { Text("Houses").tag("Houses"); Text("Pairs").tag("Pairs") }.pickerStyle(.segmented).padding(.horizontal).padding(.bottom, 6).accessibilityIdentifier("familiesTab")
             if tab == "Pairs" { ScrollView { PairsList().padding().frame(maxWidth: 760).frame(maxWidth: .infinity) } } else {
             List(shown) { f in
-                NavigationLink { FamilyDetail(family: f) } label: {
+                NavigationLink(value: Route.family(f.id)) {
                     HStack(spacing: 12) {
                         Crest(family: f, size: 40)
                         VStack(alignment: .leading, spacing: 3) {
@@ -39,7 +39,7 @@ struct FamilyDetail: View {
                     Button { model.showOnMap(family) } label: {
                         VStack(spacing: 3) { Crest(family: family, size: 54); Text("Show on map").font(.caption2.weight(.semibold)).foregroundStyle(Theme.forest) }.frame(minWidth: 64, minHeight: 44)
                     }.buttonStyle(.plain).accessibilityLabel("Show \(family.name) on the map").accessibilityIdentifier("crest-\(family.id)")
-                    Text(family.intro).foregroundStyle(Theme.ink)
+                    LinkedText(family.intro).foregroundStyle(Theme.ink)
                 }
                 SpoilerBox(text: family.spoiler)
                 FamilyTree(family: family)
@@ -48,9 +48,9 @@ struct FamilyDetail: View {
                     DisclosureGroup { VStack(spacing: 6) {
                     ForEach(links, id: \.self) { l in
                         HStack(spacing: 8) {
-                            Text(model.character(l.from)?.name ?? "").fontWeight(.semibold)
+                            LinkedText(model.character(l.from)?.name ?? "").fontWeight(.semibold)
                             Text(l.how).foregroundStyle(Theme.violet)
-                            Text(model.character(l.to)?.name ?? "").fontWeight(.semibold)
+                            LinkedText(model.character(l.to)?.name ?? "").fontWeight(.semibold)
                             Spacer()
                         }.font(.subheadline).foregroundStyle(Theme.ink).padding(8).background(Theme.card, in: RoundedRectangle(cornerRadius: 10))
                     } }.padding(.top, 6) } label: { Text("All connections as a list").font(.system(.headline, design: .serif)).foregroundStyle(Theme.violet) }.tint(Theme.violet)
@@ -58,5 +58,14 @@ struct FamilyDetail: View {
             }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
         }
         .background(Paper()).navigationTitle(family.name).navigationBarTitleDisplayMode(.large)
+    }
+}
+
+/// A family opened by its id (from a link), so the families list can use the same navigation as every other page.
+struct FamilyByID: View {
+    @EnvironmentObject var model: AppModel
+    let id: String
+    var body: some View {
+        if let f = model.lib.families.first(where: { $0.id == id }) { FamilyDetail(family: f) }
     }
 }

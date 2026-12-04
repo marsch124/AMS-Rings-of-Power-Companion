@@ -6,7 +6,7 @@ struct EpisodesView: View {
     @Environment(\.ropNamespace) private var ns
     @State private var tapped = 0
     var body: some View {
-        NavigationStack {
+        RopStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     OnScreenStrip()
@@ -84,11 +84,11 @@ struct EpisodeDetail: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     HeroHeader(key: "places/\(Pics.episodePlace(e))", image: Pics.place(Pics.episodePlace(e)), title: e.title, subtitle: "Season \(e.season) · Episode \(e.number) · \(e.airDate)", height: 260)
-                    Text(e.summary).font(.body).foregroundStyle(Theme.ink)
+                    LinkedText(e.summary).font(.body).foregroundStyle(Theme.ink)
                     EpisodeNotes(episodeID: e.id)
                     if !e.keyMoments.isEmpty {
                         SectionTitle("Things to notice", Theme.gold)
-                        ForEach(e.keyMoments, id: \.self) { Label($0, systemImage: "circle.fill").labelStyle(Bullet()) }
+                        ForEach(e.keyMoments, id: \.self) { m in Label { LinkedText(m) } icon: { Image(systemName: "circle.fill") }.labelStyle(Bullet()) }
                     }
                     SectionTitle("Who is in it (\(e.characters.filter { model.character($0) != nil }.count))", Theme.violet)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
