@@ -2,9 +2,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var device = AppModel.deviceName
     var body: some View {
         NavigationStack {
             Form {
+                Section("This device") {
+                    TextField("Name shown on my stop mark", text: $device).onChange(of: device) { _, v in AppModel.deviceName = v }.accessibilityIdentifier("deviceName")
+                    Text("For example “iPad mini” or “Anna's iPad”, so you can tell which device saved the mark.").font(.footnote).foregroundStyle(Theme.soft)
+                }
                 Section("About") {
                     NavigationLink { HowItWorksView() } label: { Label("How it works", systemImage: "questionmark.circle") }
                     NavigationLink { WhatsNewView() } label: { Label("What's new", systemImage: "sparkles") }

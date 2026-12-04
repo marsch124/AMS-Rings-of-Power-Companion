@@ -18,6 +18,11 @@ final class AppModel: ObservableObject {
         let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         return "\(v) (\(b))"
     }()
+    /// The name shown on the stop mark; iOS hides the real device name, so it can be set in Settings.
+    static var deviceName: String {
+        get { UserDefaults.standard.string(forKey: "deviceName") ?? UIDevice.current.model }
+        set { UserDefaults.standard.set(newValue, forKey: "deviceName") }
+    }
     let lib: Library
     private let store: NoteStore
     @Published var notes: [Note] = []
@@ -40,7 +45,7 @@ final class AppModel: ObservableObject {
     }
     func save(_ n: Note) { store.save(n); reload() }
     func remove(_ n: Note) { store.remove(n); reload() }
-    func setBookmark(episodeID: String, seconds: Int) { store.saveBookmark(Bookmark(episodeID: episodeID, seconds: seconds, device: UIDevice.current.name)); reload() }
+    func setBookmark(episodeID: String, seconds: Int) { store.saveBookmark(Bookmark(episodeID: episodeID, seconds: seconds, device: AppModel.deviceName)); reload() }
     func clearBookmark() { store.clearBookmark(); reload() }
     func notes(for episodeID: String) -> [Note] { notes.filter { $0.episodeID == episodeID } }
 }

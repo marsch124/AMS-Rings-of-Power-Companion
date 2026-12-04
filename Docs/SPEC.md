@@ -18,6 +18,11 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - **My notes** — "I stopped at" card, Add comment (starts at the stop mark), all comments in story order per episode.
 - Portraits are drawn badges (colour + symbol = people, letters = name), never actor photos.
 
+## Scenes at places (0.2)
+- `events_s1.json` (74) and `events_s23.json` (100): place, episode, scene order, optional time (null everywhere: no source states one — never invent), what, who, result. Recaps rarely name places, so some placements are judgement; season 3 is thin.
+- Place page "What happened here": episode chip, scene or time, My note (comment for that episode), who chips, result. Map card shows the scene count.
+- Data test also checks event place, episode and character ids.
+
 ## My notes and the stop mark
 - Comment: episode, optional time (24:10, 1:02:03, or minutes), text. Return = new line, ⌘Return saves, Esc cancels. Swipe → Remove.
 - Stop mark: one per account; episode + time; shows when and on which device it was saved. Newest save wins. It is manual: the app cannot see what a streaming app is playing.

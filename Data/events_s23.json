@@ -1,0 +1,1288 @@
+[
+ {
+  "place": "lindon",
+  "episode": "s2e01",
+  "scene": 1,
+  "time": null,
+  "what": "High King Gil-galad decides the three Elven rings must be used to fight Sauron, even though Elrond objects.",
+  "who": [
+   "gil-galad",
+   "elrond"
+  ],
+  "result": "Elrond slips away with the rings to take them to Círdan."
+ },
+ {
+  "place": "lindon",
+  "episode": "s2e01",
+  "scene": 2,
+  "time": null,
+  "what": "Círdan is swayed when he sees the rings, and he, Galadriel and Gil-galad each put one on.",
+  "who": [
+   "cirdan",
+   "galadriel",
+   "gil-galad",
+   "elrond"
+  ],
+  "result": "The rings restore the Elves' fading power."
+ },
+ {
+  "place": "rhun",
+  "episode": "s2e01",
+  "scene": 3,
+  "time": null,
+  "what": "The Stranger and the Harfoot Nori get lost on the road to Rhûn, while Poppy follows with Harfoot maps.",
+  "who": [
+   "the-stranger",
+   "nori",
+   "poppy"
+  ],
+  "result": "The three are split up and the trip to Rhûn becomes a search."
+ },
+ {
+  "place": "mordor",
+  "episode": "s2e01",
+  "scene": 4,
+  "time": null,
+  "what": "Halbrand tells the Orc leader Adar that Sauron has returned, then offers to go to Eregion while Adar raises an army.",
+  "who": [
+   "halbrand",
+   "adar",
+   "sauron"
+  ],
+  "result": "Adar prepares his Orcs to march on Eregion."
+ },
+ {
+  "place": "mount-doom",
+  "episode": "s2e02",
+  "scene": 1,
+  "time": null,
+  "what": "Mount Doom erupts, which shakes the land far away.",
+  "who": [],
+  "result": "The earthquake damages the Dwarf kingdom of Khazad-dûm."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s2e02",
+  "scene": 2,
+  "time": null,
+  "what": "The earthquake damages the Dwarf halls and withers their crops, but King Durin III and Prince Durin IV still refuse to make peace.",
+  "who": [
+   "durin-iii",
+   "durin-iv",
+   "disa"
+  ],
+  "result": "The Dwarf royal family stays split just as trouble grows."
+ },
+ {
+  "place": "lindon",
+  "episode": "s2e02",
+  "scene": 3,
+  "time": null,
+  "what": "Galadriel sees a vision of Celebrimbor's death and asks to go to Eregion; Gil-galad agrees if Elrond leads her group.",
+  "who": [
+   "galadriel",
+   "gil-galad",
+   "elrond",
+   "cirdan"
+  ],
+  "result": "Círdan talks Elrond into going, so Galadriel and Elrond set off for Eregion."
+ },
+ {
+  "place": "rhun",
+  "episode": "s2e02",
+  "scene": 4,
+  "time": null,
+  "what": "A Dark Wizard sends riders after the Stranger. The Stranger finds a staff and calls up a sandstorm but loses control of it.",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard",
+   "nori",
+   "poppy"
+  ],
+  "result": "The staff falls apart and the storm sweeps Nori and Poppy away."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e02",
+  "scene": 5,
+  "time": null,
+  "what": "Halbrand, who is really Sauron, refuses to leave the gates of Eregion.",
+  "who": [
+   "halbrand",
+   "sauron"
+  ],
+  "result": "Celebrimbor finally agrees to speak with him."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e02",
+  "scene": 6,
+  "time": null,
+  "what": "Celebrimbor talks with Halbrand and is persuaded he is Annatar, 'Lord of Gifts', sent by the gods to help make rings for Dwarves and Men.",
+  "who": [
+   "celebrimbor",
+   "sauron",
+   "halbrand"
+  ],
+  "result": "Celebrimbor trusts Sauron and takes him in."
+ },
+ {
+  "place": "southlands",
+  "episode": "s2e03",
+  "scene": 1,
+  "time": null,
+  "what": "Isildur is found alive in a giant spider nest by his horse Berek, who helps him escape.",
+  "who": [
+   "isildur"
+  ],
+  "result": "He sets out for the Númenórean colony of Pelargir."
+ },
+ {
+  "place": "southlands",
+  "episode": "s2e03",
+  "scene": 2,
+  "time": null,
+  "what": "On the way Isildur meets Estrid, a young woman secretly marked with Adar's brand. Wild Men attack and steal Berek, and Arondir rescues them.",
+  "who": [
+   "isildur",
+   "estrid",
+   "arondir"
+  ],
+  "result": "Theo offers to help steal the horse back."
+ },
+ {
+  "place": "southlands",
+  "episode": "s2e03",
+  "scene": 3,
+  "time": null,
+  "what": "Theo goes after the Wild Men with the others.",
+  "who": [
+   "theo",
+   "isildur",
+   "arondir"
+  ],
+  "result": "Theo and the Wild Men are captured by an unknown force."
+ },
+ {
+  "place": "pelargir",
+  "episode": "s2e03",
+  "scene": 4,
+  "time": null,
+  "what": "Isildur heads for the Númenórean colony of Pelargir with Estrid.",
+  "who": [
+   "isildur",
+   "estrid"
+  ],
+  "result": "The trip is cut short by the Wild Men attack."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e03",
+  "scene": 5,
+  "time": null,
+  "what": "Isildur's sister Eärien reveals that Queen Regent Míriel has been using an Elvish palantír.",
+  "who": [
+   "earien",
+   "miriel",
+   "isildur"
+  ],
+  "result": "The secret about the seeing-stone comes into the open."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e03",
+  "scene": 6,
+  "time": null,
+  "what": "Míriel's coronation is interrupted when a Great Eagle appears. Lord Belzagar says it shows support for Pharazôn.",
+  "who": [
+   "miriel",
+   "pharazon",
+   "belzagar"
+  ],
+  "result": "The sign is used to build support for Pharazôn."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e03",
+  "scene": 7,
+  "time": null,
+  "what": "Celebrimbor and Annatar ask the Dwarves for mithril. Durin III agrees even though Durin IV distrusts Annatar.",
+  "who": [
+   "celebrimbor",
+   "sauron",
+   "durin-iii",
+   "durin-iv"
+  ],
+  "result": "Mithril is promised for more rings."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s2e03",
+  "scene": 8,
+  "time": null,
+  "what": "Durin III agrees to give mithril, despite his son's doubts about Annatar.",
+  "who": [
+   "durin-iii",
+   "durin-iv"
+  ],
+  "result": "It deepens the quarrel between father and son."
+ },
+ {
+  "place": "bombadils-forest",
+  "episode": "s2e04",
+  "scene": 1,
+  "time": null,
+  "what": "The Stranger meets Tom Bombadil.",
+  "who": [
+   "the-stranger",
+   "tom-bombadil"
+  ],
+  "result": "Tom becomes his guide in Rhûn."
+ },
+ {
+  "place": "suzat",
+  "episode": "s2e04",
+  "scene": 2,
+  "time": null,
+  "what": "Nori and Poppy find a community of Stoors in a desert canyon and learn the Harfoots descend from a Stoor who left Rhûn.",
+  "who": [
+   "nori",
+   "poppy"
+  ],
+  "result": "They learn where their people came from."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e04",
+  "scene": 3,
+  "time": null,
+  "what": "Elrond and Galadriel find a lightning-struck bridge, take a dangerous road and fight Barrow-wights before reaching Adar's army.",
+  "who": [
+   "elrond",
+   "galadriel",
+   "adar"
+  ],
+  "result": "They cannot get past the army."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e04",
+  "scene": 4,
+  "time": null,
+  "what": "Galadriel gives her ring Nenya to Elrond, tells him to warn Gil-galad, and stays behind to hold off the Orcs.",
+  "who": [
+   "galadriel",
+   "elrond",
+   "adar"
+  ],
+  "result": "Adar captures Galadriel."
+ },
+ {
+  "place": "southlands",
+  "episode": "s2e04",
+  "scene": 5,
+  "time": null,
+  "what": "Arondir learns Estrid is a Wild Man. Isildur and Arondir are trapped in a mud pit, and Estrid frees them to win back Isildur's trust.",
+  "who": [
+   "arondir",
+   "isildur",
+   "estrid"
+  ],
+  "result": "Two Ents then confront them."
+ },
+ {
+  "place": "southlands",
+  "episode": "s2e04",
+  "scene": 6,
+  "time": null,
+  "what": "Two Ents hold Theo and the Wild Men prisoner because of logging by the Wild Men and Adar's army. Arondir promises to protect the forest.",
+  "who": [
+   "arondir",
+   "theo",
+   "isildur",
+   "estrid",
+   "hagen"
+  ],
+  "result": "The Ents free the prisoners, including Hagen, Estrid's betrothed."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s2e05",
+  "scene": 1,
+  "time": null,
+  "what": "Durin III uses a new ring to rebuild the mines and bring sunlight back to the halls, but it makes him greedy.",
+  "who": [
+   "durin-iii",
+   "disa",
+   "durin-iv"
+  ],
+  "result": "He ignores Disa's warning that something evil may wake beneath the mines."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e05",
+  "scene": 2,
+  "time": null,
+  "what": "Annatar pushes for rings for Men and Celebrimbor first refuses. Annatar then blames him for lying to Gil-galad about making more rings.",
+  "who": [
+   "celebrimbor",
+   "sauron",
+   "durin-iv"
+  ],
+  "result": "Celebrimbor agrees to make rings for Men to make up for it."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e05",
+  "scene": 3,
+  "time": null,
+  "what": "The new king Ar-Pharazôn sends his son Kemen to put down the Faithful. Kemen breaks up a memorial service and kills Valandil.",
+  "who": [
+   "pharazon",
+   "kemen",
+   "valandil",
+   "isildur"
+  ],
+  "result": "Violence between the king's side and the Faithful grows."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e05",
+  "scene": 4,
+  "time": null,
+  "what": "Elendil is blamed for the riot and arrested.",
+  "who": [
+   "elendil",
+   "pharazon",
+   "kemen"
+  ],
+  "result": "Elendil is held for trial."
+ },
+ {
+  "place": "lindon",
+  "episode": "s2e05",
+  "scene": 5,
+  "time": null,
+  "what": "Elrond reaches Lindon and warns Gil-galad.",
+  "who": [
+   "elrond",
+   "gil-galad"
+  ],
+  "result": "Gil-galad now knows what is happening at Eregion."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e06",
+  "scene": 1,
+  "time": null,
+  "what": "Celebrimbor works only on rings for Men. Annatar offers to run Eregion's daily business and gives him a container he says holds mithril.",
+  "who": [
+   "celebrimbor",
+   "sauron"
+  ],
+  "result": "Sauron gains control of Eregion's affairs."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e06",
+  "scene": 2,
+  "time": null,
+  "what": "Outside the city, Adar tells Galadriel that Morgoth's crown once destroyed Sauron's earlier form and, with the Elven rings, could destroy him for good.",
+  "who": [
+   "adar",
+   "galadriel",
+   "sauron",
+   "morgoth"
+  ],
+  "result": "Galadriel sees that Sauron lured Adar's army to Eregion, but Adar ignores her and starts the siege."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e06",
+  "scene": 3,
+  "time": null,
+  "what": "Elendil refuses to swear loyalty to Ar-Pharazôn and is sentenced to trial by abyss, to be thrown to the Sea Worm.",
+  "who": [
+   "elendil",
+   "pharazon",
+   "miriel"
+  ],
+  "result": "Míriel claims the right to take his place."
+ },
+ {
+  "place": "numenor",
+  "episode": "s2e06",
+  "scene": 4,
+  "time": null,
+  "what": "Míriel is thrown into the sea to face the Sea Worm, and the creature spares her.",
+  "who": [
+   "miriel",
+   "pharazon",
+   "elendil"
+  ],
+  "result": "The Faithful hail her as Queen of the Sea."
+ },
+ {
+  "place": "bombadils-forest",
+  "episode": "s2e06",
+  "scene": 5,
+  "time": null,
+  "what": "Tom Bombadil takes the Stranger to a forest of dead trees to find a magic staff. The Stranger has a vision of Nori and Poppy in danger.",
+  "who": [
+   "tom-bombadil",
+   "the-stranger",
+   "the-dark-wizard",
+   "nori",
+   "poppy"
+  ],
+  "result": "He must choose between helping them and his own destiny."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e07",
+  "scene": 1,
+  "time": null,
+  "what": "Orcs aim trebuchets at the mountains, causing a rockslide that blocks the river. They storm the walls on foot.",
+  "who": [
+   "adar"
+  ],
+  "result": "The siege of Eregion begins in earnest."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s2e07",
+  "scene": 2,
+  "time": null,
+  "what": "Elrond asks Durin IV for help. Durin IV refuses because Durin III is mining more mithril, risking waking the evil below.",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "durin-iii"
+  ],
+  "result": "No Dwarf help reaches Eregion."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e07",
+  "scene": 3,
+  "time": null,
+  "what": "Celebrimbor makes nine rings for Men but senses he is trapped in an illusion. Annatar ends it and reveals the rings hold Sauron's blood, not mithril.",
+  "who": [
+   "celebrimbor",
+   "sauron"
+  ],
+  "result": "Celebrimbor now knows who Annatar really is."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e07",
+  "scene": 4,
+  "time": null,
+  "what": "Celebrimbor tries to flee with the nine rings; Galadriel, who has sneaked into the city with Arondir's help, takes them while he stays to delay Sauron.",
+  "who": [
+   "celebrimbor",
+   "galadriel",
+   "arondir",
+   "sauron"
+  ],
+  "result": "Galadriel escapes with the nine rings."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e07",
+  "scene": 5,
+  "time": null,
+  "what": "Elrond, Gil-galad and Lindon's army attack the Orcs. At sunrise a few Elves face a new Orc wave led by Adar.",
+  "who": [
+   "elrond",
+   "gil-galad",
+   "adar"
+  ],
+  "result": "Durin IV does not arrive, and Elrond is let down."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e07",
+  "scene": 6,
+  "time": null,
+  "what": "Adar stabs Arondir and takes Nenya from Elrond.",
+  "who": [
+   "adar",
+   "arondir",
+   "elrond"
+  ],
+  "result": "The Elves lose a ring and a fighter."
+ },
+ {
+  "place": "lindon",
+  "episode": "s2e07",
+  "scene": 7,
+  "time": null,
+  "what": "Lindon's army, led by Gil-galad, marches out to Eregion.",
+  "who": [
+   "gil-galad",
+   "elrond"
+  ],
+  "result": "The army reaches the battle."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s2e08",
+  "scene": 1,
+  "time": null,
+  "what": "The Balrog attacks Durin III beneath the mithril mine. He names Durin IV king, then fights as the cavern collapses.",
+  "who": [
+   "durin-iii",
+   "durin-iv",
+   "durins-bane"
+  ],
+  "result": "Durin IV becomes king and the Dwarves sends help to the Elves."
+ },
+ {
+  "place": "rhun",
+  "episode": "s2e08",
+  "scene": 2,
+  "time": null,
+  "what": "The Stranger rejects the Dark Wizard's offer to take Sauron's place, and the Dark Wizard destroys the canyon.",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard"
+  ],
+  "result": "The Stranger finds a staff and comes to believe he will be called Gandalf."
+ },
+ {
+  "place": "suzat",
+  "episode": "s2e08",
+  "scene": 3,
+  "time": null,
+  "what": "The Dark Wizard destroys the canyon, forcing the Stoors to move on, and Nori and Poppy go with them.",
+  "who": [
+   "nori",
+   "poppy",
+   "the-dark-wizard"
+  ],
+  "result": "The Stoors leave their home."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s2e08",
+  "scene": 4,
+  "time": null,
+  "what": "Ar-Pharazôn learns from the palantír that Halbrand is Sauron and accuses Míriel of working with him.",
+  "who": [
+   "pharazon",
+   "miriel",
+   "halbrand",
+   "sauron"
+  ],
+  "result": "Her trial is discredited and the Faithful are arrested, except Elendil."
+ },
+ {
+  "place": "numenor",
+  "episode": "s2e08",
+  "scene": 5,
+  "time": null,
+  "what": "Elendil escapes west with the sword Narsil.",
+  "who": [
+   "elendil"
+  ],
+  "result": "He flees while his people are arrested."
+ },
+ {
+  "place": "pelargir",
+  "episode": "s2e08",
+  "scene": 6,
+  "time": null,
+  "what": "Kemen claims Pelargir as a military outpost and forbids Estrid to return to Númenor with Isildur.",
+  "who": [
+   "kemen",
+   "isildur",
+   "estrid",
+   "hagen"
+  ],
+  "result": "Isildur leaves Estrid with Hagen."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s2e08",
+  "scene": 7,
+  "time": null,
+  "what": "Sauron kills Celebrimbor and takes the nine rings from Galadriel.",
+  "who": [
+   "sauron",
+   "celebrimbor",
+   "galadriel"
+  ],
+  "result": "Sauron now holds the nine rings for Men."
+ },
+ {
+  "place": "eregion",
+  "episode": "s2e08",
+  "scene": 8,
+  "time": null,
+  "what": "Disillusioned Orcs kill Adar. Durin IV sends his army to help the Elves.",
+  "who": [
+   "adar",
+   "durin-iv"
+  ],
+  "result": "The Orc army breaks apart."
+ },
+ {
+  "place": "rivendell",
+  "episode": "s2e08",
+  "scene": 9,
+  "time": null,
+  "what": "Gil-galad, Elrond, Arondir, Galadriel and other survivors escape to a valley north of Eregion.",
+  "who": [
+   "gil-galad",
+   "elrond",
+   "arondir",
+   "galadriel"
+  ],
+  "result": "They decide to stand together against Sauron; Elrond's refuge there is the start of Rivendell."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e01",
+  "scene": 1,
+  "time": null,
+  "what": "Five years into the war Sauron tries to forge a master ring, but he does not know how the Elven rings were made.",
+  "who": [
+   "sauron"
+  ],
+  "result": "He gives corrupted rings to Men instead, creating the Nazgnagôl."
+ },
+ {
+  "place": "mordor",
+  "episode": "s3e01",
+  "scene": 2,
+  "time": null,
+  "what": "Sauron's first try at forging a ring fails: an Orc dies in the fire and the ring melts with him.",
+  "who": [
+   "sauron"
+  ],
+  "result": "He realises he needs Celebrimbor's craft or another Elven smith."
+ },
+ {
+  "place": "rhun",
+  "episode": "s3e01",
+  "scene": 3,
+  "time": null,
+  "what": "Sauron hands out corrupted rings to Men, including Khamûl, who promises an army from Rhûn.",
+  "who": [
+   "sauron",
+   "khamul",
+   "the-dark-wizard"
+  ],
+  "result": "The first of the ring-servants is made."
+ },
+ {
+  "place": "rivendell",
+  "episode": "s3e01",
+  "scene": 4,
+  "time": null,
+  "what": "Galadriel is haunted by visions at Rivendell, while Arondir is troubled by failing to protect Theo.",
+  "who": [
+   "galadriel",
+   "arondir",
+   "theo"
+  ],
+  "result": "Both are hunted by their pasts as the war goes on."
+ },
+ {
+  "place": "lossoth-lands",
+  "episode": "s3e01",
+  "scene": 5,
+  "time": null,
+  "what": "Galadriel and Arondir face a ring-servant who demands her ring, breaks her sword and survives her attacks. The sources I found are not clear where this takes place.",
+  "who": [
+   "galadriel",
+   "arondir"
+  ],
+  "result": "It shows how dangerous the ring-servants are."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e01",
+  "scene": 6,
+  "time": null,
+  "what": "Durin IV refuses to hand over the Dwarven rings to Thrain, and the Orc Marnûkh surrenders there.",
+  "who": [
+   "durin-iv",
+   "thrain",
+   "marnukh"
+  ],
+  "result": "Marnûkh later tells the Elves what Sauron is planning."
+ },
+ {
+  "place": "pelargir",
+  "episode": "s3e01",
+  "scene": 7,
+  "time": null,
+  "what": "Theo and other Men from Pelargir set out for Mordor to seek a ring.",
+  "who": [
+   "theo"
+  ],
+  "result": "Their journey leads to Sauron."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s3e02",
+  "scene": 1,
+  "time": null,
+  "what": "King Ar-Pharazôn survives an assassination attempt by the Faithful.",
+  "who": [
+   "pharazon",
+   "isildur"
+  ],
+  "result": "He turns against the Faithful havens."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s3e02",
+  "scene": 2,
+  "time": null,
+  "what": "Eärien learns of the king's plan against the Faithful havens, is captured and takes her own life.",
+  "who": [
+   "earien",
+   "pharazon"
+  ],
+  "result": "Isildur is left in grief."
+ },
+ {
+  "place": "numenor",
+  "episode": "s3e02",
+  "scene": 3,
+  "time": null,
+  "what": "Isildur warns Elendil in western Númenor.",
+  "who": [
+   "isildur",
+   "elendil"
+  ],
+  "result": "The Faithful are warned about the king's plan."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e02",
+  "scene": 4,
+  "time": null,
+  "what": "Marnûkh tells Galadriel, Arondir and Elrond that Maitalle, the last Elven-smith, is held in Gundabad. Thrain makes a secret deal with the ring-servants.",
+  "who": [
+   "marnukh",
+   "galadriel",
+   "arondir",
+   "elrond",
+   "thrain"
+  ],
+  "result": "The Elves plan a rescue; Thrain plots against Durin IV."
+ },
+ {
+  "place": "lindon",
+  "episode": "s3e02",
+  "scene": 5,
+  "time": null,
+  "what": "Gil-galad agrees to seek help from Númenor.",
+  "who": [
+   "gil-galad",
+   "elrond"
+  ],
+  "result": "Elrond and Gil-galad later sail for Númenor."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e02",
+  "scene": 6,
+  "time": null,
+  "what": "Sauron offers Theo a ring.",
+  "who": [
+   "sauron",
+   "theo"
+  ],
+  "result": "Theo is pulled toward Sauron."
+ },
+ {
+  "place": "gundabad",
+  "episode": "s3e02",
+  "scene": 7,
+  "time": null,
+  "what": "Marnûkh reveals that Maitalle, the last Elven-smith, is held at Gundabad.",
+  "who": [
+   "marnukh",
+   "maitalle"
+  ],
+  "result": "Galadriel and Arondir plan to rescue her."
+ },
+ {
+  "place": "rhun",
+  "episode": "s3e03",
+  "scene": 1,
+  "time": null,
+  "what": "Khamûl takes power with his ring, and Rhûn's army pledges to Sauron.",
+  "who": [
+   "khamul",
+   "the-dark-wizard"
+  ],
+  "result": "Rhûn joins Sauron's cause."
+ },
+ {
+  "place": "rhun",
+  "episode": "s3e03",
+  "scene": 2,
+  "time": null,
+  "what": "Gandalf and Tom Bombadil watch from the crowd. Gandalf is spotted, escapes and frees a mind-controlled war elephant.",
+  "who": [
+   "the-stranger",
+   "tom-bombadil"
+  ],
+  "result": "He is now working openly against the Dark Wizard."
+ },
+ {
+  "place": "bombadils-forest",
+  "episode": "s3e03",
+  "scene": 3,
+  "time": null,
+  "what": "Gandalf has a vision of the Secret Fire and learns the Dark Wizard was once named Pallando.",
+  "who": [
+   "the-stranger",
+   "tom-bombadil",
+   "the-dark-wizard"
+  ],
+  "result": "He believes his task is to save Pallando, not just beat him."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e03",
+  "scene": 4,
+  "time": null,
+  "what": "Sauron learns Maitalle was taken to Gundabad and orders Orcs to seize her.",
+  "who": [
+   "sauron",
+   "maitalle"
+  ],
+  "result": "The race to Gundabad begins."
+ },
+ {
+  "place": "numenor",
+  "episode": "s3e03",
+  "scene": 5,
+  "time": null,
+  "what": "Elendil and Anárion walk into a trap in western Númenor, set by Kemen.",
+  "who": [
+   "elendil",
+   "anarion",
+   "kemen"
+  ],
+  "result": "Elendil is captured and Anárion cannot stop it."
+ },
+ {
+  "place": "gundabad",
+  "episode": "s3e03",
+  "scene": 6,
+  "time": null,
+  "what": "Galadriel, Arondir and Marnûkh travel toward Gundabad; Arondir rejoins them after deciding Marnûkh was honest.",
+  "who": [
+   "galadriel",
+   "arondir",
+   "marnukh"
+  ],
+  "result": "The three reach the mountain."
+ },
+ {
+  "place": "gundabad",
+  "episode": "s3e04",
+  "scene": 1,
+  "time": null,
+  "what": "Galadriel, Arondir and Marnûkh enter Gundabad and find Maitalle dead and Celeborn alive.",
+  "who": [
+   "galadriel",
+   "arondir",
+   "marnukh",
+   "celeborn",
+   "maitalle"
+  ],
+  "result": "Celeborn joins their escape."
+ },
+ {
+  "place": "gundabad",
+  "episode": "s3e04",
+  "scene": 2,
+  "time": null,
+  "what": "Sauron and the ring-servants arrive on fell beasts. The ring-servant who strikes Marnûkh is revealed to be Theo, and he kills Arondir on Sauron's word.",
+  "who": [
+   "sauron",
+   "theo",
+   "arondir",
+   "marnukh",
+   "galadriel"
+  ],
+  "result": "Arondir dies."
+ },
+ {
+  "place": "gundabad",
+  "episode": "s3e04",
+  "scene": 3,
+  "time": null,
+  "what": "Celeborn pulls Galadriel off a cliff and the Great Eagle Landroval catches them.",
+  "who": [
+   "galadriel",
+   "celeborn"
+  ],
+  "result": "The two escape together."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e04",
+  "scene": 4,
+  "time": null,
+  "what": "Disa admits a past affair with Thrain. Thrain challenges Durin IV's claim and beats him in a trial by combat.",
+  "who": [
+   "thrain",
+   "durin-iv",
+   "disa",
+   "narvi"
+  ],
+  "result": "Thrain becomes king of Khazad-dûm."
+ },
+ {
+  "place": "lindon",
+  "episode": "s3e04",
+  "scene": 5,
+  "time": null,
+  "what": "Elrond persuades Gil-galad to seek Númenor's help, and Gil-galad agrees to go in person.",
+  "who": [
+   "elrond",
+   "gil-galad",
+   "cirdan"
+  ],
+  "result": "They set out for Númenor."
+ },
+ {
+  "place": "numenor",
+  "episode": "s3e04",
+  "scene": 6,
+  "time": null,
+  "what": "Kemen takes Elendil to Pharazôn, but Anárion's men ambush the escort.",
+  "who": [
+   "kemen",
+   "elendil",
+   "anarion"
+  ],
+  "result": "Kemen is taken prisoner by the Faithful."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e05",
+  "scene": 1,
+  "time": null,
+  "what": "Sauron breaks the Orc Marnûkh by telling him he killed his children. Marnûkh gives up the Eagle's route.",
+  "who": [
+   "sauron",
+   "marnukh",
+   "theo"
+  ],
+  "result": "Sauron learns Galadriel and Celeborn went to the Greenwood."
+ },
+ {
+  "place": "greenwood",
+  "episode": "s3e05",
+  "scene": 2,
+  "time": null,
+  "what": "Celeborn and Galadriel hide in a tree. Celeborn tells how he survived, and Galadriel falls after a vision.",
+  "who": [
+   "celeborn",
+   "galadriel"
+  ],
+  "result": "Orcs find them."
+ },
+ {
+  "place": "greenwood",
+  "episode": "s3e05",
+  "scene": 3,
+  "time": null,
+  "what": "Celeborn surrenders to save Galadriel.",
+  "who": [
+   "celeborn",
+   "galadriel",
+   "sauron"
+  ],
+  "result": "Sauron takes him to Mordor."
+ },
+ {
+  "place": "mordor",
+  "episode": "s3e05",
+  "scene": 4,
+  "time": null,
+  "what": "Sauron takes Celeborn prisoner after capturing him in the Greenwood.",
+  "who": [
+   "sauron",
+   "celeborn"
+  ],
+  "result": "Celeborn is held in Barad-dûr."
+ },
+ {
+  "place": "numenor",
+  "episode": "s3e05",
+  "scene": 5,
+  "time": null,
+  "what": "Elrond and Gil-galad reach Númenor looking for allies. Elrond remembers his brother Elros choosing a mortal life.",
+  "who": [
+   "elrond",
+   "gil-galad",
+   "elros",
+   "pharazon"
+  ],
+  "result": "Pharazôn says he will help once the Faithful are dealt with."
+ },
+ {
+  "place": "rhun",
+  "episode": "s3e05",
+  "scene": 6,
+  "time": null,
+  "what": "Gandalf tries to turn the Dark Wizard but fails and is captured by Khamûl.",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard",
+   "khamul"
+  ],
+  "result": "He is carried off toward Mordor."
+ },
+ {
+  "place": "greenwood",
+  "episode": "s3e06",
+  "scene": 1,
+  "time": null,
+  "what": "Theo begs Galadriel for help to destroy his ring. She takes it from his hand and they set off toward Mordor.",
+  "who": [
+   "theo",
+   "galadriel"
+  ],
+  "result": "They become unlikely allies."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e06",
+  "scene": 2,
+  "time": null,
+  "what": "Sauron tortures Celeborn. Disguised as Galadriel he tricks him into saying the Elven rings used gold and silver from Valinor.",
+  "who": [
+   "sauron",
+   "celeborn",
+   "galadriel"
+  ],
+  "result": "Sauron learns he already owns what he needs to forge a master ring."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e06",
+  "scene": 3,
+  "time": null,
+  "what": "Thrain forces Disa to find the Dwarven rings, but she lures guards away and frees Durin IV.",
+  "who": [
+   "thrain",
+   "disa",
+   "durin-iv"
+  ],
+  "result": "Durin IV escapes his cell."
+ },
+ {
+  "place": "numenor",
+  "episode": "s3e06",
+  "scene": 4,
+  "time": null,
+  "what": "Gil-galad restores Míriel's sight with his ring. Pharazôn proposes marriage to her to unite Númenor.",
+  "who": [
+   "gil-galad",
+   "miriel",
+   "pharazon",
+   "elrond"
+  ],
+  "result": "A wedding is set up."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s3e06",
+  "scene": 5,
+  "time": null,
+  "what": "Gil-galad and Elrond help make peace between the Faithful and the king's side as Pharazôn proposes to Míriel.",
+  "who": [
+   "gil-galad",
+   "elrond",
+   "miriel",
+   "pharazon",
+   "elendil"
+  ],
+  "result": "Elendil rushes to stop the wedding."
+ },
+ {
+  "place": "mount-doom",
+  "episode": "s3e07",
+  "scene": 1,
+  "time": null,
+  "what": "Sauron has Orcs haul an anvil into the volcano, but the mountain throws him back and he flees.",
+  "who": [
+   "sauron"
+  ],
+  "result": "He must find another way to forge the ring."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e07",
+  "scene": 2,
+  "time": null,
+  "what": "Sauron visits the sleeping Balrog under the mines and asks how to survive Mount Doom's fire. He promises it Khazad-dûm.",
+  "who": [
+   "sauron",
+   "durins-bane"
+  ],
+  "result": "The Balrog gives him the advice he needs."
+ },
+ {
+  "place": "mount-doom",
+  "episode": "s3e07",
+  "scene": 3,
+  "time": null,
+  "what": "Sauron forges the One Ring, pouring his spirit into it, and collapses.",
+  "who": [
+   "sauron",
+   "durins-bane"
+  ],
+  "result": "The One Ring now exists."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e07",
+  "scene": 4,
+  "time": null,
+  "what": "Galadriel sneaks in and frees Celeborn, heals him and leaves. Theo stays behind and his ring survives the molten metal.",
+  "who": [
+   "galadriel",
+   "celeborn",
+   "theo"
+  ],
+  "result": "Galadriel and Celeborn leave to warn the Elves."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s3e07",
+  "scene": 5,
+  "time": null,
+  "what": "Thrain pledges himself to Sauron and Durin IV's family is banished. They escape with one ring, and Thrain has only six.",
+  "who": [
+   "thrain",
+   "durin-iv",
+   "disa",
+   "narvi",
+   "gerda",
+   "gamli"
+  ],
+  "result": "Durin IV's family heads for Rivendell with the seventh ring."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s3e07",
+  "scene": 6,
+  "time": null,
+  "what": "Míriel marries Ar-Pharazôn despite loving Elendil, with Elrond officiating. The fleet then sails for Middle-earth.",
+  "who": [
+   "miriel",
+   "pharazon",
+   "elendil",
+   "elrond"
+  ],
+  "result": "Númenor's fleet sails."
+ },
+ {
+  "place": "rhun",
+  "episode": "s3e07",
+  "scene": 7,
+  "time": null,
+  "what": "Gandalf and Pallando meet and talk about Sauron.",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard"
+  ],
+  "result": "Their talk sets up the finale."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e08",
+  "scene": 1,
+  "time": null,
+  "what": "Sauron proclaims the One Ring and takes control of Theo, the Orcs and the followers of the Dark Wizard and Khamûl.",
+  "who": [
+   "sauron",
+   "theo",
+   "khamul"
+  ],
+  "result": "He marches out to face the Númenóreans."
+ },
+ {
+  "place": "barad-dur",
+  "episode": "s3e08",
+  "scene": 2,
+  "time": null,
+  "what": "Gandalf refuses Sauron's offers, frees the Dark Wizard, who takes back the name Pallando, and they throw Khamûl from the tower.",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard",
+   "khamul",
+   "sauron"
+  ],
+  "result": "Pallando dies and his followers abandon Sauron."
+ },
+ {
+  "place": "umbar",
+  "episode": "s3e08",
+  "scene": 3,
+  "time": null,
+  "what": "The Númenórean army lands at Umbar near Mordor, where Elrond urges Pharazôn to help defend the Elves.",
+  "who": [
+   "pharazon",
+   "elrond",
+   "gil-galad"
+  ],
+  "result": "Galadriel and Celeborn join them."
+ },
+ {
+  "place": "mordor",
+  "episode": "s3e08",
+  "scene": 4,
+  "time": null,
+  "what": "Galadriel and Celeborn reach the Númenórean army, and Elrond rallies the men with a speech about Elros.",
+  "who": [
+   "galadriel",
+   "celeborn",
+   "elrond",
+   "gil-galad",
+   "pharazon"
+  ],
+  "result": "Nobody deserts."
+ },
+ {
+  "place": "mordor",
+  "episode": "s3e08",
+  "scene": 5,
+  "time": null,
+  "what": "Sauron, facing equal strength, walks out and kneels to Pharazôn, offering surrender.",
+  "who": [
+   "sauron",
+   "pharazon",
+   "galadriel"
+  ],
+  "result": "The surrender is probably a trap."
+ },
+ {
+  "place": "lothlorien",
+  "episode": "s3e08",
+  "scene": 6,
+  "time": null,
+  "what": "Gil-galad and Elrond help Galadriel and Celeborn take on the roles of Lord and Lady of Lothlórien.",
+  "who": [
+   "gil-galad",
+   "elrond",
+   "galadriel",
+   "celeborn"
+  ],
+  "result": "The two begin to plan their forest realm."
+ }
+]

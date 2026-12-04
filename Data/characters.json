@@ -1,2244 +1,2238 @@
 [
-  {
-    "id": "galadriel",
-    "name": "Galadriel",
-    "aka": [
-      "Lady Galadriel"
-    ],
-    "actor": "Morfydd Clark",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf warrior, hunts Sauron",
-    "who": "A fierce Elf commander who is sure the great enemy Sauron is still alive. She is stubborn, proud and brave, and often at odds with other Elves who want peace.",
-    "spoiler": "Her older brother Finrod died hunting Sauron. In Season 3 she reunites with her husband Celeborn and the two plan to build a realm in Lórien.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "finrod",
-        "how": "brother"
-      },
-      {
-        "id": "elrond",
-        "how": "friend"
-      },
-      {
-        "id": "gil-galad",
-        "how": "ally"
-      },
-      {
-        "id": "celeborn",
-        "how": "husband"
-      },
-      {
-        "id": "halbrand",
-        "how": "ally, then more"
-      },
-      {
-        "id": "celebrimbor",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "lindon",
-      "forodwaith",
-      "numenor",
-      "eregion"
-    ]
-  },
-  {
+ {
+  "id": "galadriel",
+  "name": "Galadriel",
+  "aka": [
+   "Lady Galadriel"
+  ],
+  "actor": "Morfydd Clark",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf warrior, hunts Sauron",
+  "who": "A fierce Elf commander who is sure the great enemy Sauron is still alive. She is stubborn, proud and brave, and often at odds with other Elves who want peace.",
+  "spoiler": "Her older brother Finrod died hunting Sauron. In Season 3 she reunites with her husband Celeborn and the two plan to build a realm in Lórien.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
     "id": "finrod",
-    "name": "Finrod",
-    "aka": [
-      "Finrod Felagund"
-    ],
-    "actor": "Will Fletcher",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Galadriel's brother, dead hunter of Sauron",
-    "who": "Galadriel's older brother, a noble Elf who went to fight the dark lord. He appears in Galadriel's memories.",
-    "spoiler": "Killed by Sauron's forces while hunting him, which drives Galadriel on.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "galadriel",
-        "how": "sister"
-      }
-    ],
-    "places": [
-      "valinor"
-    ]
-  },
-  {
+    "how": "brother"
+   },
+   {
     "id": "elrond",
-    "name": "Elrond",
-    "aka": [],
-    "actor": "Robert Aramayo",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Half-Elf diplomat, friend of the Dwarves",
-    "who": "A young half-Elf who works for the High King Gil-galad as an envoy. He is warm, clever and close friends with Prince Durin of the Dwarves.",
-    "spoiler": "His brother Elros chose a mortal life and became the first king of Númenor (Season 3 shows him in a flashback). In the series Elrond founds Rivendell.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "gil-galad",
-        "how": "king he serves"
-      },
-      {
-        "id": "durin-iv",
-        "how": "best friend"
-      },
-      {
-        "id": "celebrimbor",
-        "how": "ally"
-      },
-      {
-        "id": "galadriel",
-        "how": "friend"
-      },
-      {
-        "id": "elros",
-        "how": "brother"
-      }
-    ],
-    "places": [
-      "lindon",
-      "khazad-dum",
-      "eregion",
-      "rivendell"
-    ]
-  },
-  {
+    "how": "friend"
+   },
+   {
     "id": "gil-galad",
-    "name": "Gil-galad",
-    "aka": [],
-    "actor": "Benjamin Walker",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "High King of the Elves in Lindon",
-    "who": "The wise, careful High King of all the Elves, who rules from Lindon. He is slow to trust Galadriel's warnings and keeps a close eye on his people's fading magic.",
-    "spoiler": "He bears a Ring of Power in Season 2 and takes the fight to Sauron in Season 3.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "adviser"
-      },
-      {
-        "id": "galadriel",
-        "how": "commander"
-      },
-      {
-        "id": "cirdan",
-        "how": "friend"
-      },
-      {
-        "id": "celebrimbor",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "lindon",
-      "forlindon"
-    ]
-  },
-  {
-    "id": "celebrimbor",
-    "name": "Celebrimbor",
-    "aka": [
-      "Celebrimbor of Eregion"
-    ],
-    "actor": "Charles Edwards",
-    "people": "Elf",
-    "group": "Eregion",
-    "role": "Master Elf-smith of Eregion",
-    "who": "The greatest Elven craftsman of his age, who rules the Elf realm of Eregion. He dreams of one great work that will save his people.",
-    "spoiler": "Celebrimbor forges the Rings of Power with the help of a charming newcomer, who is secretly Sauron. In Season 2 he is deceived and in the end captured.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "gil-galad",
-        "how": "king"
-      },
-      {
-        "id": "elrond",
-        "how": "friend"
-      },
-      {
-        "id": "mirdania",
-        "how": "protégée"
-      },
-      {
-        "id": "sauron",
-        "how": "betrayed by"
-      }
-    ],
-    "places": [
-      "eregion",
-      "ost-in-edhil"
-    ]
-  },
-  {
-    "id": "cirdan",
-    "name": "Círdan",
-    "aka": [
-      "Cirdan"
-    ],
-    "actor": "Ben Daniels",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Ancient shipwright of the Grey Havens",
-    "who": "A very old Elf who builds ships and guards Lindon's harbours. He is calm and watchful, and bears one of the Elven rings in Season 2.",
-    "spoiler": "He holds the ring Narya and later gives it to someone else in the wider Tolkien story.",
-    "firstSeen": "s2e01",
-    "seasons": [
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "gil-galad",
-        "how": "friend"
-      },
-      {
-        "id": "elrond",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "lindon",
-      "harlond"
-    ]
-  },
-  {
+    "how": "ally"
+   },
+   {
     "id": "celeborn",
-    "name": "Celeborn",
-    "aka": [],
-    "actor": "Jamie Campbell Bower",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Galadriel's husband",
-    "who": "Galadriel's husband, a Sindar Elf of great calm. He is mentioned long before he appears.",
-    "spoiler": "Galadriel believes he is dead for much of the story; in Season 3 he turns out to be alive, and the two flee together by Great Eagle.",
-    "firstSeen": "s3e04",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "galadriel",
-        "how": "wife"
-      }
-    ],
-    "places": [
-      "lothlorien",
-      "greenwood"
-    ]
-  },
-  {
-    "id": "arondir",
-    "name": "Arondir",
-    "aka": [],
-    "actor": "Ismael Cruz Córdova",
-    "people": "Elf",
-    "group": "Silvan Elves of the Southlands",
-    "role": "Silvan Elf soldier, loves Bronwyn",
-    "who": "A Silvan Elf who guards the Southlands for the Elves. He is brave, quiet and loyal, and loves the human healer Bronwyn.",
-    "spoiler": "Arondir is killed at Gundabad in Season 3, after years of guilt over leaving Theo.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "bronwyn",
-        "how": "beloved"
-      },
-      {
-        "id": "theo",
-        "how": "friend"
-      },
-      {
-        "id": "galadriel",
-        "how": "ally"
-      },
-      {
-        "id": "medhor",
-        "how": "comrade"
-      }
-    ],
-    "places": [
-      "southlands",
-      "tirharad",
-      "mordor"
-    ]
-  },
-  {
-    "id": "thondir",
-    "name": "Thondir",
-    "aka": [],
-    "actor": "Fabian McCallum",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf who hunts with Galadriel",
-    "who": "An Elf soldier in Galadriel's hunting party in the far north.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "galadriel",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "forodwaith"
-    ]
-  },
-  {
-    "id": "rian",
-    "name": "Rían",
-    "aka": [],
-    "actor": "Kip Chapman",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf who hunts with Galadriel",
-    "who": "An Elf soldier in Galadriel's party in Forodwaith. Not to be mixed up with the archer Rían in Season 2.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "galadriel",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "forodwaith"
-    ]
-  },
-  {
-    "id": "rian-archer",
-    "name": "Rían (Season 2)",
-    "aka": [
-      "Rían archer"
-    ],
-    "actor": "Selina Lo",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Lindon archer",
-    "who": "A skilled Elven archer from Lindon who fights in the defence of Eregion.",
-    "spoiler": "She dies at the Siege of Eregion.",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "eregion"
-    ]
-  },
-  {
-    "id": "medhor",
-    "name": "Médhor",
-    "aka": [],
-    "actor": "Augustus Prew",
-    "people": "Elf",
-    "group": "Silvan Elves of the Southlands",
-    "role": "Elf soldier with Arondir",
-    "who": "A young Elf who serves with Arondir in the Southlands.",
-    "spoiler": "He is killed by Orcs in Season 1.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "arondir",
-        "how": "comrade"
-      }
-    ],
-    "places": [
-      "southlands"
-    ]
-  },
-  {
-    "id": "revion",
-    "name": "Revion",
-    "aka": [],
-    "actor": "Simon Merrells",
-    "people": "Elf",
-    "group": "Silvan Elves of the Southlands",
-    "role": "Elf commander in the Southlands",
-    "who": "An older Elf in charge of a watchtower guarding the Southlands.",
-    "spoiler": "He is killed by Orcs in Season 1.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "arondir",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "southlands"
-    ]
-  },
-  {
-    "id": "mirdania",
-    "name": "Mirdania",
-    "aka": [],
-    "actor": "Amelia Kenworthy",
-    "people": "Elf",
-    "group": "Eregion",
-    "role": "Young Elf-smith, Celebrimbor's student",
-    "who": "A gifted young smith who learns from Celebrimbor. She is eager to please and wants to see her work matter.",
-    "spoiler": "She is manipulated by Sauron and killed.",
-    "firstSeen": "s2e02",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "celebrimbor",
-        "how": "teacher"
-      }
-    ],
-    "places": [
-      "eregion",
-      "ost-in-edhil"
-    ]
-  },
-  {
-    "id": "camnir",
-    "name": "Camnir",
-    "aka": [],
-    "actor": "Calam Lynch",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf mapmaker with Elrond",
-    "who": "A young Elf mapmaker who joins Elrond's warrior band.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "eregion"
-    ]
-  },
-  {
-    "id": "vorohil",
-    "name": "Vorohil",
-    "aka": [],
-    "actor": "Charlie Rix",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf swordsman with Elrond",
-    "who": "An Elf swordsman in Elrond's small band.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "eregion"
-    ]
-  },
-  {
-    "id": "daemor",
-    "name": "Daemor",
-    "aka": [],
-    "actor": "Oliver Alvin-Wilson",
-    "people": "Elf",
-    "group": "Elves of Lindon",
-    "role": "Elf swordsman with Elrond",
-    "who": "An Elven fighter in Elrond's band.",
-    "spoiler": "He is killed by Barrow-wights.",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "commander"
-      }
-    ],
-    "places": [
-      "eregion"
-    ]
-  },
-  {
-    "id": "maitalle",
-    "name": "Maitalle",
-    "aka": [],
-    "actor": "",
-    "people": "Elf",
-    "group": "Eregion",
-    "role": "Elf-smith, rumoured to have survived",
-    "who": "An Elven smith linked to the Rings, mentioned in Season 3.",
-    "spoiler": "Held prisoner at Gundabad; found dead.",
-    "firstSeen": "s3e02",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "celebrimbor",
-        "how": "fellow smith"
-      }
-    ],
-    "places": [
-      "gundabad"
-    ]
-  },
-  {
-    "id": "elendil",
-    "name": "Elendil",
-    "aka": [],
-    "actor": "Lloyd Owen",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Sea captain of Númenor, father of Isildur",
-    "who": "A respected Númenórean sailor and widower with two sons and a daughter. He leans toward the old friendship with the Elves.",
-    "spoiler": "In Tolkien's wider story he becomes a great king and leads the Last Alliance.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "isildur",
-        "how": "son"
-      },
-      {
-        "id": "earien",
-        "how": "daughter"
-      },
-      {
-        "id": "anarion",
-        "how": "son"
-      },
-      {
-        "id": "miriel",
-        "how": "friend"
-      },
-      {
-        "id": "pharazon",
-        "how": "rival"
-      }
-    ],
-    "places": [
-      "numenor",
-      "andunie"
-    ]
-  },
-  {
-    "id": "miriel",
-    "name": "Míriel",
-    "aka": [
-      "Tar-Míriel"
-    ],
-    "actor": "Cynthia Addai-Robinson",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Queen Regent of Númenor",
-    "who": "The queen regent of Númenor, who rules for her father. She is proud and wants her island to stay strong.",
-    "spoiler": "She is blinded at the end of Season 1 and in Season 3 chooses to marry Pharazôn.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "pharazon",
-        "how": "adviser"
-      },
-      {
-        "id": "tar-palantir",
-        "how": "father"
-      },
-      {
-        "id": "elendil",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "numenor",
-      "armenelos"
-    ]
-  },
-  {
-    "id": "pharazon",
-    "name": "Pharazôn",
-    "aka": [
-      "Ar-Pharazôn"
-    ],
-    "actor": "Trystan Gravelle",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Adviser to the Queen, leader of King's Men",
-    "who": "A powerful, ambitious Númenórean nobleman with a loyal following. He thinks Númenor should keep growing in power.",
-    "spoiler": "He seizes power in Númenor and marries Míriel.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "miriel",
-        "how": "advises"
-      },
-      {
-        "id": "kemen",
-        "how": "son"
-      },
-      {
-        "id": "elendil",
-        "how": "rival"
-      }
-    ],
-    "places": [
-      "numenor",
-      "armenelos"
-    ]
-  },
-  {
-    "id": "isildur",
-    "name": "Isildur",
-    "aka": [],
-    "actor": "Maxim Baldry",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Elendil's son, Sea Guard cadet",
-    "who": "A reckless, brave young Númenórean who dreams of leaving the island. He is Elendil's elder son.",
-    "spoiler": "In Tolkien's wider story he later takes the One Ring.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "elendil",
-        "how": "father"
-      },
-      {
-        "id": "earien",
-        "how": "sister"
-      },
-      {
-        "id": "ontamo",
-        "how": "friend"
-      },
-      {
-        "id": "valandil",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "numenor",
-      "andunie"
-    ]
-  },
-  {
-    "id": "earien",
-    "name": "Eärien",
-    "aka": [],
-    "actor": "Ema Horvath",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Elendil's daughter, shipbuilder",
-    "who": "Elendil's daughter and Isildur's sister. She is smart, capable and good with her hands.",
-    "spoiler": "She dies in Season 3 to protect the Faithful.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "elendil",
-        "how": "father"
-      },
-      {
-        "id": "isildur",
-        "how": "brother"
-      }
-    ],
-    "places": [
-      "numenor",
-      "andunie"
-    ]
-  },
-  {
-    "id": "tar-palantir",
-    "name": "Tar-Palantir",
-    "aka": [],
-    "actor": "Ken Blackburn",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Old king of Númenor",
-    "who": "The old king of Númenor, Míriel's father. His wisdom fades as he grows frail.",
-    "spoiler": "He dies at the end of Season 1.",
-    "firstSeen": "s1e04",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "miriel",
-        "how": "daughter"
-      }
-    ],
-    "places": [
-      "numenor",
-      "armenelos"
-    ]
-  },
-  {
-    "id": "anarion",
-    "name": "Anárion",
-    "aka": [],
-    "actor": "Andrew Richardson",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Elendil's younger son",
-    "who": "Elendil's younger son, brother to Isildur.",
-    "spoiler": "",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "elendil",
-        "how": "father"
-      },
-      {
-        "id": "isildur",
-        "how": "brother"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "elros",
-    "name": "Elros",
-    "aka": [],
-    "actor": "Robert Aramayo",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "First king of Númenor (a memory)",
-    "who": "Elrond's twin brother who chose a mortal life and became the first king of Númenor. Elrond remembers him in a flashback.",
-    "spoiler": "",
-    "firstSeen": "s1e03",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "elrond",
-        "how": "brother"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "kemen",
-    "name": "Kemen",
-    "aka": [],
-    "actor": "Leon Wadham",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Pharazôn's son",
-    "who": "Pharazôn's young son, raised among the King's Men.",
-    "spoiler": "",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "pharazon",
-        "how": "father"
-      }
-    ],
-    "places": [
-      "numenor",
-      "armenelos"
-    ]
-  },
-  {
-    "id": "ontamo",
-    "name": "Ontamo",
-    "aka": [],
-    "actor": "Anthony Crum",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Sea Guard cadet, Isildur's friend",
-    "who": "A cheerful young cadet in the Númenórean Sea Guard.",
-    "spoiler": "He dies when Mount Doom erupts.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "isildur",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "valandil",
-    "name": "Valandil",
-    "aka": [],
-    "actor": "Alex Tarrant",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Sea Guard cadet, Isildur's friend",
-    "who": "A cadet in the Sea Guard who sails with Isildur.",
-    "spoiler": "",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "isildur",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "sail-master",
-    "name": "The Sail Master",
-    "aka": [],
-    "actor": "Antonio Te Maioha",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Sea Guard instructor",
-    "who": "Trains the young cadets of the Númenórean Sea Guard.",
-    "spoiler": "",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "isildur",
-        "how": "trains"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "belzagar",
-    "name": "Belzagar",
-    "aka": [],
-    "actor": "Will Keen",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Northern lord backing Pharazôn",
-    "who": "A northern Númenórean lord who supports Pharazôn's claim.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "pharazon",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "numenor"
-    ]
-  },
-  {
-    "id": "high-priest",
-    "name": "The High Priest",
-    "aka": [],
-    "actor": "William Chubb",
-    "people": "Human (Númenor)",
-    "group": "Númenor",
-    "role": "Leader of the Faithful",
-    "who": "A senior member of the Faithful, who still honour the Elves.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "miriel",
-        "how": "adviser"
-      }
-    ],
-    "places": [
-      "numenor",
-      "andunie"
-    ]
-  },
-  {
-    "id": "durin-iv",
-    "name": "Durin IV",
-    "aka": [
-      "Prince Durin"
-    ],
-    "actor": "Owain Arthur",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Dwarf prince, friend of Elrond",
-    "who": "A cheerful, proud Dwarf prince, heir of Khazad-dûm. He is warm, funny and very loyal to his friends.",
-    "spoiler": "He becomes king, then is driven out of Khazad-dûm by his brother Thrain in Season 3.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "disa",
-        "how": "wife"
-      },
-      {
-        "id": "durin-iii",
-        "how": "father"
-      },
-      {
-        "id": "elrond",
-        "how": "friend"
-      },
-      {
-        "id": "thrain",
-        "how": "brother"
-      },
-      {
-        "id": "narvi",
-        "how": "adviser"
-      }
-    ],
-    "places": [
-      "khazad-dum",
-      "misty-mountains"
-    ]
-  },
-  {
-    "id": "durin-iii",
-    "name": "Durin III",
-    "aka": [
-      "King Durin"
-    ],
-    "actor": "Peter Mullan",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "King of Khazad-dûm",
-    "who": "The old, gruff King of the Dwarves under the mountain. He is wary of Elves.",
-    "spoiler": "He is changed by the Ring he receives and grows dark.",
-    "firstSeen": "s1e05",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "son"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "disa",
-    "name": "Disa",
-    "aka": [],
-    "actor": "Sophia Nomvete",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Dwarf princess, Durin IV's wife",
-    "who": "A warm, clever Dwarf princess who sings to the rock. She is the heart of Durin's family.",
-    "spoiler": "She resists Thrain in Season 3.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "husband"
-      },
-      {
-        "id": "gerda",
-        "how": "daughter"
-      },
-      {
-        "id": "gamli",
-        "how": "son"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "narvi",
-    "name": "Narvi",
-    "aka": [],
-    "actor": "Kevin Eldon",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Dwarf craftsman and king's adviser",
-    "who": "A veteran Dwarf craftsman and adviser at Khazad-dûm.",
-    "spoiler": "",
-    "firstSeen": "s2e02",
-    "seasons": [
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "adviser"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "barduk",
-    "name": "Barduk",
-    "aka": [],
-    "actor": "Stuart Bowman",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Dwarf miner",
-    "who": "A Dwarf miner who fights beside Durin IV.",
-    "spoiler": "",
-    "firstSeen": "s2e02",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "comrade"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "thrain",
-    "name": "Thrain",
-    "aka": [],
-    "actor": "Eddie Marsan",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Durin IV's brother",
-    "who": "Durin IV's younger brother, bitter and ambitious.",
-    "spoiler": "He seizes the throne from his brother in Season 3.",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "brother"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "gerda",
-    "name": "Gerda",
-    "aka": [],
-    "actor": "Amber Mendez-Martin",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Durin IV and Disa's daughter",
-    "who": "A teenage Dwarf, daughter of Durin IV and Disa.",
-    "spoiler": "",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "father"
-      },
-      {
-        "id": "disa",
-        "how": "mother"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "gamli",
-    "name": "Gamli",
-    "aka": [],
-    "actor": "Lee Braithwaite",
-    "people": "Dwarf",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Durin IV and Disa's son",
-    "who": "A teenage Dwarf, son of Durin IV and Disa.",
-    "spoiler": "",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "father"
-      },
-      {
-        "id": "disa",
-        "how": "mother"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
-    "id": "bronwyn",
-    "name": "Bronwyn",
-    "aka": [],
-    "actor": "Nazanin Boniadi",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Healer and single mother",
-    "who": "A healer in the village of Tirharad and mother of Theo. She is practical, gentle and tough.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "theo",
-        "how": "son"
-      },
-      {
-        "id": "arondir",
-        "how": "beloved"
-      }
-    ],
-    "places": [
-      "tirharad",
-      "southlands"
-    ]
-  },
-  {
-    "id": "theo",
-    "name": "Theo",
-    "aka": [],
-    "actor": "Tyroe Muhafidin",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Bronwyn's son",
-    "who": "A boy from Tirharad who finds a mysterious broken sword hilt.",
-    "spoiler": "He becomes entangled with the Dark Lord's plans and in Season 3 turns against him.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "bronwyn",
-        "how": "mother"
-      },
-      {
-        "id": "arondir",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "tirharad",
-      "southlands",
-      "mordor"
-    ]
-  },
-  {
-    "id": "waldreg",
-    "name": "Waldreg",
-    "aka": [],
-    "actor": "Geoff Morrell",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Villager of Tirharad",
-    "who": "A villager in the Southlands who ends up with the wrong side.",
-    "spoiler": "He joins the Orcs and is killed by a Warg.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "adar",
-        "how": "serves"
-      }
-    ],
-    "places": [
-      "tirharad",
-      "southlands"
-    ]
-  },
-  {
-    "id": "tredwill",
-    "name": "Tredwill",
-    "aka": [],
-    "actor": "Peter Tait",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Villager of Tirharad",
-    "who": "A villager of Tirharad.",
-    "spoiler": "",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "bronwyn",
-        "how": "neighbour"
-      }
-    ],
-    "places": [
-      "tirharad"
-    ]
-  },
-  {
-    "id": "rowan",
-    "name": "Rowan",
-    "aka": [],
-    "actor": "Ian Blackburn",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Villager of Tirharad",
-    "who": "A villager of Tirharad, a friend of Bronwyn's.",
-    "spoiler": "He is killed by Waldreg.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "waldreg",
-        "how": "killed by"
-      }
-    ],
-    "places": [
-      "tirharad"
-    ]
-  },
-  {
-    "id": "diarmid",
-    "name": "Diarmid",
-    "aka": [],
-    "actor": "Nicholas Woodeson",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Refugee from the Southlands",
-    "who": "A refugee from the Southlands who flees the Orcs.",
-    "spoiler": "Sauron takes his heraldry.",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "sauron",
-        "how": "used by"
-      }
-    ],
-    "places": [
-      "southlands"
-    ]
-  },
-  {
-    "id": "estrid",
-    "name": "Estrid",
-    "aka": [],
-    "actor": "Nia Towle",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Wild Man, betrothed to Hagen",
-    "who": "A young woman of the Wild Men.",
-    "spoiler": "She carries a mark linked to Adar.",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "hagen",
-        "how": "betrothed"
-      }
-    ],
-    "places": [
-      "pelargir"
-    ]
-  },
-  {
-    "id": "hagen",
-    "name": "Hagen",
-    "aka": [],
-    "actor": "Gabriel Akuwudike",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Wild Man near Pelargir",
-    "who": "A Wild Man who attacks travellers near Pelargir.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "estrid",
-        "how": "betrothed"
-      }
-    ],
-    "places": [
-      "pelargir"
-    ]
-  },
-  {
+    "how": "husband"
+   },
+   {
     "id": "halbrand",
-    "name": "Halbrand",
-    "aka": [
-      "Halbrand of the Southlands"
-    ],
-    "actor": "Charlie Vickers",
-    "people": "Human (Southlands)",
-    "group": "Southlands",
-    "role": "Mysterious man rescued at sea",
-    "who": "A man from the Southlands found on a raft, who claims to be the lost king of his people. Galadriel takes him to Númenor.",
-    "spoiler": "He is Sauron in disguise. See the Sauron card.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "galadriel",
-        "how": "ally"
-      },
-      {
-        "id": "miriel",
-        "how": "charmed"
-      },
-      {
-        "id": "sauron",
-        "how": "is"
-      }
-    ],
-    "places": [
-      "southlands",
-      "numenor",
-      "sundering-seas"
-    ]
-  },
-  {
-    "id": "sadoc-burrows",
-    "name": "Sadoc Burrows",
-    "aka": [
-      "Sadoc"
-    ],
-    "actor": "Lenny Henry",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Harfoot elder and leader",
-    "who": "The wise, careful elder of the Harfoot wanderers. He keeps them safe by hiding from outsiders.",
-    "spoiler": "He is killed by the Mystics.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "elder"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "marigold",
-    "name": "Marigold Brandyfoot",
-    "aka": [],
-    "actor": "Sara Zwangobani",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Nori's stepmother",
-    "who": "A Harfoot, Nori's stepmother and a caring mother.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "stepdaughter"
-      },
-      {
-        "id": "largo",
-        "how": "husband"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "largo",
-    "name": "Largo Brandyfoot",
-    "aka": [],
-    "actor": "Dylan Smith",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Nori's father",
-    "who": "A Harfoot, Nori's father. He is gentle and likes a quiet life.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "daughter"
-      },
-      {
-        "id": "marigold",
-        "how": "wife"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "nori",
-    "name": "Nori Brandyfoot",
-    "aka": [
-      "Elanor Brandyfoot"
-    ],
-    "actor": "Markella Kavenagh",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Adventurous young Harfoot",
-    "who": "A curious Harfoot who longs to see the world. She befriends a mysterious Stranger.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "poppy",
-        "how": "best friend"
-      },
-      {
-        "id": "the-stranger",
-        "how": "friend"
-      },
-      {
-        "id": "largo",
-        "how": "father"
-      },
-      {
-        "id": "dilly",
-        "how": "sister"
-      }
-    ],
-    "places": [
-      "harfoot-lands",
-      "rhovanion",
-      "rhun"
-    ]
-  },
-  {
-    "id": "poppy",
-    "name": "Poppy Proudfellow",
-    "aka": [],
-    "actor": "Megan Richards",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Nori's best friend",
-    "who": "An orphan Harfoot who is Nori's best friend and always up for trouble.",
-    "spoiler": "",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "best friend"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "malva",
-    "name": "Malva",
-    "aka": [],
-    "actor": "Thusitha Jayasundera",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Harfoot from another family",
-    "who": "A Harfoot who wants more than life on the road.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "sadoc-burrows",
-        "how": "elder"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "vilma",
-    "name": "Vilma",
-    "aka": [],
-    "actor": "Maxine Cunliffe",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Harfoot",
-    "who": "A Harfoot neighbour.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "neighbour"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "dilly",
-    "name": "Dilly Brandyfoot",
-    "aka": [],
-    "actor": "Beau Cassidy",
-    "people": "Harfoot",
-    "group": "Harfoots",
-    "role": "Nori's little sister",
-    "who": "Nori's young sister.",
-    "spoiler": "",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "sister"
-      }
-    ],
-    "places": [
-      "harfoot-lands"
-    ]
-  },
-  {
-    "id": "merimac",
-    "name": "Merimac",
-    "aka": [
-      "Nobody"
-    ],
-    "actor": "Gavi Singh Chera",
-    "people": "Harfoot",
-    "group": "Stoors",
-    "role": "Stoor met in the desert",
-    "who": "A Stoor Nori meets, also called Nobody.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "gundabale",
-    "name": "Gundabale Earthauler",
-    "aka": [],
-    "actor": "Tanya Moodie",
-    "people": "Harfoot",
-    "group": "Stoors",
-    "role": "Leader of the Stoors",
-    "who": "The stern leader of a Stoor village in the desert.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "host"
-      }
-    ],
-    "places": [
-      "suzat"
-    ]
-  },
-  {
-    "id": "adar",
-    "name": "Adar",
-    "aka": [
-      "The Father"
-    ],
-    "actor": "Joseph Mawle / Sam Hazeldine",
-    "people": "Orc",
-    "group": "Mordor & Orcs",
-    "role": "Orc leader who wants a homeland",
-    "who": "The feared leader of the Orcs, who wants a land of his own. He is fatherly, cold and cunning.",
-    "spoiler": "Adar is an Elf, twisted by the first Dark Lord Morgoth. He dies in Season 2.",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "sauron",
-        "how": "enemy"
-      },
-      {
-        "id": "waldreg",
-        "how": "uses"
-      }
-    ],
-    "places": [
-      "southlands",
-      "mordor"
-    ]
-  },
-  {
-    "id": "vrath",
-    "name": "Vrath",
-    "aka": [],
-    "actor": "Jed Brophy",
-    "people": "Orc",
-    "group": "Mordor & Orcs",
-    "role": "Orc serving Adar",
-    "who": "An Orc captain who serves Adar.",
-    "spoiler": "",
-    "firstSeen": "s1e03",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "adar",
-        "how": "leader"
-      }
-    ],
-    "places": [
-      "southlands"
-    ]
-  },
-  {
-    "id": "glug",
-    "name": "Glûg",
-    "aka": [],
-    "actor": "Robert Strange",
-    "people": "Orc",
-    "group": "Mordor & Orcs",
-    "role": "Orc with a family",
-    "who": "An Orc whose life is more complicated than it seems.",
-    "spoiler": "",
-    "firstSeen": "s2e01",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "adar",
-        "how": "leader"
-      }
-    ],
-    "places": [
-      "mordor"
-    ]
-  },
-  {
-    "id": "marnukh",
-    "name": "Marnûkh",
-    "aka": [],
-    "actor": "Adam Young",
-    "people": "Orc",
-    "group": "Mordor & Orcs",
-    "role": "Mysterious Orc",
-    "who": "An Orc of unclear loyalty.",
-    "spoiler": "He turns on Sauron in Season 3.",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "sauron",
-        "how": "master"
-      }
-    ],
-    "places": [
-      "mordor"
-    ]
-  },
-  {
-    "id": "damrod",
-    "name": "Damrod",
-    "aka": [],
-    "actor": "Jason Smith",
-    "people": "Other",
-    "group": "Mordor & Orcs",
-    "role": "Hill-troll in Adar's army",
-    "who": "A huge hill-troll in Adar's forces.",
-    "spoiler": "He is killed at the Siege of Eregion.",
-    "firstSeen": "s2e05",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "adar",
-        "how": "serves"
-      }
-    ],
-    "places": [
-      "eregion"
-    ]
-  },
-  {
+    "how": "ally, then more"
+   },
+   {
+    "id": "celebrimbor",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "lindon",
+   "forodwaith",
+   "numenor",
+   "eregion"
+  ]
+ },
+ {
+  "id": "finrod",
+  "name": "Finrod",
+  "aka": [
+   "Finrod Felagund"
+  ],
+  "actor": "Will Fletcher",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Galadriel's brother, dead hunter of Sauron",
+  "who": "Galadriel's older brother, a noble Elf who went to fight the dark lord. He appears in Galadriel's memories.",
+  "spoiler": "Killed by Sauron's forces while hunting him, which drives Galadriel on.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "galadriel",
+    "how": "sister"
+   }
+  ],
+  "places": [
+   "valinor"
+  ]
+ },
+ {
+  "id": "elrond",
+  "name": "Elrond",
+  "aka": [],
+  "actor": "Robert Aramayo",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Half-Elf diplomat, friend of the Dwarves",
+  "who": "A young half-Elf who works for the High King Gil-galad as an envoy. He is warm, clever and close friends with Prince Durin of the Dwarves.",
+  "spoiler": "His brother Elros chose a mortal life and became the first king of Númenor (Season 3 shows him in a flashback). In the series Elrond founds Rivendell.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "gil-galad",
+    "how": "king he serves"
+   },
+   {
+    "id": "durin-iv",
+    "how": "best friend"
+   },
+   {
+    "id": "celebrimbor",
+    "how": "ally"
+   },
+   {
+    "id": "galadriel",
+    "how": "friend"
+   },
+   {
+    "id": "elros",
+    "how": "brother"
+   }
+  ],
+  "places": [
+   "lindon",
+   "khazad-dum",
+   "eregion",
+   "rivendell"
+  ]
+ },
+ {
+  "id": "gil-galad",
+  "name": "Gil-galad",
+  "aka": [],
+  "actor": "Benjamin Walker",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "High King of the Elves in Lindon",
+  "who": "The wise, careful High King of all the Elves, who rules from Lindon. He is slow to trust Galadriel's warnings and keeps a close eye on his people's fading magic.",
+  "spoiler": "He bears a Ring of Power in Season 2 and takes the fight to Sauron in Season 3.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "adviser"
+   },
+   {
+    "id": "galadriel",
+    "how": "commander"
+   },
+   {
+    "id": "cirdan",
+    "how": "friend"
+   },
+   {
+    "id": "celebrimbor",
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "lindon",
+   "forlindon"
+  ]
+ },
+ {
+  "id": "celebrimbor",
+  "name": "Celebrimbor",
+  "aka": [
+   "Celebrimbor of Eregion"
+  ],
+  "actor": "Charles Edwards",
+  "people": "Elf",
+  "group": "Eregion",
+  "role": "Master Elf-smith of Eregion",
+  "who": "The greatest Elven craftsman of his age, who rules the Elf realm of Eregion. He dreams of one great work that will save his people.",
+  "spoiler": "Celebrimbor forges the Rings of Power with the help of a charming newcomer, who is secretly Sauron. In Season 2 he is deceived and in the end captured.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "gil-galad",
+    "how": "king"
+   },
+   {
+    "id": "elrond",
+    "how": "friend"
+   },
+   {
+    "id": "mirdania",
+    "how": "protégée"
+   },
+   {
     "id": "sauron",
-    "name": "Sauron",
-    "aka": [
-      "Annatar",
-      "Halbrand",
-      "Lord of Gifts",
-      "Dark Lord"
-    ],
-    "actor": "Charlie Vickers",
-    "people": "Maia / Istar",
-    "group": "Mordor & Orcs",
-    "role": "The Dark Lord",
-    "who": "The Dark Lord, a shapeshifter who deceives the free peoples of Middle-earth.",
-    "spoiler": "He appears first as Halbrand and later as Annatar, the Lord of Gifts.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "halbrand",
-        "how": "disguise"
-      },
-      {
-        "id": "celebrimbor",
-        "how": "deceives"
-      },
-      {
-        "id": "galadriel",
-        "how": "foe"
-      },
-      {
-        "id": "adar",
-        "how": "rival"
-      }
-    ],
-    "places": [
-      "mordor",
-      "barad-dur",
-      "eregion"
-    ]
-  },
-  {
-    "id": "durins-bane",
-    "name": "Durin's Bane",
-    "aka": [
-      "Balrog"
-    ],
-    "actor": "Simon Pegg (voice)",
-    "people": "Maia / Istar",
-    "group": "Dwarves of Khazad-dûm",
-    "role": "Ancient fire demon under Khazad-dûm",
-    "who": "A huge, ancient fire monster, a Balrog.",
-    "spoiler": "Awakened by the Dwarves' mining.",
-    "firstSeen": "s1e07",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "durin-iv",
-        "how": "threat"
-      }
-    ],
-    "places": [
-      "khazad-dum"
-    ]
-  },
-  {
+    "how": "betrayed by"
+   }
+  ],
+  "places": [
+   "eregion",
+   "ost-in-edhil"
+  ]
+ },
+ {
+  "id": "cirdan",
+  "name": "Círdan",
+  "aka": [
+   "Cirdan"
+  ],
+  "actor": "Ben Daniels",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Ancient shipwright of the Grey Havens",
+  "who": "A very old Elf who builds ships and guards Lindon's harbours. He is calm and watchful.",
+  "spoiler": "In Season 2 he bears one of the Elven rings. He holds the ring Narya and later gives it to someone else in the wider Tolkien story.",
+  "firstSeen": "s2e01",
+  "seasons": [
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "gil-galad",
+    "how": "friend"
+   },
+   {
+    "id": "elrond",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "lindon",
+   "harlond"
+  ]
+ },
+ {
+  "id": "celeborn",
+  "name": "Celeborn",
+  "aka": [],
+  "actor": "Jamie Campbell Bower",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Galadriel's husband",
+  "who": "Galadriel's husband, a Sindar Elf of great calm. He is mentioned long before he appears.",
+  "spoiler": "Galadriel believes he is dead for much of the story; in Season 3 he turns out to be alive, and the two flee together by Great Eagle.",
+  "firstSeen": "s3e04",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "galadriel",
+    "how": "wife"
+   }
+  ],
+  "places": [
+   "lothlorien",
+   "greenwood"
+  ]
+ },
+ {
+  "id": "arondir",
+  "name": "Arondir",
+  "aka": [],
+  "actor": "Ismael Cruz Córdova",
+  "people": "Elf",
+  "group": "Silvan Elves of the Southlands",
+  "role": "Silvan Elf soldier, loves Bronwyn",
+  "who": "A Silvan Elf who guards the Southlands for the Elves. He is brave, quiet and loyal, and loves the human healer Bronwyn.",
+  "spoiler": "Arondir is killed at Gundabad in Season 3, after years of guilt over leaving Theo.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "bronwyn",
+    "how": "beloved"
+   },
+   {
+    "id": "theo",
+    "how": "friend"
+   },
+   {
+    "id": "galadriel",
+    "how": "ally"
+   },
+   {
+    "id": "medhor",
+    "how": "comrade"
+   }
+  ],
+  "places": [
+   "southlands",
+   "tirharad",
+   "mordor"
+  ]
+ },
+ {
+  "id": "thondir",
+  "name": "Thondir",
+  "aka": [],
+  "actor": "Fabian McCallum",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf who hunts with Galadriel",
+  "who": "An Elf soldier in Galadriel's hunting party in the far north.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "galadriel",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "forodwaith"
+  ]
+ },
+ {
+  "id": "rian",
+  "name": "Rían",
+  "aka": [],
+  "actor": "Kip Chapman",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf who hunts with Galadriel",
+  "who": "An Elf soldier in Galadriel's party in Forodwaith. Not to be mixed up with the archer Rían in Season 2.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "galadriel",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "forodwaith"
+  ]
+ },
+ {
+  "id": "rian-archer",
+  "name": "Rían (Season 2)",
+  "aka": [
+   "Rían archer"
+  ],
+  "actor": "Selina Lo",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Lindon archer",
+  "who": "A skilled Elven archer from Lindon who fights in the defence of Eregion.",
+  "spoiler": "She dies at the Siege of Eregion.",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "eregion"
+  ]
+ },
+ {
+  "id": "medhor",
+  "name": "Médhor",
+  "aka": [],
+  "actor": "Augustus Prew",
+  "people": "Elf",
+  "group": "Silvan Elves of the Southlands",
+  "role": "Elf soldier with Arondir",
+  "who": "A young Elf who serves with Arondir in the Southlands.",
+  "spoiler": "He is killed by Orcs in Season 1.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "arondir",
+    "how": "comrade"
+   }
+  ],
+  "places": [
+   "southlands"
+  ]
+ },
+ {
+  "id": "revion",
+  "name": "Revion",
+  "aka": [],
+  "actor": "Simon Merrells",
+  "people": "Elf",
+  "group": "Silvan Elves of the Southlands",
+  "role": "Elf commander in the Southlands",
+  "who": "An older Elf in charge of a watchtower guarding the Southlands.",
+  "spoiler": "He is killed by Orcs in Season 1.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "arondir",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "southlands"
+  ]
+ },
+ {
+  "id": "mirdania",
+  "name": "Mirdania",
+  "aka": [],
+  "actor": "Amelia Kenworthy",
+  "people": "Elf",
+  "group": "Eregion",
+  "role": "Young Elf-smith, Celebrimbor's student",
+  "who": "A gifted young smith who learns from Celebrimbor. She is eager to please and wants to see her work matter.",
+  "spoiler": "She is manipulated by Sauron and killed.",
+  "firstSeen": "s2e02",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "celebrimbor",
+    "how": "teacher"
+   }
+  ],
+  "places": [
+   "eregion",
+   "ost-in-edhil"
+  ]
+ },
+ {
+  "id": "camnir",
+  "name": "Camnir",
+  "aka": [],
+  "actor": "Calam Lynch",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf mapmaker with Elrond",
+  "who": "A young Elf mapmaker who joins Elrond's warrior band.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "eregion"
+  ]
+ },
+ {
+  "id": "vorohil",
+  "name": "Vorohil",
+  "aka": [],
+  "actor": "Charlie Rix",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf swordsman with Elrond",
+  "who": "An Elf swordsman in Elrond's small band.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "eregion"
+  ]
+ },
+ {
+  "id": "daemor",
+  "name": "Daemor",
+  "aka": [],
+  "actor": "Oliver Alvin-Wilson",
+  "people": "Elf",
+  "group": "Elves of Lindon",
+  "role": "Elf swordsman with Elrond",
+  "who": "An Elven fighter in Elrond's band.",
+  "spoiler": "He is killed by Barrow-wights.",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "commander"
+   }
+  ],
+  "places": [
+   "eregion"
+  ]
+ },
+ {
+  "id": "maitalle",
+  "name": "Maitalle",
+  "aka": [],
+  "actor": "",
+  "people": "Elf",
+  "group": "Eregion",
+  "role": "Elf-smith, rumoured to have survived",
+  "who": "An Elven smith linked to the Rings, mentioned in Season 3.",
+  "spoiler": "Held prisoner at Gundabad; found dead.",
+  "firstSeen": "s3e02",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "celebrimbor",
+    "how": "fellow smith"
+   }
+  ],
+  "places": [
+   "gundabad"
+  ]
+ },
+ {
+  "id": "elendil",
+  "name": "Elendil",
+  "aka": [],
+  "actor": "Lloyd Owen",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Sea captain of Númenor, father of Isildur",
+  "who": "A respected Númenórean sailor and widower with two sons and a daughter. He leans toward the old friendship with the Elves.",
+  "spoiler": "In Tolkien's wider story he becomes a great king and leads the Last Alliance.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "isildur",
+    "how": "son"
+   },
+   {
+    "id": "earien",
+    "how": "daughter"
+   },
+   {
+    "id": "anarion",
+    "how": "son"
+   },
+   {
+    "id": "miriel",
+    "how": "friend"
+   },
+   {
+    "id": "pharazon",
+    "how": "rival"
+   }
+  ],
+  "places": [
+   "numenor",
+   "andunie"
+  ]
+ },
+ {
+  "id": "miriel",
+  "name": "Míriel",
+  "aka": [
+   "Tar-Míriel"
+  ],
+  "actor": "Cynthia Addai-Robinson",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Queen Regent of Númenor",
+  "who": "The queen regent of Númenor, who rules for her father. She is proud and wants her island to stay strong.",
+  "spoiler": "She is blinded at the end of Season 1 and in Season 3 chooses to marry Pharazôn.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "pharazon",
+    "how": "adviser"
+   },
+   {
+    "id": "tar-palantir",
+    "how": "father"
+   },
+   {
+    "id": "elendil",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "pharazon",
+  "name": "Pharazôn",
+  "aka": [
+   "Ar-Pharazôn"
+  ],
+  "actor": "Trystan Gravelle",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Adviser to the Queen, leader of King's Men",
+  "who": "A powerful, ambitious Númenórean nobleman with a loyal following. He thinks Númenor should keep growing in power.",
+  "spoiler": "He seizes power in Númenor and marries Míriel.",
+  "firstSeen": "s2e03",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "miriel",
+    "how": "advises"
+   },
+   {
+    "id": "kemen",
+    "how": "son"
+   },
+   {
+    "id": "elendil",
+    "how": "rival"
+   }
+  ],
+  "places": [
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "isildur",
+  "name": "Isildur",
+  "aka": [],
+  "actor": "Maxim Baldry",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Elendil's son, Sea Guard cadet",
+  "who": "A reckless, brave young Númenórean who dreams of leaving the island. He is Elendil's elder son.",
+  "spoiler": "In Tolkien's wider story he later takes the One Ring.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "elendil",
+    "how": "father"
+   },
+   {
+    "id": "earien",
+    "how": "sister"
+   },
+   {
+    "id": "ontamo",
+    "how": "friend"
+   },
+   {
+    "id": "valandil",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "numenor",
+   "andunie"
+  ]
+ },
+ {
+  "id": "earien",
+  "name": "Eärien",
+  "aka": [],
+  "actor": "Ema Horvath",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Elendil's daughter, shipbuilder",
+  "who": "Elendil's daughter and Isildur's sister. She is smart, capable and good with her hands.",
+  "spoiler": "She dies in Season 3 to protect the Faithful.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "elendil",
+    "how": "father"
+   },
+   {
+    "id": "isildur",
+    "how": "brother"
+   }
+  ],
+  "places": [
+   "numenor",
+   "andunie"
+  ]
+ },
+ {
+  "id": "tar-palantir",
+  "name": "Tar-Palantir",
+  "aka": [],
+  "actor": "Ken Blackburn",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Old king of Númenor",
+  "who": "The old king of Númenor, Míriel's father. His wisdom fades as he grows frail.",
+  "spoiler": "He dies at the end of Season 1.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "miriel",
+    "how": "daughter"
+   }
+  ],
+  "places": [
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "anarion",
+  "name": "Anárion",
+  "aka": [],
+  "actor": "Andrew Richardson",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Elendil's younger son",
+  "who": "Elendil's younger son, brother to Isildur.",
+  "spoiler": "",
+  "firstSeen": "s3e03",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "elendil",
+    "how": "father"
+   },
+   {
+    "id": "isildur",
+    "how": "brother"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "elros",
+  "name": "Elros",
+  "aka": [],
+  "actor": "Robert Aramayo",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "First king of Númenor (a memory)",
+  "who": "Elrond's twin brother who chose a mortal life and became the first king of Númenor. Elrond remembers him in a flashback.",
+  "spoiler": "",
+  "firstSeen": "s3e05",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "elrond",
+    "how": "brother"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "kemen",
+  "name": "Kemen",
+  "aka": [],
+  "actor": "Leon Wadham",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Pharazôn's son",
+  "who": "Pharazôn's young son, raised among the King's Men.",
+  "spoiler": "",
+  "firstSeen": "s2e05",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "pharazon",
+    "how": "father"
+   }
+  ],
+  "places": [
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "ontamo",
+  "name": "Ontamo",
+  "aka": [],
+  "actor": "Anthony Crum",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Sea Guard cadet, Isildur's friend",
+  "who": "A cheerful young cadet in the Númenórean Sea Guard.",
+  "spoiler": "He dies when Mount Doom erupts.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "isildur",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "valandil",
+  "name": "Valandil",
+  "aka": [],
+  "actor": "Alex Tarrant",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Sea Guard cadet, Isildur's friend",
+  "who": "A cadet in the Sea Guard who sails with Isildur.",
+  "spoiler": "",
+  "firstSeen": "s1e05",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "isildur",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "sail-master",
+  "name": "The Sail Master",
+  "aka": [],
+  "actor": "Antonio Te Maioha",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Sea Guard instructor",
+  "who": "Trains the young cadets of the Númenórean Sea Guard.",
+  "spoiler": "",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "isildur",
+    "how": "trains"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "belzagar",
+  "name": "Belzagar",
+  "aka": [],
+  "actor": "Will Keen",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Northern lord backing Pharazôn",
+  "who": "A northern Númenórean lord who supports Pharazôn's claim.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "pharazon",
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "numenor"
+  ]
+ },
+ {
+  "id": "high-priest",
+  "name": "The High Priest",
+  "aka": [],
+  "actor": "William Chubb",
+  "people": "Human (Númenor)",
+  "group": "Númenor",
+  "role": "Leader of the Faithful",
+  "who": "A senior member of the Faithful, who still honour the Elves.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "miriel",
+    "how": "adviser"
+   }
+  ],
+  "places": [
+   "numenor",
+   "andunie"
+  ]
+ },
+ {
+  "id": "durin-iv",
+  "name": "Durin IV",
+  "aka": [
+   "Prince Durin"
+  ],
+  "actor": "Owain Arthur",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Dwarf prince, friend of Elrond",
+  "who": "A cheerful, proud Dwarf prince, heir of Khazad-dûm. He is warm, funny and very loyal to his friends.",
+  "spoiler": "He becomes king, then is driven out of Khazad-dûm by his brother Thrain in Season 3.",
+  "firstSeen": "s1e02",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "disa",
+    "how": "wife"
+   },
+   {
+    "id": "durin-iii",
+    "how": "father"
+   },
+   {
+    "id": "elrond",
+    "how": "friend"
+   },
+   {
+    "id": "thrain",
+    "how": "brother"
+   },
+   {
+    "id": "narvi",
+    "how": "adviser"
+   }
+  ],
+  "places": [
+   "khazad-dum",
+   "misty-mountains"
+  ]
+ },
+ {
+  "id": "durin-iii",
+  "name": "Durin III",
+  "aka": [
+   "King Durin"
+  ],
+  "actor": "Peter Mullan",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "King of Khazad-dûm",
+  "who": "The old, gruff King of the Dwarves under the mountain. He is wary of Elves.",
+  "spoiler": "He is changed by the Ring he receives and grows dark.",
+  "firstSeen": "s1e05",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "son"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "disa",
+  "name": "Disa",
+  "aka": [],
+  "actor": "Sophia Nomvete",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Dwarf princess, Durin IV's wife",
+  "who": "A warm, clever Dwarf princess who sings to the rock. She is the heart of Durin's family.",
+  "spoiler": "She resists Thrain in Season 3.",
+  "firstSeen": "s1e02",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "husband"
+   },
+   {
+    "id": "gerda",
+    "how": "daughter"
+   },
+   {
+    "id": "gamli",
+    "how": "son"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "narvi",
+  "name": "Narvi",
+  "aka": [],
+  "actor": "Kevin Eldon",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Dwarf craftsman and king's adviser",
+  "who": "A veteran Dwarf craftsman and adviser at Khazad-dûm.",
+  "spoiler": "",
+  "firstSeen": "s3e07",
+  "seasons": [
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "adviser"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "barduk",
+  "name": "Barduk",
+  "aka": [],
+  "actor": "Stuart Bowman",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Dwarf miner",
+  "who": "A Dwarf miner who fights beside Durin IV.",
+  "spoiler": "",
+  "firstSeen": "s2e02",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "comrade"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "thrain",
+  "name": "Thrain",
+  "aka": [],
+  "actor": "Eddie Marsan",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Durin IV's brother",
+  "who": "Durin IV's younger brother, bitter and ambitious.",
+  "spoiler": "He seizes the throne from his brother in Season 3.",
+  "firstSeen": "s3e02",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "brother"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "gerda",
+  "name": "Gerda",
+  "aka": [],
+  "actor": "Amber Mendez-Martin",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Durin IV and Disa's daughter",
+  "who": "A teenage Dwarf, daughter of Durin IV and Disa.",
+  "spoiler": "",
+  "firstSeen": "s3e01",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "father"
+   },
+   {
+    "id": "disa",
+    "how": "mother"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "gamli",
+  "name": "Gamli",
+  "aka": [],
+  "actor": "Lee Braithwaite",
+  "people": "Dwarf",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Durin IV and Disa's son",
+  "who": "A teenage Dwarf, son of Durin IV and Disa.",
+  "spoiler": "",
+  "firstSeen": "s3e04",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "father"
+   },
+   {
+    "id": "disa",
+    "how": "mother"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "bronwyn",
+  "name": "Bronwyn",
+  "aka": [],
+  "actor": "Nazanin Boniadi",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Healer and single mother",
+  "who": "A healer in the village of Tirharad and mother of Theo. She is practical, gentle and tough.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "theo",
+    "how": "son"
+   },
+   {
+    "id": "arondir",
+    "how": "beloved"
+   }
+  ],
+  "places": [
+   "tirharad",
+   "southlands"
+  ]
+ },
+ {
+  "id": "theo",
+  "name": "Theo",
+  "aka": [],
+  "actor": "Tyroe Muhafidin",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Bronwyn's son",
+  "who": "A boy from Tirharad who finds a mysterious broken sword hilt.",
+  "spoiler": "He becomes entangled with the Dark Lord's plans and in Season 3 turns against him.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "bronwyn",
+    "how": "mother"
+   },
+   {
+    "id": "arondir",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "tirharad",
+   "southlands",
+   "mordor"
+  ]
+ },
+ {
+  "id": "waldreg",
+  "name": "Waldreg",
+  "aka": [],
+  "actor": "Geoff Morrell",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Villager of Tirharad",
+  "who": "A villager in the Southlands who ends up with the wrong side.",
+  "spoiler": "He joins the Orcs and is killed by a Warg.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "adar",
+    "how": "serves"
+   }
+  ],
+  "places": [
+   "tirharad",
+   "southlands"
+  ]
+ },
+ {
+  "id": "tredwill",
+  "name": "Tredwill",
+  "aka": [],
+  "actor": "Peter Tait",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Villager of Tirharad",
+  "who": "A villager of Tirharad.",
+  "spoiler": "",
+  "firstSeen": "s1e02",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "bronwyn",
+    "how": "neighbour"
+   }
+  ],
+  "places": [
+   "tirharad"
+  ]
+ },
+ {
+  "id": "rowan",
+  "name": "Rowan",
+  "aka": [],
+  "actor": "Ian Blackburn",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Villager of Tirharad",
+  "who": "A villager of Tirharad, a friend of Bronwyn's.",
+  "spoiler": "He is killed by Waldreg.",
+  "firstSeen": "s1e06",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "waldreg",
+    "how": "killed by"
+   }
+  ],
+  "places": [
+   "tirharad"
+  ]
+ },
+ {
+  "id": "diarmid",
+  "name": "Diarmid",
+  "aka": [],
+  "actor": "Nicholas Woodeson",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Refugee from the Southlands",
+  "who": "A refugee from the Southlands who flees the Orcs.",
+  "spoiler": "Sauron takes his heraldry.",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "sauron",
+    "how": "used by"
+   }
+  ],
+  "places": [
+   "southlands"
+  ]
+ },
+ {
+  "id": "estrid",
+  "name": "Estrid",
+  "aka": [],
+  "actor": "Nia Towle",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Wild Man, betrothed to Hagen",
+  "who": "A young woman of the Wild Men.",
+  "spoiler": "She carries a mark linked to Adar.",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "hagen",
+    "how": "betrothed"
+   }
+  ],
+  "places": [
+   "pelargir"
+  ]
+ },
+ {
+  "id": "hagen",
+  "name": "Hagen",
+  "aka": [],
+  "actor": "Gabriel Akuwudike",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Wild Man near Pelargir",
+  "who": "A Wild Man who attacks travellers near Pelargir.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "estrid",
+    "how": "betrothed"
+   }
+  ],
+  "places": [
+   "pelargir"
+  ]
+ },
+ {
+  "id": "halbrand",
+  "name": "Halbrand",
+  "aka": [
+   "Halbrand of the Southlands"
+  ],
+  "actor": "Charlie Vickers",
+  "people": "Human (Southlands)",
+  "group": "Southlands",
+  "role": "Mysterious man rescued at sea",
+  "who": "A man from the Southlands found on a raft, who claims to be the lost king of his people. Galadriel takes him to Númenor.",
+  "spoiler": "He is Sauron in disguise. See the Sauron card.",
+  "firstSeen": "s1e02",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "galadriel",
+    "how": "ally"
+   },
+   {
+    "id": "miriel",
+    "how": "charmed"
+   },
+   {
+    "id": "sauron",
+    "how": "is"
+   }
+  ],
+  "places": [
+   "southlands",
+   "numenor",
+   "sundering-seas"
+  ]
+ },
+ {
+  "id": "sadoc-burrows",
+  "name": "Sadoc Burrows",
+  "aka": [
+   "Sadoc"
+  ],
+  "actor": "Lenny Henry",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Harfoot elder and leader",
+  "who": "The wise, careful elder of the Harfoot wanderers. He keeps them safe by hiding from outsiders.",
+  "spoiler": "He is killed by the Mystics.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "elder"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "marigold",
+  "name": "Marigold Brandyfoot",
+  "aka": [],
+  "actor": "Sara Zwangobani",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Nori's stepmother",
+  "who": "A Harfoot, Nori's stepmother and a caring mother.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "stepdaughter"
+   },
+   {
+    "id": "largo",
+    "how": "husband"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "largo",
+  "name": "Largo Brandyfoot",
+  "aka": [],
+  "actor": "Dylan Smith",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Nori's father",
+  "who": "A Harfoot, Nori's father. He is gentle and likes a quiet life.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "daughter"
+   },
+   {
+    "id": "marigold",
+    "how": "wife"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "nori",
+  "name": "Nori Brandyfoot",
+  "aka": [
+   "Elanor Brandyfoot"
+  ],
+  "actor": "Markella Kavenagh",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Adventurous young Harfoot",
+  "who": "A curious Harfoot who longs to see the world. She befriends a mysterious Stranger.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "poppy",
+    "how": "best friend"
+   },
+   {
     "id": "the-stranger",
-    "name": "The Stranger",
-    "aka": [
-      "Gandalf",
-      "The Wizard"
-    ],
-    "actor": "Daniel Weyman",
-    "people": "Maia / Istar",
-    "group": "The Stranger",
-    "role": "Wizard who fell from the sky",
-    "who": "A mysterious, powerful stranger who falls to Middle-earth and does not know who he is. He befriends Nori.",
-    "spoiler": "He is the wizard Gandalf, named in Season 2.",
-    "firstSeen": "s1e02",
-    "seasons": [
-      1,
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "nori",
-        "how": "friend"
-      },
-      {
-        "id": "tom-bombadil",
-        "how": "guide"
-      }
-    ],
-    "places": [
-      "harfoot-lands",
-      "rhun"
-    ]
-  },
-  {
-    "id": "the-dark-wizard",
-    "name": "The Dark Wizard",
-    "aka": [
-      "Pallando"
-    ],
-    "actor": "Ciarán Hinds",
-    "people": "Maia / Istar",
-    "group": "Rhûn",
-    "role": "Dark wizard of Rhûn",
-    "who": "A powerful wizard hunting the Stranger.",
-    "spoiler": "He is Pallando, a corrupted Blue Wizard.",
-    "firstSeen": "s2e02",
-    "seasons": [
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "the-stranger",
-        "how": "hunts"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
+    "how": "friend"
+   },
+   {
+    "id": "largo",
+    "how": "father"
+   },
+   {
+    "id": "dilly",
+    "how": "sister"
+   }
+  ],
+  "places": [
+   "harfoot-lands",
+   "rhovanion",
+   "rhun"
+  ]
+ },
+ {
+  "id": "poppy",
+  "name": "Poppy Proudfellow",
+  "aka": [],
+  "actor": "Megan Richards",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Nori's best friend",
+  "who": "An orphan Harfoot who is Nori's best friend and always up for trouble.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "best friend"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "malva",
+  "name": "Malva",
+  "aka": [],
+  "actor": "Thusitha Jayasundera",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Harfoot from another family",
+  "who": "A Harfoot who wants more than life on the road.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "sadoc-burrows",
+    "how": "elder"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "vilma",
+  "name": "Vilma",
+  "aka": [],
+  "actor": "Maxine Cunliffe",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Harfoot",
+  "who": "A Harfoot neighbour.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "neighbour"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "dilly",
+  "name": "Dilly Brandyfoot",
+  "aka": [],
+  "actor": "Beau Cassidy",
+  "people": "Harfoot",
+  "group": "Harfoots",
+  "role": "Nori's little sister",
+  "who": "Nori's young sister.",
+  "spoiler": "",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "sister"
+   }
+  ],
+  "places": [
+   "harfoot-lands"
+  ]
+ },
+ {
+  "id": "merimac",
+  "name": "Merimac",
+  "aka": [
+   "Nobody"
+  ],
+  "actor": "Gavi Singh Chera",
+  "people": "Harfoot",
+  "group": "Stoors",
+  "role": "Stoor met in the desert",
+  "who": "A Stoor Nori meets, also called Nobody.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "gundabale",
+  "name": "Gundabale Earthauler",
+  "aka": [],
+  "actor": "Tanya Moodie",
+  "people": "Harfoot",
+  "group": "Stoors",
+  "role": "Leader of the Stoors",
+  "who": "The stern leader of a Stoor village in the desert.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "host"
+   }
+  ],
+  "places": [
+   "suzat"
+  ]
+ },
+ {
+  "id": "adar",
+  "name": "Adar",
+  "aka": [
+   "The Father"
+  ],
+  "actor": "Joseph Mawle / Sam Hazeldine",
+  "people": "Orc",
+  "group": "Mordor & Orcs",
+  "role": "Orc leader who wants a homeland",
+  "who": "The feared leader of the Orcs, who wants a land of his own. He is fatherly, cold and cunning.",
+  "spoiler": "Adar is an Elf, twisted by the first Dark Lord Morgoth. He dies in Season 2.",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "sauron",
+    "how": "enemy"
+   },
+   {
+    "id": "waldreg",
+    "how": "uses"
+   }
+  ],
+  "places": [
+   "southlands",
+   "mordor"
+  ]
+ },
+ {
+  "id": "vrath",
+  "name": "Vrath",
+  "aka": [],
+  "actor": "Jed Brophy",
+  "people": "Orc",
+  "group": "Mordor & Orcs",
+  "role": "Orc serving Adar",
+  "who": "An Orc captain who serves Adar.",
+  "spoiler": "",
+  "firstSeen": "s1e03",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "adar",
+    "how": "leader"
+   }
+  ],
+  "places": [
+   "southlands"
+  ]
+ },
+ {
+  "id": "glug",
+  "name": "Glûg",
+  "aka": [],
+  "actor": "Robert Strange",
+  "people": "Orc",
+  "group": "Mordor & Orcs",
+  "role": "Orc with a family",
+  "who": "An Orc whose life is more complicated than it seems.",
+  "spoiler": "",
+  "firstSeen": "s2e01",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "adar",
+    "how": "leader"
+   }
+  ],
+  "places": [
+   "mordor"
+  ]
+ },
+ {
+  "id": "marnukh",
+  "name": "Marnûkh",
+  "aka": [],
+  "actor": "Adam Young",
+  "people": "Orc",
+  "group": "Mordor & Orcs",
+  "role": "Mysterious Orc",
+  "who": "An Orc of unclear loyalty.",
+  "spoiler": "He turns on Sauron in Season 3.",
+  "firstSeen": "s3e01",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "sauron",
+    "how": "master"
+   }
+  ],
+  "places": [
+   "mordor"
+  ]
+ },
+ {
+  "id": "damrod",
+  "name": "Damrod",
+  "aka": [],
+  "actor": "Jason Smith",
+  "people": "Other",
+  "group": "Mordor & Orcs",
+  "role": "Hill-troll in Adar's army",
+  "who": "A huge hill-troll in Adar's forces.",
+  "spoiler": "He is killed at the Siege of Eregion.",
+  "firstSeen": "s2e05",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "adar",
+    "how": "serves"
+   }
+  ],
+  "places": [
+   "eregion"
+  ]
+ },
+ {
+  "id": "sauron",
+  "name": "Sauron",
+  "aka": [
+   "Annatar",
+   "Lord of Gifts",
+   "Dark Lord"
+  ],
+  "actor": "Charlie Vickers",
+  "people": "Maia / Istar",
+  "group": "Mordor & Orcs",
+  "role": "The Dark Lord",
+  "who": "The Dark Lord, a shapeshifter who deceives the free peoples of Middle-earth.",
+  "spoiler": "He appears first as Halbrand and later as Annatar, the Lord of Gifts.",
+  "firstSeen": "s1e08",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "halbrand",
+    "how": "disguise"
+   },
+   {
+    "id": "celebrimbor",
+    "how": "deceives"
+   },
+   {
+    "id": "galadriel",
+    "how": "foe"
+   },
+   {
+    "id": "adar",
+    "how": "rival"
+   }
+  ],
+  "places": [
+   "mordor",
+   "barad-dur",
+   "eregion"
+  ]
+ },
+ {
+  "id": "durins-bane",
+  "name": "Durin's Bane",
+  "aka": [
+   "Balrog"
+  ],
+  "actor": "Simon Pegg (voice)",
+  "people": "Maia / Istar",
+  "group": "Dwarves of Khazad-dûm",
+  "role": "Ancient fire demon under Khazad-dûm",
+  "who": "A huge, ancient fire monster deep under the mountain.",
+  "spoiler": "Awakened by the Dwarves' mining.",
+  "firstSeen": "s1e07",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "durin-iv",
+    "how": "threat"
+   }
+  ],
+  "places": [
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "the-stranger",
+  "name": "The Stranger",
+  "aka": [],
+  "actor": "Daniel Weyman",
+  "people": "Maia / Istar",
+  "group": "The Stranger",
+  "role": "Mysterious stranger from the sky",
+  "who": "A mysterious stranger who falls to Middle-earth and does not know who he is. He befriends Nori.",
+  "spoiler": "He is the wizard Gandalf (also called The Wizard), named in Season 2.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "nori",
+    "how": "friend"
+   },
+   {
     "id": "tom-bombadil",
-    "name": "Tom Bombadil",
-    "aka": [],
-    "actor": "Rory Kinnear",
-    "people": "Other",
-    "group": "The Stranger",
-    "role": "Merry singing forest being",
-    "who": "A strange, cheerful being who guides the Stranger.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2,
-      3
-    ],
-    "relations": [
-      {
-        "id": "goldberry",
-        "how": "wife"
-      },
-      {
-        "id": "the-stranger",
-        "how": "guide"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
+    "how": "guide"
+   }
+  ],
+  "places": [
+   "harfoot-lands",
+   "rhun"
+  ]
+ },
+ {
+  "id": "the-dark-wizard",
+  "name": "The Dark Wizard",
+  "aka": [],
+  "actor": "Ciarán Hinds",
+  "people": "Maia / Istar",
+  "group": "Rhûn",
+  "role": "Dark wizard of Rhûn",
+  "who": "A powerful wizard hunting the Stranger.",
+  "spoiler": "He is Pallando, a corrupted Blue Wizard.",
+  "firstSeen": "s2e02",
+  "seasons": [
+   2,
+   3
+  ],
+  "relations": [
+   {
+    "id": "the-stranger",
+    "how": "hunts"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "tom-bombadil",
+  "name": "Tom Bombadil",
+  "aka": [],
+  "actor": "Rory Kinnear",
+  "people": "Other",
+  "group": "The Stranger",
+  "role": "Merry singing forest being",
+  "who": "A strange, cheerful being who guides the Stranger.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2,
+   3
+  ],
+  "relations": [
+   {
     "id": "goldberry",
-    "name": "Goldberry",
-    "aka": [],
-    "actor": "Raya Yarbrough",
-    "people": "Other",
-    "group": "The Stranger",
-    "role": "Tom Bombadil's wife",
-    "who": "Tom's wife, a river-spirit.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "tom-bombadil",
-        "how": "husband"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
+    "how": "wife"
+   },
+   {
+    "id": "the-stranger",
+    "how": "guide"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "goldberry",
+  "name": "Goldberry",
+  "aka": [],
+  "actor": "Raya Yarbrough",
+  "people": "Other",
+  "group": "The Stranger",
+  "role": "Tom Bombadil's wife",
+  "who": "Tom's wife, a river-spirit.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "tom-bombadil",
+    "how": "husband"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "snaggleroot",
+  "name": "Snaggleroot",
+  "aka": [],
+  "actor": "Jim Broadbent (voice)",
+  "people": "Other",
+  "group": "The Stranger",
+  "role": "Ent shepherd",
+  "who": "A talking tree.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "tom-bombadil",
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "winterbloom",
+  "name": "Winterbloom",
+  "aka": [],
+  "actor": "Olivia Williams (voice)",
+  "people": "Other",
+  "group": "The Stranger",
+  "role": "Entwife",
+  "who": "An Entwife.",
+  "spoiler": "",
+  "firstSeen": "s2e04",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
     "id": "snaggleroot",
-    "name": "Snaggleroot",
-    "aka": [],
-    "actor": "Jim Broadbent (voice)",
-    "people": "Other",
-    "group": "The Stranger",
-    "role": "Ent shepherd",
-    "who": "A talking tree.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "tom-bombadil",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "winterbloom",
-    "name": "Winterbloom",
-    "aka": [],
-    "actor": "Olivia Williams (voice)",
-    "people": "Other",
-    "group": "The Stranger",
-    "role": "Entwife",
-    "who": "An Entwife.",
-    "spoiler": "",
-    "firstSeen": "s2e04",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "snaggleroot",
-        "how": "friend"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "morgoth",
-    "name": "Morgoth",
-    "aka": [
-      "Melkor"
-    ],
-    "actor": "",
-    "people": "Maia / Istar",
-    "group": "Mordor & Orcs",
-    "role": "First Dark Lord",
-    "who": "The ancient dark lord from the First Age, mentioned often.",
-    "spoiler": "He is not shown.",
-    "firstSeen": "s1e01",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "sauron",
-        "how": "servant"
-      }
-    ],
-    "places": []
-  },
-  {
-    "id": "khamul",
-    "name": "Khamûl",
-    "aka": [],
-    "actor": "Zubin Varla",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "Easterling warlord",
-    "who": "An Easterling warlord from Rhûn.",
-    "spoiler": "He becomes a Ringwraith, one of the Nazgûl.",
-    "firstSeen": "s3e01",
-    "seasons": [
-      3
-    ],
-    "relations": [
-      {
-        "id": "sauron",
-        "how": "master"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "the-nomad",
-    "name": "The Nomad",
-    "aka": [],
-    "actor": "Edith Poor",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "One of three Mystics",
-    "who": "One of three Mystics from Rhûn.",
-    "spoiler": "",
-    "firstSeen": "s1e08",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "the-ascetic",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
+    "how": "friend"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "morgoth",
+  "name": "Morgoth",
+  "aka": [
+   "Melkor"
+  ],
+  "actor": "",
+  "people": "Maia / Istar",
+  "group": "Mordor & Orcs",
+  "role": "First Dark Lord",
+  "who": "The ancient dark lord from the First Age, mentioned often.",
+  "spoiler": "He is not shown.",
+  "firstSeen": "s1e01",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "sauron",
+    "how": "servant"
+   }
+  ],
+  "places": []
+ },
+ {
+  "id": "khamul",
+  "name": "Khamûl",
+  "aka": [],
+  "actor": "Zubin Varla",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "Easterling warlord",
+  "who": "An Easterling warlord from Rhûn.",
+  "spoiler": "He becomes a Ringwraith, one of the Nazgûl.",
+  "firstSeen": "s3e01",
+  "seasons": [
+   3
+  ],
+  "relations": [
+   {
+    "id": "sauron",
+    "how": "master"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "the-nomad",
+  "name": "The Nomad",
+  "aka": [],
+  "actor": "Edith Poor",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "One of three Mystics",
+  "who": "One of three Mystics from Rhûn.",
+  "spoiler": "",
+  "firstSeen": "s1e07",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
     "id": "the-ascetic",
-    "name": "The Ascetic",
-    "aka": [],
-    "actor": "Kali Kopae",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "One of three Mystics",
-    "who": "One of three Mystics from Rhûn.",
-    "spoiler": "",
-    "firstSeen": "s1e08",
-    "seasons": [
-      1
-    ],
-    "relations": [
-      {
-        "id": "the-nomad",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "the-dweller",
-    "name": "The Dweller",
-    "aka": [],
-    "actor": "Bridie Sisson",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "One of three Mystics",
-    "who": "One of three Mystics from Rhûn.",
-    "spoiler": "",
-    "firstSeen": "s1e08",
-    "seasons": [
-      1,
-      2
-    ],
-    "relations": [
-      {
-        "id": "the-nomad",
-        "how": "ally"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
-    "id": "brank",
-    "name": "Brânk",
-    "aka": [],
-    "actor": "Zates Atour",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "Leader of the Gaudrim",
-    "who": "Leader of masked riders from Rhûn who hunt the Stranger.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "kilta",
-        "how": "comrade"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  },
-  {
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "the-ascetic",
+  "name": "The Ascetic",
+  "aka": [],
+  "actor": "Kali Kopae",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "One of three Mystics",
+  "who": "One of three Mystics from Rhûn.",
+  "spoiler": "",
+  "firstSeen": "s1e07",
+  "seasons": [
+   1
+  ],
+  "relations": [
+   {
+    "id": "the-nomad",
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "the-dweller",
+  "name": "The Dweller",
+  "aka": [],
+  "actor": "Bridie Sisson",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "One of three Mystics",
+  "who": "One of three Mystics from Rhûn.",
+  "spoiler": "",
+  "firstSeen": "s1e07",
+  "seasons": [
+   1,
+   2
+  ],
+  "relations": [
+   {
+    "id": "the-nomad",
+    "how": "ally"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "brank",
+  "name": "Brânk",
+  "aka": [],
+  "actor": "Zates Atour",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "Leader of the Gaudrim",
+  "who": "Leader of masked riders from Rhûn who hunt the Stranger.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
     "id": "kilta",
-    "name": "Kilta",
-    "aka": [],
-    "actor": "Arkie Reece",
-    "people": "Human (other)",
-    "group": "Rhûn",
-    "role": "Gaudrim hunter",
-    "who": "A masked rider who hunts the Stranger.",
-    "spoiler": "",
-    "firstSeen": "s2e03",
-    "seasons": [
-      2
-    ],
-    "relations": [
-      {
-        "id": "brank",
-        "how": "leader"
-      }
-    ],
-    "places": [
-      "rhun"
-    ]
-  }
+    "how": "comrade"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ },
+ {
+  "id": "kilta",
+  "name": "Kilta",
+  "aka": [],
+  "actor": "Arkie Reece",
+  "people": "Human (other)",
+  "group": "Rhûn",
+  "role": "Gaudrim hunter",
+  "who": "A masked rider who hunts the Stranger.",
+  "spoiler": "",
+  "firstSeen": "s2e03",
+  "seasons": [
+   2
+  ],
+  "relations": [
+   {
+    "id": "brank",
+    "how": "leader"
+   }
+  ],
+  "places": [
+   "rhun"
+  ]
+ }
 ]

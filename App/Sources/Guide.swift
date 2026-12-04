@@ -7,7 +7,7 @@ enum Guide {
     static let howItWorks: [GuideSection] = [
         GuideSection(id: "search", title: "Search", symbol: "magnifyingglass", tint: Theme.blue, lines: [
             "Type a name you just heard; answers appear as you type.",
-            "Other names work too: Halbrand, Annatar, the actor's name.",
+            "Other names work too, and so does the actor's name.",
             "Tap an answer to open its card."]),
         GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
             "Every season and episode, with a short recap.",
@@ -20,6 +20,8 @@ enum Guide {
         GuideSection(id: "map", title: "Map", symbol: "map", tint: Theme.forest, lines: [
             "A drawn map of Middle-earth in the Second Age; pinch or use + and − to zoom, drag to move.",
             "Tap a pin to read about the place; tap the card to open it.",
+            "A place page lists what happened there: the episode, the scene, who was involved and what it led to.",
+            "No exact times yet: scenes are in story order. Tap My note on a scene to write your own time.",
             "The buttons at the top show one kind of place; List shows them all in a list."]),
         GuideSection(id: "mine", title: "My notes", symbol: "pencil.and.list.clipboard", tint: Theme.rose, lines: [
             "I stopped at: mark the episode and time where you paused; it shows who saved it, when and on which device.",
@@ -37,6 +39,12 @@ enum Guide {
             "The little number with two people = how many characters are in that episode."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.2", date: "4 Dec 2026", items: [
+            "New: tap a place on the map, then open it, to see what happened there — 174 scenes across 3 seasons, each with the episode, what happens, who is involved and what it led to.",
+            "New: each scene has a My note button that opens a comment for that episode.",
+            "Scenes have no exact time stamps, because no source states them; they show as scene 1, 2, 3 in story order. Some season 3 scenes are approximate.",
+            "Fixed: the Ostirith tower now sits in the Southlands where the series puts it.",
+            "Fixed: the map card shows how many scenes a place has."]),
         WhatsNewEntry(id: "0.1", date: "4 Dec 2026", items: [
             "New: a companion for The Lord of the Rings: The Rings of Power, made for the iPad mini (also works on iPhone, and next to your video in split view).",
             "New: Episodes — every season and episode with a recap, who is in it and where it happens.",

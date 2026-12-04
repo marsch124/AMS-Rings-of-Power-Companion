@@ -1,0 +1,934 @@
+[
+ {
+  "place": "forodwaith",
+  "episode": "s1e01",
+  "scene": 1,
+  "time": null,
+  "what": "Galadriel, an Elf warrior, leads her soldiers up a frozen mountain and finds Sauron's mark in a cave full of long-dead Orcs.",
+  "who": [
+   "galadriel"
+  ],
+  "result": "She decides to follow the mark and keep hunting Sauron."
+ },
+ {
+  "place": "forodwaith",
+  "episode": "s1e01",
+  "scene": 2,
+  "time": null,
+  "what": "A snow troll kills several Elves before Galadriel slays it, and her soldiers refuse to go any further.",
+  "who": [
+   "galadriel"
+  ],
+  "result": "She is left alone and is called back to Lindon."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e01",
+  "scene": 3,
+  "time": null,
+  "what": "Nori, a young Harfoot, longs to leave home while the elder Sadoc reads strange omens in the sky.",
+  "who": [
+   "nori",
+   "sadoc-burrows"
+  ],
+  "result": "It sets up Nori's wish for adventure before the meteor comes."
+ },
+ {
+  "place": "forlindon",
+  "episode": "s1e01",
+  "scene": 4,
+  "time": null,
+  "what": "Galadriel reports to her friend Elrond, then High King Gil-galad declares the war over and offers the Elf warriors passage to Valinor. Elrond persuades her to give up her hunt.",
+  "who": [
+   "galadriel",
+   "elrond",
+   "gil-galad"
+  ],
+  "result": "Galadriel agrees to sail west with the other Elves."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e01",
+  "scene": 5,
+  "time": null,
+  "what": "Arondir, an Elf guard, meets tension from the locals in the tavern and gets healing petals from the healer Bronwyn. They then look at a sick cow giving off a strange liquid.",
+  "who": [
+   "arondir",
+   "bronwyn"
+  ],
+  "result": "The two go off together to investigate a burned village."
+ },
+ {
+  "place": "hordern",
+  "episode": "s1e01",
+  "scene": 6,
+  "time": null,
+  "what": "Arondir and Bronwyn find the village of Hordern burned and see that something non-human has dug under it.",
+  "who": [
+   "arondir",
+   "bronwyn"
+  ],
+  "result": "Arondir starts to suspect a hidden enemy in the Southlands."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e01",
+  "scene": 7,
+  "time": null,
+  "what": "Bronwyn's son Theo and his friend find a broken Orc sword hilt in Waldreg's barn; it calls to Theo and Sauron's mark flashes on it.",
+  "who": [
+   "theo",
+   "waldreg"
+  ],
+  "result": "Theo keeps the hilt, and it becomes the key object of the Southlands story."
+ },
+ {
+  "place": "harlond",
+  "episode": "s1e01",
+  "scene": 8,
+  "time": null,
+  "what": "The Elf warriors give up their weapons and board the ship that will carry them west to Valinor.",
+  "who": [
+   "galadriel",
+   "gil-galad"
+  ],
+  "result": "The ship leaves Middle-earth."
+ },
+ {
+  "place": "valinor",
+  "episode": "s1e01",
+  "scene": 9,
+  "time": null,
+  "what": "As the ship nears Valinor and its light is revealed, the Elves feel peace, but Galadriel does not want to go.",
+  "who": [
+   "galadriel"
+  ],
+  "result": "She decides to turn back and continue her hunt for Sauron."
+ },
+ {
+  "place": "sundering-seas",
+  "episode": "s1e01",
+  "scene": 10,
+  "time": null,
+  "what": "Galadriel jumps from the ship into the sea.",
+  "who": [
+   "galadriel"
+  ],
+  "result": "She starts swimming back toward Middle-earth."
+ },
+ {
+  "place": "middle-earth",
+  "episode": "s1e01",
+  "scene": 11,
+  "time": null,
+  "what": "A fiery meteor streaks across the sky over the Elves, Men and Harfoots and falls near the Harfoots' land.",
+  "who": [
+   "gil-galad",
+   "elrond",
+   "arondir",
+   "bronwyn",
+   "nori"
+  ],
+  "result": "It brings the mysterious Stranger into the story."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e01",
+  "scene": 12,
+  "time": null,
+  "what": "Nori climbs into the meteor crater and finds a bearded man lying in the middle.",
+  "who": [
+   "nori",
+   "the-stranger"
+  ],
+  "result": "She decides to help him, and the Harfoots do not yet know."
+ },
+ {
+  "place": "sundering-seas",
+  "episode": "s1e02",
+  "scene": 1,
+  "time": null,
+  "what": "Galadriel swims back and reaches a raft of shipwreck survivors. A sea monster kills them all except Halbrand, who says he is fleeing Orcs.",
+  "who": [
+   "galadriel",
+   "halbrand"
+  ],
+  "result": "She is left with Halbrand, a stranger from the Southlands."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e02",
+  "scene": 2,
+  "time": null,
+  "what": "Nori falls into the crater, the Stranger grabs her arm, and a wind puts out the fires. She and her friend Poppy hide him from the other Harfoots.",
+  "who": [
+   "nori",
+   "poppy",
+   "the-stranger"
+  ],
+  "result": "The two girls become his secret helpers."
+ },
+ {
+  "place": "hordern",
+  "episode": "s1e02",
+  "scene": 3,
+  "time": null,
+  "what": "Arondir follows a passage under the burned village, is chased by something he cannot see, and is captured.",
+  "who": [
+   "arondir"
+  ],
+  "result": "He ends up a prisoner of the Orcs."
+ },
+ {
+  "place": "eregion",
+  "episode": "s1e02",
+  "scene": 4,
+  "time": null,
+  "what": "Gil-galad has sent Elrond to help the master smith Celebrimbor, who wants to build a great forge. Elrond suggests asking the Dwarves for help.",
+  "who": [
+   "elrond",
+   "celebrimbor",
+   "gil-galad"
+  ],
+  "result": "Elrond goes to the Dwarf kingdom to ask."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s1e02",
+  "scene": 5,
+  "time": null,
+  "what": "Elrond meets his old friend Prince Durin, who is angry that Elrond stayed away for 20 years. Durin's wife Disa gets him to hear Elrond out.",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "disa"
+  ],
+  "result": "Durin agrees to take Elrond's request to his father, the king."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e02",
+  "scene": 6,
+  "time": null,
+  "what": "The Stranger speaks to fireflies in an unknown tongue and they rise up like stars, so Nori and Poppy decide to help him find the right stars.",
+  "who": [
+   "nori",
+   "poppy",
+   "the-stranger"
+  ],
+  "result": "They start looking for his constellation."
+ },
+ {
+  "place": "sundering-seas",
+  "episode": "s1e02",
+  "scene": 7,
+  "time": null,
+  "what": "Galadriel and Halbrand bond over lands ruined by Orcs, then survive a storm together; he dives in to save her when she falls overboard.",
+  "who": [
+   "galadriel",
+   "halbrand"
+  ],
+  "result": "They plan to hunt the Orcs together."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e02",
+  "scene": 8,
+  "time": null,
+  "what": "Orcs have tunnelled into Bronwyn's house. She and Theo kill an Orc that climbs out, and she shows its head at the tavern.",
+  "who": [
+   "bronwyn",
+   "theo",
+   "waldreg"
+  ],
+  "result": "The villagers agree to go to the Elven tower in the morning."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e02",
+  "scene": 9,
+  "time": null,
+  "what": "Theo unwraps the Orc's sword and his blood runs toward the hilt, which starts to pull itself together.",
+  "who": [
+   "theo"
+  ],
+  "result": "The hilt starts to rebuild itself, which hints at its power."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e03",
+  "scene": 1,
+  "time": null,
+  "what": "Arondir is dragged to an Orc camp where captured Elves are forced to dig tunnels, and he finds his own Elf soldiers among them.",
+  "who": [
+   "arondir"
+  ],
+  "result": "He starts planning an escape."
+ },
+ {
+  "place": "sundering-seas",
+  "episode": "s1e03",
+  "scene": 2,
+  "time": null,
+  "what": "Galadriel and Halbrand are picked up by a ship whose captain, Elendil, says he must take them to his queen.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "elendil"
+  ],
+  "result": "The ship sails to Númenor."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e03",
+  "scene": 3,
+  "time": null,
+  "what": "Galadriel asks Queen Regent Míriel for a ship back to Middle-earth, and Míriel refuses, but Halbrand smooths things over so they get three days.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "miriel"
+  ],
+  "result": "Galadriel plans to steal a ship."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e03",
+  "scene": 4,
+  "time": null,
+  "what": "Elendil, called an Elf-friend, is questioned about bringing an Elf to the island and is given a task to prove his loyalty.",
+  "who": [
+   "elendil",
+   "miriel"
+  ],
+  "result": "Elendil is put under suspicion."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e03",
+  "scene": 5,
+  "time": null,
+  "what": "Halbrand charms locals in a tavern, picks their pockets, and beats four of them in an alley fight.",
+  "who": [
+   "halbrand"
+  ],
+  "result": "He is locked up for the fight."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e03",
+  "scene": 6,
+  "time": null,
+  "what": "In the Hall of Lore, Galadriel learns that Sauron's mark is a map of the Southlands for a new evil land. She also learns Halbrand is heir to the Southlands throne.",
+  "who": [
+   "galadriel",
+   "elendil"
+  ],
+  "result": "She tells Halbrand and proposes they escape together."
+ },
+ {
+  "place": "numenor",
+  "episode": "s1e03",
+  "scene": 7,
+  "time": null,
+  "what": "Elendil's son Isildur saves a crewmate at sea, and his sister Earien tells him news from home.",
+  "who": [
+   "isildur",
+   "earien"
+  ],
+  "result": "Isildur is about to take his sea trial."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e03",
+  "scene": 8,
+  "time": null,
+  "what": "The Elf prisoners are forced to cut down an ancient tree. They revolt, led by Arondir, and a beast is trapped in the tree, but his friend is killed by an arrow.",
+  "who": [
+   "arondir"
+  ],
+  "result": "Arondir is captured and taken to the Orc leader Adar."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e03",
+  "scene": 9,
+  "time": null,
+  "what": "On the eve of the Harfoots' yearly trek, the Stranger reveals himself while reading star maps and the Harfoots are shocked.",
+  "who": [
+   "nori",
+   "the-stranger",
+   "sadoc-burrows"
+  ],
+  "result": "The Brandyfoots are sent to the back of the caravan."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e03",
+  "scene": 10,
+  "time": null,
+  "what": "On the trek, Nori's injured father falls behind and the Stranger helps by pushing their wagon.",
+  "who": [
+   "nori",
+   "the-stranger",
+   "largo"
+  ],
+  "result": "The Harfoots let him join them."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e04",
+  "scene": 1,
+  "time": null,
+  "what": "Queen Regent Míriel dreams of Númenor drowned by a great wave, and the Chancellor calms a restless crowd with anti-Elf words.",
+  "who": [
+   "miriel",
+   "pharazon"
+  ],
+  "result": "Unease against the Elves grows on the island."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e04",
+  "scene": 2,
+  "time": null,
+  "what": "Galadriel tells Míriel that Halbrand is the true king of the Southlands and that Sauron is a threat; Míriel refuses to help and has Galadriel jailed.",
+  "who": [
+   "galadriel",
+   "miriel",
+   "halbrand"
+  ],
+  "result": "Galadriel is locked up for stirring trouble."
+ },
+ {
+  "place": "numenor",
+  "episode": "s1e04",
+  "scene": 3,
+  "time": null,
+  "what": "Isildur deliberately drops a rope in his sailing trial, and the sail master dismisses him and his friends.",
+  "who": [
+   "isildur",
+   "sail-master"
+  ],
+  "result": "His friends turn on him."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e04",
+  "scene": 4,
+  "time": null,
+  "what": "Adar, who looks like an old Elf, speaks with Arondir about the Elves' lies and sends him back with a message for the Southlanders.",
+  "who": [
+   "adar",
+   "arondir"
+  ],
+  "result": "Arondir is set free to deliver the message."
+ },
+ {
+  "place": "ostirith",
+  "episode": "s1e04",
+  "scene": 5,
+  "time": null,
+  "what": "Bronwyn leads villagers into the tower with little food, and Arondir later tells them Adar's demand to give up their land and swear loyalty to him.",
+  "who": [
+   "bronwyn",
+   "arondir"
+  ],
+  "result": "The villagers must choose between giving in and fighting."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e04",
+  "scene": 6,
+  "time": null,
+  "what": "Theo is attacked by an Orc while raiding food, and the hilt forms a glowing red blade; Arondir rescues him. The old tavern owner Waldreg tells Theo that he serves Sauron.",
+  "who": [
+   "theo",
+   "arondir",
+   "waldreg"
+  ],
+  "result": "Orcs learn where the hilt is."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s1e04",
+  "scene": 7,
+  "time": null,
+  "what": "Elrond follows Durin IV into a hidden passage and learns the Dwarves have found mithril. A cave-in follows, and Durin rescues the trapped miners.",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "durin-iii"
+  ],
+  "result": "Elrond promises to keep mithril secret."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e04",
+  "scene": 8,
+  "time": null,
+  "what": "Galadriel escapes and finds the ailing King Tar-Palantir with Míriel, who shows her a seeing stone vision of Númenor destroyed by a wave. When the White Tree's petals fall, she takes it as a sign.",
+  "who": [
+   "galadriel",
+   "miriel",
+   "tar-palantir"
+  ],
+  "result": "Míriel decides to sail with Galadriel."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s1e04",
+  "scene": 9,
+  "time": null,
+  "what": "Elves and Dwarves begin building Celebrimbor's forge.",
+  "who": [
+   "celebrimbor",
+   "elrond",
+   "durin-iv"
+  ],
+  "result": "The forge work begins."
+ },
+ {
+  "place": "numenor",
+  "episode": "s1e04",
+  "scene": 10,
+  "time": null,
+  "what": "Galadriel boards a skiff to leave, but Míriel announces she will join the fight in Middle-earth and many volunteer.",
+  "who": [
+   "galadriel",
+   "miriel"
+  ],
+  "result": "A fleet is prepared for the Southlands."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e05",
+  "scene": 1,
+  "time": null,
+  "what": "Wolves attack and the Stranger drives them off using magic that bruises him, then he freezes water and nearly harms Nori.",
+  "who": [
+   "the-stranger",
+   "nori"
+  ],
+  "result": "Nori is frightened of him."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e05",
+  "scene": 2,
+  "time": null,
+  "what": "Three mysterious women from Rhûn visit the crater the Stranger left behind.",
+  "who": [
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller"
+  ],
+  "result": "They start to follow his trail."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e05",
+  "scene": 3,
+  "time": null,
+  "what": "Adar learns the tunnel his Orcs have been digging is done, and Waldreg swears loyalty to him.",
+  "who": [
+   "adar",
+   "waldreg"
+  ],
+  "result": "Adar says only blood can bind him."
+ },
+ {
+  "place": "ostirith",
+  "episode": "s1e05",
+  "scene": 4,
+  "time": null,
+  "what": "Waldreg talks half the refugees into joining the Orcs. Theo shows Arondir the sword hilt, and Arondir thinks it is a key to enslave Men.",
+  "who": [
+   "waldreg",
+   "theo",
+   "arondir",
+   "bronwyn"
+  ],
+  "result": "The Southlanders are split."
+ },
+ {
+  "place": "lindon",
+  "episode": "s1e05",
+  "scene": 5,
+  "time": null,
+  "what": "Gil-galad tells Elrond he knows of mithril and thinks it can stop the Elves fading.",
+  "who": [
+   "gil-galad",
+   "elrond"
+  ],
+  "result": "Elrond must choose between his people and his friend Durin."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s1e05",
+  "scene": 6,
+  "time": null,
+  "what": "Elrond confesses to Durin IV that he was sent to find mithril, and Durin agrees to ask his father, King Durin III.",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "durin-iii"
+  ],
+  "result": "The question goes to the Dwarf King."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e05",
+  "scene": 7,
+  "time": null,
+  "what": "Galadriel trains soldiers and Halbrand is named final decider of the expedition. He is angry she chose for him, then agrees to go after she apologizes.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "miriel",
+   "valandil",
+   "pharazon"
+  ],
+  "result": "Halbrand joins the fleet."
+ },
+ {
+  "place": "numenor",
+  "episode": "s1e05",
+  "scene": 8,
+  "time": null,
+  "what": "Kemen sets explosives on a ship, Isildur catches him and the ship burns; both survive. Isildur tells his father it was an accident.",
+  "who": [
+   "isildur",
+   "kemen",
+   "elendil"
+  ],
+  "result": "The fleet sails, and Isildur is aboard."
+ },
+ {
+  "place": "numenor",
+  "episode": "s1e05",
+  "scene": 9,
+  "time": null,
+  "what": "The Númenórean ships set sail for the Southlands.",
+  "who": [
+   "galadriel",
+   "miriel",
+   "halbrand",
+   "isildur",
+   "elendil"
+  ],
+  "result": "The fleet is on its way."
+ },
+ {
+  "place": "ostirith",
+  "episode": "s1e06",
+  "scene": 1,
+  "time": null,
+  "what": "Adar's Orcs reach the tower and find it empty, but Arondir shoots an arrow that collapses it on them.",
+  "who": [
+   "adar",
+   "arondir"
+  ],
+  "result": "The refugees go back to Tirharad."
+ },
+ {
+  "place": "sundering-seas",
+  "episode": "s1e06",
+  "scene": 2,
+  "time": null,
+  "what": "Isildur and Galadriel stand on the deck as the fleet nears the Southlands, about a day away.",
+  "who": [
+   "isildur",
+   "galadriel"
+  ],
+  "result": "The Númenóreans soon arrive."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e06",
+  "scene": 3,
+  "time": null,
+  "what": "Arondir finds the hilt cannot be destroyed and hides it. He gives Bronwyn seeds and says he wants to share his life with her and Theo.",
+  "who": [
+   "arondir",
+   "bronwyn",
+   "theo"
+  ],
+  "result": "They prepare an ambush."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e06",
+  "scene": 4,
+  "time": null,
+  "what": "Orcs enter the village at night. Arondir finds some of the dead are villagers who joined Waldreg; Bronwyn is hit by an arrow.",
+  "who": [
+   "arondir",
+   "bronwyn",
+   "theo"
+  ],
+  "result": "The villagers retreat into the tavern."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e06",
+  "scene": 5,
+  "time": null,
+  "what": "Adar demands the hilt, and Theo hands it over to save Bronwyn. The Númenóreans arrive on horseback, led by Galadriel.",
+  "who": [
+   "adar",
+   "theo",
+   "bronwyn",
+   "galadriel"
+  ],
+  "result": "The Orcs are defeated and Adar is captured."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e06",
+  "scene": 6,
+  "time": null,
+  "what": "Galadriel and Halbrand catch Adar in the forest; she questions him about Sauron and Halbrand stops her from killing him.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "adar"
+  ],
+  "result": "Adar is kept alive."
+ },
+ {
+  "place": "tirharad",
+  "episode": "s1e06",
+  "scene": 7,
+  "time": null,
+  "what": "Queen Regent Míriel praises Bronwyn and presents Halbrand as the rightful king of the Southlands.",
+  "who": [
+   "miriel",
+   "halbrand",
+   "bronwyn"
+  ],
+  "result": "Halbrand is hailed as king."
+ },
+ {
+  "place": "ostirith",
+  "episode": "s1e06",
+  "scene": 8,
+  "time": null,
+  "what": "Waldreg has secretly taken the hilt and uses it as a key to open a dam beside the tower, flooding the Orc tunnels.",
+  "who": [
+   "waldreg",
+   "theo"
+  ],
+  "result": "The water pours into the mountain below."
+ },
+ {
+  "place": "mount-doom",
+  "episode": "s1e06",
+  "scene": 9,
+  "time": null,
+  "what": "Flood water reaches a lava chamber under the volcano Orodruin, which erupts and covers the Southlands in ash.",
+  "who": [],
+  "result": "The Southlands are ruined."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e07",
+  "scene": 1,
+  "time": null,
+  "what": "Galadriel wakes in ash and fire and finds Theo; Míriel leads a rescue and Isildur is trapped under a collapsing roof.",
+  "who": [
+   "galadriel",
+   "theo",
+   "miriel",
+   "isildur"
+  ],
+  "result": "Isildur is thought to be dead."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e07",
+  "scene": 2,
+  "time": null,
+  "what": "Elendil tells the Queen Regent that Isildur is dead; she has lost her sight and asks him to keep it quiet.",
+  "who": [
+   "elendil",
+   "miriel"
+  ],
+  "result": "Míriel hides her blindness."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e07",
+  "scene": 3,
+  "time": null,
+  "what": "The Harfoots reach a burned orchard. The Stranger tries to heal a tree and a branch falls near a small girl; Nori shields her.",
+  "who": [
+   "the-stranger",
+   "nori"
+  ],
+  "result": "The Harfoots become afraid of him."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e07",
+  "scene": 4,
+  "time": null,
+  "what": "Sadoc tells the Stranger to go to the Big People, sending him away. The next day Nori finds the orchard regrown.",
+  "who": [
+   "sadoc-burrows",
+   "the-stranger",
+   "nori",
+   "poppy"
+  ],
+  "result": "The three women arrive."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e07",
+  "scene": 5,
+  "time": null,
+  "what": "The three women find the orchard and Nori tries to misdirect them; they burn the Harfoot caravans.",
+  "who": [
+   "nori",
+   "largo",
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller"
+  ],
+  "result": "The Harfoots decide to search for the Stranger."
+ },
+ {
+  "place": "southlands",
+  "episode": "s1e07",
+  "scene": 6,
+  "time": null,
+  "what": "Theo finds Bronwyn and Arondir alive in the medical tent. Galadriel plans to take injured Halbrand for Elvish healing.",
+  "who": [
+   "theo",
+   "bronwyn",
+   "arondir",
+   "galadriel",
+   "halbrand"
+  ],
+  "result": "Galadriel heads for the High King."
+ },
+ {
+  "place": "khazad-dum",
+  "episode": "s1e07",
+  "scene": 7,
+  "time": null,
+  "what": "The Dwarf King closes the mine and banishes Elrond, who keeps a small piece of mithril; Durin IV loses his royal rank. A leaf restored by mithril falls down to a Balrog below.",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "durin-iii",
+   "disa",
+   "durins-bane"
+  ],
+  "result": "The mine is sealed."
+ },
+ {
+  "place": "mordor",
+  "episode": "s1e07",
+  "scene": 8,
+  "time": null,
+  "what": "Adar addresses his Orcs and says the Southlands will now be called Mordor.",
+  "who": [
+   "adar"
+  ],
+  "result": "The Orcs hold the land."
+ },
+ {
+  "place": "harfoot-lands",
+  "episode": "s1e08",
+  "scene": 1,
+  "time": null,
+  "what": "The three women find the Stranger and say he is Sauron. The Harfoots try to save him, and Nori's encouragement helps him banish the women with magic.",
+  "who": [
+   "the-stranger",
+   "nori",
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller",
+   "largo",
+   "poppy"
+  ],
+  "result": "He decides to travel east to Rhûn, and Nori goes with him."
+ },
+ {
+  "place": "eregion",
+  "episode": "s1e08",
+  "scene": 2,
+  "time": null,
+  "what": "Galadriel brings badly hurt Halbrand to Eregion for Elvish healing.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "elrond",
+   "celebrimbor"
+  ],
+  "result": "Halbrand recovers."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s1e08",
+  "scene": 3,
+  "time": null,
+  "what": "As he recovers, Halbrand takes an interest in Celebrimbor's forge and suggests alloying Elrond's mithril with another metal.",
+  "who": [
+   "halbrand",
+   "celebrimbor"
+  ],
+  "result": "His idea shapes the forging of the rings."
+ },
+ {
+  "place": "armenelos",
+  "episode": "s1e08",
+  "scene": 4,
+  "time": null,
+  "what": "Míriel and Elendil return to Númenor and learn that King Tar-Palantir has died.",
+  "who": [
+   "miriel",
+   "elendil",
+   "tar-palantir"
+  ],
+  "result": "Númenor is left without its old king."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s1e08",
+  "scene": 5,
+  "time": null,
+  "what": "Galadriel reviews the Southlands' kings and realizes Halbrand is not who he says. He reveals himself as Sauron and she refuses to join him.",
+  "who": [
+   "galadriel",
+   "halbrand",
+   "sauron"
+  ],
+  "result": "He flees to Mordor."
+ },
+ {
+  "place": "mordor",
+  "episode": "s1e08",
+  "scene": 6,
+  "time": null,
+  "what": "Halbrand, who is Sauron, flees to the land that was once the Southlands and looks over it as the new dark land.",
+  "who": [
+   "sauron"
+  ],
+  "result": "Sauron starts building his power."
+ },
+ {
+  "place": "ost-in-edhil",
+  "episode": "s1e08",
+  "scene": 7,
+  "time": null,
+  "what": "Galadriel keeps quiet and tells Celebrimbor to make three objects, not one. Elrond works out what happened but is too late as three Rings of Power are forged.",
+  "who": [
+   "galadriel",
+   "celebrimbor",
+   "elrond"
+  ],
+  "result": "The Elven rings are forged."
+ }
+]

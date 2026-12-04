@@ -30,6 +30,7 @@ struct BookmarkEditor: View {
     @State var episodeID: String?
     @State private var time: String
     init(episodeID: String?, seconds: Int?) { _episodeID = State(initialValue: episodeID); _time = State(initialValue: seconds.map(Clock.format) ?? "") }
+    var timeBad: Bool { !time.trimmingCharacters(in: .whitespaces).isEmpty && Clock.parse(time) == nil }
     var body: some View {
         NavigationStack {
             Form {
@@ -38,12 +39,13 @@ struct BookmarkEditor: View {
                     ForEach(model.lib.episodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
                 }.accessibilityIdentifier("bookmarkEpisode")
                 TextField("Time, for example 24:10", text: $time).keyboardType(.numbersAndPunctuation).accessibilityIdentifier("bookmarkTime")
+                if timeBad { Text("Write the time like 24:10, or leave it empty.").font(.footnote).foregroundStyle(Theme.rust) }
                 if model.bookmark != nil { Button("Remove my mark", role: .destructive) { model.clearBookmark(); dismiss() } }
             }
             .navigationTitle("Where I stopped").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { if let id = episodeID { model.setBookmark(episodeID: id, seconds: Clock.parse(time) ?? 0) }; dismiss() }.disabled(episodeID == nil).accessibilityIdentifier("bookmarkSave") }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { if let id = episodeID { model.setBookmark(episodeID: id, seconds: Clock.parse(time) ?? 0) }; dismiss() }.disabled(episodeID == nil || timeBad).accessibilityIdentifier("bookmarkSave") }
             }
         }.presentationDetents([.medium])
     }
@@ -67,14 +69,17 @@ struct NoteEditor: View {
                     TextEditor(text: $note.text).frame(minHeight: 140).accessibilityIdentifier("noteText")
                     Text("Return makes a new line · ⌘ Return saves · Esc cancels").font(.caption).foregroundStyle(Theme.soft)
                 }
+                if timeBad { Text("Write the time like 24:10, or leave it empty.").font(.footnote).foregroundStyle(Theme.rust) }
+                if !isNew { Button("Remove comment", role: .destructive) { model.remove(note); dismiss() }.accessibilityIdentifier("noteRemove") }
             }
             .navigationTitle(isNew ? "New comment" : "Comment").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.keyboardShortcut(.return, modifiers: .command).disabled(note.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("noteSave") }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.keyboardShortcut(.return, modifiers: .command).disabled(note.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || timeBad).accessibilityIdentifier("noteSave") }
             }
         }
     }
+    var timeBad: Bool { !time.trimmingCharacters(in: .whitespaces).isEmpty && Clock.parse(time) == nil }
     func save() { note.seconds = Clock.parse(time); model.save(note); dismiss() }
 }
 

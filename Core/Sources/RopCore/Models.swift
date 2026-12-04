@@ -95,11 +95,36 @@ public struct Episode: Codable, Identifiable, Hashable, Sendable {
     enum K: String, CodingKey { case id, season, number, title, airDate, summary, keyMoments, characters, places }
 }
 
+/// Something that happens at a place in an episode: what, who, and what it led to. `time` is only filled when a source states it.
+public struct PlaceEvent: Codable, Identifiable, Hashable, Sendable {
+    public var place: String
+    public var episode: String
+    public var scene: Int
+    public var time: String?
+    public var what: String
+    public var who: [String]
+    public var result: String
+    public var id: String { "\(place)-\(episode)-\(scene)-\(what.prefix(20))" }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        place = (try? c.decode(String.self, forKey: .place)) ?? ""
+        episode = (try? c.decode(String.self, forKey: .episode)) ?? ""
+        scene = (try? c.decode(Int.self, forKey: .scene)) ?? 0
+        time = try? c.decode(String.self, forKey: .time)
+        what = (try? c.decode(String.self, forKey: .what)) ?? ""
+        who = (try? c.decode([String].self, forKey: .who)) ?? []
+        result = (try? c.decode(String.self, forKey: .result)) ?? ""
+    }
+    enum K: String, CodingKey { case place, episode, scene, time, what, who, result }
+}
+
 public struct Library: Sendable {
     public var characters: [Character]
     public var places: [Place]
     public var episodes: [Episode]
-    public init(characters: [Character], places: [Place], episodes: [Episode]) {
+    public var events: [PlaceEvent]
+    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = []) {
+        self.events = events.sorted { ($0.episode, $0.scene) < ($1.episode, $1.scene) }
         self.characters = characters.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         self.places = places.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         self.episodes = episodes.sorted { ($0.season, $0.number) < ($1.season, $1.number) }
@@ -109,10 +134,11 @@ public struct Library: Sendable {
             guard let data = try? Data(contentsOf: directory.appendingPathComponent(n)) else { return [] }
             return (try? JSONDecoder().decode([T].self, from: data)) ?? []
         }
-        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self))
+        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self))
     }
     public func character(_ id: String) -> Character? { characters.first { $0.id == id } }
     public func place(_ id: String) -> Place? { places.first { $0.id == id } }
+    public func events(at placeID: String) -> [PlaceEvent] { events.filter { $0.place == placeID } }
     public func episodes(of characterID: String) -> [Episode] { episodes.filter { $0.characters.contains(characterID) } }
     public func episodes(at placeID: String) -> [Episode] { episodes.filter { $0.places.contains(placeID) } }
     public func characters(at placeID: String) -> [Character] { characters.filter { $0.places.contains(placeID) } }
@@ -120,6 +146,7 @@ public struct Library: Sendable {
     public func missingIDs() -> [String] {
         var m = Set<String>()
         for e in episodes { for c in e.characters where character(c) == nil { m.insert("character:\(c)") }; for p in e.places where place(p) == nil { m.insert("place:\(p)") } }
+        for ev in events { if place(ev.place) == nil { m.insert("event-place:\(ev.place)") }; if !episodes.contains(where: { $0.id == ev.episode }) { m.insert("event-episode:\(ev.episode)") }; for w in ev.who where character(w) == nil { m.insert("event-character:\(w)") } }
         for c in characters { for r in c.relations where character(r.id) == nil { m.insert("relation:\(r.id)") }; for p in c.places where place(p) == nil { m.insert("place:\(p)") } }
         return m.sorted()
     }
@@ -148,7 +175,7 @@ public enum Search {
         var out: [(Int, Hit)] = []
         for c in lib.characters { if let s = score([c.name] + c.aka, [c.actor, c.role, c.group, c.people, c.who]) { out.append((s, .character(c))) } }
         for p in lib.places { if let s = score([p.name], [p.kind, p.who, p.region]) { out.append((s, .place(p))) } }
-        for e in lib.episodes { if let s = score([e.title], [e.summary, "season \(e.season)", "s\(e.season)e\(e.number)"]) { out.append((s, .episode(e))) } }
+        for e in lib.episodes { if let s = score([e.title], ["season \(e.season)", "s\(e.season)e\(e.number)"]) { out.append((s, .episode(e))) } }
         return out.sorted { $0.0 < $1.0 }.map { $0.1 }
     }
 }

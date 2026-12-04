@@ -33,6 +33,11 @@ struct MapScreen: View {
         }
     }
 
+    func clamp(_ o: CGSize, _ w: CGFloat, _ h: CGFloat) -> CGSize {
+        let mx = w * (zoom - 1) / 2, my = h * (zoom - 1) / 2
+        return CGSize(width: min(mx, max(-mx, o.width)), height: min(my, max(-my, o.height)))
+    }
+
     var list: some View {
         List(visible) { p in
             NavigationLink(value: Route.place(p.id)) {
@@ -44,7 +49,7 @@ struct MapScreen: View {
 
     var mapView: some View {
         GeometryReader { geo in
-            let w = geo.size.width, h = min(geo.size.height, geo.size.width * 1.1)
+            let w = geo.size.width, h = min(geo.size.height, geo.size.width * 0.85)
             ZStack(alignment: .bottom) {
                 ZStack {
                     MapArt().frame(width: w, height: h)
@@ -59,7 +64,7 @@ struct MapScreen: View {
                                     .padding(.horizontal, 3).background(Color.white.opacity(0.7), in: RoundedRectangle(cornerRadius: 3)).fixedSize()
                             }
                         }
-                        .scaleEffect(1 / zoom)
+                        .scaleEffect(1 / zoom).contentShape(Rectangle().inset(by: -8))
                         .position(x: p.x / 1000 * w, y: p.y / 700 * h)
                         .onTapGesture { selected = p.id }
                         .accessibilityIdentifier("pin-\(p.id)")
@@ -67,19 +72,21 @@ struct MapScreen: View {
                 }
                 .frame(width: w, height: h)
                 .scaleEffect(zoom).offset(offset)
-                .gesture(DragGesture().onChanged { offset = CGSize(width: dragBase.width + $0.translation.width, height: dragBase.height + $0.translation.height) }.onEnded { _ in dragBase = offset })
+                .gesture(DragGesture().onChanged { offset = clamp(CGSize(width: dragBase.width + $0.translation.width, height: dragBase.height + $0.translation.height), w, h) }.onEnded { _ in dragBase = offset })
                 .gesture(MagnifyGesture().onChanged { zoom = min(5, max(1, base * $0.magnification)) }.onEnded { _ in base = zoom })
                 .frame(width: geo.size.width, height: geo.size.height, alignment: .top).clipped()
                 HStack {
-                    Button { zoom = min(5, zoom * 1.5); base = zoom } label: { Image(systemName: "plus") }
-                    Button { zoom = max(1, zoom / 1.5); base = zoom; if zoom == 1 { offset = .zero; dragBase = .zero } } label: { Image(systemName: "minus") }
+                    Button { zoom = min(5, zoom * 1.5); base = zoom } label: { Image(systemName: "plus") }.accessibilityLabel("Zoom in")
+                    Button { zoom = max(1, zoom / 1.5); base = zoom; offset = clamp(offset, w, h); dragBase = offset } label: { Image(systemName: "minus") }.accessibilityLabel("Zoom out")
                     Button { zoom = 1; base = 1; offset = .zero; dragBase = .zero } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
                 }.buttonStyle(.bordered).padding(8).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                 if let id = selected, let p = model.lib.place(id) {
                     NavigationLink(value: Route.place(id)) {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack { Text(p.name).font(.headline); Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); Spacer(); Image(systemName: "chevron.right") }
-                            Text(p.who).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(3)
+                            Text(p.who).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(2)
+                            let evs = model.lib.events(at: p.id)
+                            if !evs.isEmpty { Label("\(evs.count) scenes here — open for what happened, who and what it led to", systemImage: "list.bullet.rectangle").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold) }
                         }.padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)).padding(8)
                     }.buttonStyle(.plain).foregroundStyle(Theme.ink)
                 }
@@ -139,6 +146,7 @@ struct PlaceDetail: View {
                         Text("Inside it").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
                         FlowChips { ForEach(inside) { q in NavigationLink(value: Route.place(q.id)) { Chip(text: q.name, symbol: Theme.symbol(forKind: q.kind), tint: Theme.tint(forKind: q.kind)) }.buttonStyle(.plain) } }
                     }
+                    PlaceEvents(placeID: p.id)
                     let people = model.lib.characters(at: p.id)
                     if !people.isEmpty {
                         Text("Who is connected to it").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
@@ -154,6 +162,39 @@ struct PlaceDetail: View {
                 }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
             }
             .background(Theme.paper).navigationTitle(p.name).navigationBarTitleDisplayMode(.large)
+        }
+    }
+}
+
+/// What happened at a place, episode by episode: the scene, who was there, and what it led to.
+struct PlaceEvents: View {
+    @EnvironmentObject var model: AppModel
+    let placeID: String
+    @State private var noteFor: PlaceEvent?
+    var body: some View {
+        let evs = model.lib.events(at: placeID)
+        if !evs.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("What happened here").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
+                ForEach(evs) { ev in
+                    let ep = model.lib.episodes.first { $0.id == ev.episode }
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            if let ep { NavigationLink(value: Route.episode(ep.id)) { Chip(text: "S\(ep.season)·E\(ep.number) \(ep.title)", tint: Theme.gold) }.buttonStyle(.plain) }
+                            Chip(text: ev.time.map { "at \($0)" } ?? "scene \(ev.scene)", symbol: "clock", tint: Theme.soft)
+                            Spacer()
+                            Button { noteFor = ev } label: { Label("My note", systemImage: "pencil") }.font(.footnote).buttonStyle(.bordered).tint(Theme.rose)
+                        }
+                        Text(ev.what).foregroundStyle(Theme.ink)
+                        let people = ev.who.compactMap { model.lib.character($0) }
+                        if !people.isEmpty {
+                            FlowChips { ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { Chip(text: c.name, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)) }.buttonStyle(.plain) } }
+                        }
+                        if !ev.result.isEmpty { Label(ev.result, systemImage: "arrow.right").font(.subheadline).foregroundStyle(Theme.soft).labelStyle(.titleAndIcon) }
+                    }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+                }
+            }
+            .sheet(item: $noteFor) { ev in NoteEditor(note: Note(episodeID: ev.episode, seconds: ev.time.flatMap(Clock.parse), text: ""), isNew: true) }
         }
     }
 }

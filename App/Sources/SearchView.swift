@@ -20,7 +20,7 @@ struct SearchView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "text.magnifyingglass").font(.system(size: 44)).foregroundStyle(Theme.blue)
                         Text("Type a name you just heard.").font(.title3).foregroundStyle(Theme.ink)
-                        Text("Other names and the actor's name work too — for example Halbrand, Annatar or Morfydd.").font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.center)
+                        Text("Other names and the actor's name work too — for example Morfydd, Galadriel or Eregion.").font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.center)
                     }.padding(30).frame(maxHeight: .infinity, alignment: .top)
                 } else if hits.isEmpty {
                     Text("Nothing found for “\(q)”.").foregroundStyle(Theme.soft).padding().frame(maxHeight: .infinity, alignment: .top)
