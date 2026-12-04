@@ -39,7 +39,7 @@ struct FamilyDetail: View {
                 }
                 let links = family.links.filter { model.character($0.from) != nil && model.character($0.to) != nil }
                 if !links.isEmpty {
-                    Text("How they are connected").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
+                    SectionTitle("How they are connected", Theme.violet)
                     ForEach(links, id: \.self) { l in
                         HStack(spacing: 8) {
                             Text(model.character(l.from)?.name ?? "").fontWeight(.semibold)
@@ -51,6 +51,6 @@ struct FamilyDetail: View {
                 }
             }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
         }
-        .background(Theme.paper).navigationTitle(family.name).navigationBarTitleDisplayMode(.large)
+        .background(Paper()).navigationTitle(family.name).navigationBarTitleDisplayMode(.large)
     }
 }

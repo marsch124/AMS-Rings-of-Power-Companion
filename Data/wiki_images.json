@@ -428,5 +428,25 @@
   "url": "https://static.wikia.nocookie.net/the-rings-of-power/images/3/39/Rhun-S3.png/revision/latest/scale-to-width-down/800?cb=20261126151027",
   "page": "https://the-rings-of-power.fandom.com/wiki/Rh%C3%BBn",
   "title": "Rhûn"
+ },
+ "chars/gundabale": {
+  "url": "https://static.wikia.nocookie.net/the-rings-of-power/images/0/0b/ROP_Gundabel.jpg/revision/latest/scale-to-width-down/800?cb=20250116015742",
+  "page": "https://the-rings-of-power.fandom.com/wiki/Gundabel_Earthauler",
+  "title": "Gundabel Earthauler"
+ },
+ "places/blue-mountains": {
+  "url": "https://static.wikia.nocookie.net/the-rings-of-power/images/e/ea/Ered_Luin.png/revision/latest/scale-to-width-down/800?cb=20240929185442",
+  "page": "https://the-rings-of-power.fandom.com/wiki/Ered_Luin",
+  "title": "Ered Luin"
+ },
+ "places/greenwood": {
+  "url": "https://static.wikia.nocookie.net/the-rings-of-power/images/1/1d/Eryn_Galen.jpg/revision/latest/scale-to-width-down/800?cb=20241109043334",
+  "page": "https://the-rings-of-power.fandom.com/wiki/Eryn_Galen",
+  "title": "Eryn Galen"
+ },
+ "places/mount-doom": {
+  "url": "https://static.wikia.nocookie.net/the-rings-of-power/images/3/37/106_Eruption_of_Orodruin.jpg/revision/latest/scale-to-width-down/800?cb=20241206182827",
+  "page": "https://the-rings-of-power.fandom.com/wiki/Orodruin",
+  "title": "Orodruin"
  }
 }

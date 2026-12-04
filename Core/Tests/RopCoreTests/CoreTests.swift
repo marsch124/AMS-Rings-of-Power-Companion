@@ -9,6 +9,12 @@ final class CoreTests: XCTestCase {
         XCTAssertGreaterThan(lib.characters.count, 50)
         XCTAssertEqual(lib.missingIDs(), [])
     }
+    func testEveryPlaceHasAPinOnTheMap() {
+        let lib = Library.load(directory: dir)
+        XCTAssertGreaterThanOrEqual(lib.places.count, 45)
+        XCTAssertEqual(Set(lib.places.map(\.id)).count, lib.places.count)
+        for p in lib.places { XCTAssertTrue((0...1000).contains(p.x) && (0...700).contains(p.y), "\(p.id) is off the map") }
+    }
     func testSearchFindsByOtherNameAndIgnoresAccents() {
         let lib = Library.load(directory: dir)
         XCTAssertFalse(Search.run("khazad-dum", in: lib).isEmpty)

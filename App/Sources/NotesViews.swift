@@ -108,7 +108,7 @@ struct EpisodeNotes: View {
         let mine = model.notes(for: episodeID)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("My comments").font(.title3.weight(.bold)).foregroundStyle(Theme.rose)
+                SectionTitle("My comments", Theme.rose)
                 Spacer()
                 Button { adding = true } label: { Label("Add comment", systemImage: "plus") }.buttonStyle(.bordered).tint(Theme.rose).accessibilityIdentifier("addComment")
             }

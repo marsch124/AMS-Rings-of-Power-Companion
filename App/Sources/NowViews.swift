@@ -25,7 +25,7 @@ struct OnScreenView: View {
                     content(cur: cur, now: now)
                 } else { NeedProgress() }
             }
-            .background(Theme.paper).navigationTitle("On screen now").ropDestinations()
+            .background(Paper()).navigationTitle("On screen now").ropDestinations()
         }
     }
     func content(cur: Int, now: Int) -> some View {
@@ -55,7 +55,7 @@ struct OnScreenView: View {
                         }.buttonStyle(.plain)
                     }
                 }
-                Text("Where it happens").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
+                SectionTitle("Where it happens", Theme.forest)
                 FlowChips { ForEach(e.places, id: \.self) { pid in
                     if let p = model.lib.place(pid) { NavigationLink(value: Route.place(pid)) { Chip(text: p.name, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)) }.buttonStyle(.plain) }
                 } }

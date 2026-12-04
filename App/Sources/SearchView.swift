@@ -36,7 +36,7 @@ struct SearchView: View {
                     }.listStyle(.plain)
                 }
             }
-            .background(Theme.paper).navigationTitle(metOnly ? "Who was that?" : "Search").navigationBarTitleDisplayMode(.inline).ropDestinations()
+            .background(Paper()).navigationTitle(metOnly ? "Who was that?" : "Search").navigationBarTitleDisplayMode(.inline).ropDestinations()
             .onAppear { focus = true }
         }
     }

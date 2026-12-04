@@ -147,8 +147,26 @@ enum Area: String, CaseIterable, Identifiable {
     static let groups: [(String, [Area])] = [("While watching", [.search, .whoWas, .now]), ("The story", [.episodes, .who, .families, .map]), ("Play", [.quiz, .predictions]), ("Mine", [.mine])]
 }
 
+private struct RopNamespaceKey: EnvironmentKey { static let defaultValue: Namespace.ID? = nil }
+extension EnvironmentValues {
+    /// Lets a card zoom open into its page.
+    var ropNamespace: Namespace.ID { get { self[RopNamespaceKey.self] ?? Namespace().wrappedValue } set { self[RopNamespaceKey.self] = newValue } }
+}
+
+/// The chosen sidebar row: a soft gold wash and a gold bar on its left edge.
+struct SelectedRowBackground: View {
+    let selected: Bool
+    var body: some View {
+        if selected {
+            RoundedRectangle(cornerRadius: 10).fill(Theme.gold.opacity(0.16))
+                .overlay(alignment: .leading) { Capsule().fill(Theme.gold).frame(width: 4).padding(.vertical, 6) }
+        } else { Color.clear }
+    }
+}
+
 struct RootView: View {
     @EnvironmentObject var model: AppModel
+    @Namespace private var zoomNS
     @State private var area: Area? = .episodes
     @State private var showSettings = false
     @State private var columns: NavigationSplitViewVisibility = .automatic
@@ -161,24 +179,31 @@ struct RootView: View {
                         Color.clear.overlay(Group { if let m = Pics.map { Image(uiImage: m).resizable().scaledToFill() } }).clipped()
                         LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("THE RINGS OF POWER").font(.system(size: 17, weight: .bold, design: .serif)).kerning(2).foregroundStyle(Theme.goldLight)
-                            Text("A companion for the Second Age").font(.system(.caption, design: .serif)).italic().foregroundStyle(.white.opacity(0.85))
+                            Text("THE RINGS OF POWER").font(.system(.headline, design: .serif).weight(.bold)).kerning(2).foregroundStyle(Theme.goldLight)
+                            Text("A companion for the Second Age").font(.system(.caption, design: .serif)).italic().foregroundStyle(.white.opacity(0.9))
                         }.padding(12)
                     }
-                    .frame(height: 120).clipShape(RoundedRectangle(cornerRadius: 14))
+                    .frame(height: 110).clipShape(RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.goldLight.opacity(0.45), lineWidth: 0.8))
                     .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)).listRowBackground(Color.clear)
+                    .accessibilityHidden(true)
                 }
                 ForEach(Area.groups, id: \.0) { g in
                     Section(g.0) {
                         ForEach(g.1) { a in
-                            Label(a.rawValue, systemImage: a.symbol).foregroundStyle(a.tint).font(.title3)
-                                .padding(.vertical, 4).tag(a).accessibilityIdentifier("area-\(a.rawValue)")
+                            Label(a.rawValue, systemImage: a.symbol).foregroundStyle(a.tint)
+                                .tag(a).accessibilityIdentifier("area-\(a.rawValue)")
+                                .listRowBackground(SelectedRowBackground(selected: area == a))
                         }
                     }
                 }
             }
+            .listStyle(.sidebar)
+            .scrollContentBackground(.hidden).background(Paper())
             .navigationTitle("Rings of Power")
-            .toolbar { ToolbarItem(placement: .bottomBar) { Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.accessibilityIdentifier("settings") } }
+            .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 340)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.accessibilityIdentifier("settings") } }
+            .sensoryFeedback(.selection, trigger: area)
         } detail: {
             switch area ?? .episodes {
             case .search: SearchView()
@@ -193,19 +218,53 @@ struct RootView: View {
             case .mine: MyNotesView()
             }
         }
+        .navigationSplitViewStyle(.balanced)
+        .environment(\.ropNamespace, zoomNS)
+        .background { ShortcutKeys(area: $area) }
         .sheet(isPresented: $showSettings) { SettingsView() }
     }
 }
 
 extension View {
     /// Every screen can open a character, a place or an episode.
-    func ropDestinations() -> some View {
-        navigationDestination(for: Route.self) { r in
-            switch r {
-            case .character(let id): CharacterDetail(id: id)
-            case .place(let id): PlaceDetail(id: id)
-            case .episode(let id): EpisodeDetail(id: id)
-            }
+    func ropDestinations() -> some View { modifier(RopDestinations()) }
+}
+
+struct RopDestinations: ViewModifier {
+    @Environment(\.ropNamespace) private var ns
+    func body(content: Content) -> some View {
+        content.navigationDestination(for: Route.self) { r in
+            Group {
+                switch r {
+                case .character(let id): CharacterDetail(id: id)
+                case .place(let id): PlaceDetail(id: id)
+                case .episode(let id): EpisodeDetail(id: id)
+                }
+            }.zoomDestination(r, ns)
         }
+    }
+}
+
+extension View {
+    /// A card that zooms open into its page (iOS 18 and later; older systems use the normal slide).
+    @ViewBuilder func zoomSource(_ id: Route, _ ns: Namespace.ID) -> some View {
+        if #available(iOS 18.0, *) { matchedTransitionSource(id: id, in: ns) } else { self }
+    }
+    @ViewBuilder func zoomDestination(_ id: Route, _ ns: Namespace.ID) -> some View {
+        if #available(iOS 18.0, *) { navigationTransition(.zoom(sourceID: id, in: ns)) } else { self }
+    }
+}
+
+/// Keyboard shortcuts: ⌘F opens Search, ⌘1…⌘9 open the areas in sidebar order.
+struct ShortcutKeys: View {
+    @Binding var area: Area?
+    private let digits: [KeyEquivalent] = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    var body: some View {
+        ZStack {
+            Button("Search") { area = .search }.keyboardShortcut("f", modifiers: .command)
+            ForEach(0..<9, id: \.self) { i in
+                Button(Area.allCases[i].rawValue) { area = Area.allCases[i] }.keyboardShortcut(digits[i], modifiers: .command)
+            }
+        }.opacity(0).accessibilityHidden(true).allowsHitTesting(false)
     }
 }

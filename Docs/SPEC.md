@@ -1,4 +1,4 @@
-# AMS Rings of Power Companion — specification (0.1)
+# AMS Rings of Power Companion — specification (0.6)
 
 Unofficial fan companion for *The Lord of the Rings: The Rings of Power* (seasons 1–3). iPad mini first (sidebar + large detail), also iPhone and split view next to a video. One iOS target, SwiftUI, iOS 17+. Public repository: nothing private in it.
 
@@ -45,6 +45,19 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Series pictures: `tools/wiki_images.py` stores only links (Data/wiki_images.json, keys chars/<id>, places/<id>) to the infobox pictures of the-rings-of-power.fandom.com. WikiPics downloads each once into Caches/wiki and keeps it; the app prefetches all at start. Priority: series picture → actor photo / painting → drawn badge or symbol. Actor photo also shows small under "Played by".
 - Pictures: Data/Pictures is a folder resource (chars/<id>.jpg, places/<id>.jpg). Character photos are free (CC/PD) photos of the actors from Wikimedia Commons; place pictures are public-domain paintings matched to the mood. Credits are in picture_credits_chars.json and picture_credits_places.json, shown in Settings › Picture credits. No stills or promo images from the series.
 - Look: HeroHeader (picture, dark fade, serif title, credit), EpisodeCard (place painting with the number and title), PersonCard (photo card with a people badge), season banners (S1 Númenor, S2 Eregion, S3 Mordor).
+
+## 0.6 look and feel
+- Map: shown whole first (aspect-fit, `w = min(width, height/0.7)`), zoom 1…5, double-tap toggles 2.2×/whole, pinch, drag (clamped). Pins have a 44-pt hit area (counter-scaled with zoom), VoiceOver label "name, kind", `accessibilityZoomAction`. Names show when zoomed ≥1.5 or selected; realms/regions only when zoomed ≥1.6 or a kind filter is on. Round 44-pt zoom buttons (+, −, whole map) on the map's top-right corner. Kind filters live in a parchment tray under the map; Map/List picker in the top bar. Painted map has a double-rule frame (`MapFrame`); the compass rose is part of the painting. 45 places (5 added: meneltarma, grey-havens, mirrormere, durnost, the-grove; lindon and umbar moved).
+- Faces: `PicView(faces:)` centres the crop on the face found once by Vision (`Faces`, fallback x .5 / y .28, kept in memory). Used for character heroes, person cards, avatars, actor avatar. On a regular-width screen a portrait hero is split: 3:4 picture beside the name; on compact it is at least 420 pt tall.
+- Paper: `Paper()` = warm paper + fixed procedural grain (Canvas, seeded; no image). Night paper 0x15110E, card 0x221C17, night 0x0E0B09. `parchmentCard()` = card + gold hairline. Gold text by day 0x8A5A0C (contrast). `SectionTitle` = serif small caps, kerning 1.2, gold diamond, thin rule; trait header.
+- Sidebar: `.sidebar` list style, balanced split view, column 260–340; standard row text; chosen row = gold wash + 4-pt gold bar (`SelectedRowBackground`); Settings gear in the top bar; banner 110 pt (hidden from VoiceOver).
+- Episodes: locked episodes = sealed scroll (dark gradient, red `seal.fill` + lock, italic serif text); season banner carries a large roman numeral (I, II, III) at bottom right.
+- Place page: "What happened here" on a gold timeline (rail + dot per scene).
+- Motion (not with Reduce Motion): slow 14-s drift (scale 1→1.06) on hero pictures; cards zoom open into their page (`matchedTransitionSource` + `.zoom`, iOS 18+; slide on iOS 17); spoiler appears with `.blurReplace`.
+- Touch feedback (`sensoryFeedback`): selection on filters, sidebar rows and map filters; light impact on episode/person cards; medium impact when a pin is chosen; success/error on a quiz answer.
+- Keyboard and pointer: ⌘F = Search, ⌘1…⌘9 = the nine areas in sidebar order (My notes has none); `hoverEffect(.highlight)` on cards. Chips have a 6-pt larger hit area. Reading width capped at 720 pt.
+- Text: hero credit is a `caption2` white text on a dark capsule; episode number and map names use text styles; season numeral and hero heights scale (`ScaledMetric`).
+- Data checks (4 Dec): season 3 predictions and families checked against Wikipedia and the fan wiki; 4 new series pictures (gundabale, blue-mountains, greenwood, mount-doom). Pictures for 27 characters/places remain drawn badges/paintings because the wiki has no usable page or picture (or it spoils a twist).
 
 ## Colours (one meaning each)
 Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.

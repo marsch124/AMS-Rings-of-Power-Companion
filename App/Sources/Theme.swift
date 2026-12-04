@@ -11,7 +11,7 @@ extension Color {
 
 // Each part keeps one colour for its headings and marks. No teal.
 enum Theme {
-    static let gold = Color(light: 0xA9761A, dark: 0xE2B957)      // Episodes, main buttons
+    static let gold = Color(light: 0x8A5A0C, dark: 0xE2B957)      // Episodes, main buttons
     static let goldFill = Color(light: 0xB48524, dark: 0x9A6E1C)
     static let violet = Color(light: 0x7459A3, dark: 0xB9A2E0)    // Who's who
     static let forest = Color(light: 0x4C7C55, dark: 0x93C79B)    // Map
@@ -20,9 +20,9 @@ enum Theme {
     static let indigo = Color(light: 0x4F5BB3, dark: 0xA3ABEB)    // Predictions
     static let rose = Color(light: 0xA2466F, dark: 0xE59AB9)      // My notes
     static let rust = Color(light: 0xA8523A, dark: 0xE09479)      // spoiler reveal
-    static let paper = Color(light: 0xF6EEDC, dark: 0x0F0D13)
-    static let card = Color(light: 0xEDE2C8, dark: 0x1D1A22)
-    static let night = Color(light: 0x2A2230, dark: 0x0B0A0F)
+    static let paper = Color(light: 0xF6EEDC, dark: 0x15110E)
+    static let card = Color(light: 0xEDE2C8, dark: 0x221C17)
+    static let night = Color(light: 0x2A2230, dark: 0x0E0B09)
     static let goldLight = Color(light: 0xD9B25C, dark: 0xE8C878)
     static let ink = Color(light: 0x2F2A22, dark: 0xF1ECE0)
     static let soft = Color(light: 0x7A6F5C, dark: 0xB1A994)
@@ -95,7 +95,7 @@ struct Portrait: View {
     var body: some View {
         let t = Theme.tint(for: people)
         if !id.isEmpty, Pics.hasCharacter(id) {
-            PicView(key: "chars/\(id)", fallback: Pics.character(id), alignment: .top).frame(width: size, height: size).clipShape(Circle())
+            PicView(key: "chars/\(id)", fallback: Pics.character(id), alignment: .top, faces: true).frame(width: size, height: size).clipShape(Circle())
                 .overlay(Circle().strokeBorder(Theme.goldLight, lineWidth: max(1.5, size / 30)))
                 .overlay(alignment: .bottomTrailing) {
                     Image(systemName: Theme.symbol(for: people)).font(.system(size: size * 0.16, weight: .bold)).foregroundStyle(.white)
@@ -119,7 +119,8 @@ struct Chip: View {
     var body: some View {
         Group { if let symbol { Label(text, systemImage: symbol) } else { Text(text) } }
             .font(.footnote).foregroundStyle(tint)
-            .padding(.vertical, 3).padding(.horizontal, 8).background(tint.opacity(0.14), in: Capsule())
+            .padding(.vertical, 5).padding(.horizontal, 9).background(tint.opacity(0.14), in: Capsule())
+            .contentShape(Rectangle().inset(by: -6))
     }
 }
 
@@ -130,11 +131,51 @@ struct SpoilerBox: View {
     var body: some View {
         if !text.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                if shown { Text(text).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading) }
-                Button { withAnimation { shown.toggle() } } label: {
+                if shown { Text(text).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading).transition(.blurReplace) }
+                Button { withAnimation(.easeInOut(duration: 0.5)) { shown.toggle() } } label: {
                     Label(shown ? "Hide spoiler" : "Show spoiler", systemImage: shown ? "eye.slash" : "eye")
                 }.font(.subheadline.weight(.semibold)).foregroundStyle(Theme.rust).accessibilityIdentifier("spoilerButton")
             }.padding(10).background(Theme.rust.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
         }
+    }
+}
+
+
+/// The page background: warm paper with a faint, fixed grain (drawn once, no image files).
+struct Paper: View {
+    var body: some View {
+        ZStack {
+            Theme.paper
+            Canvas { ctx, size in
+                var seed: UInt64 = 0x9E3779B97F4A7C15
+                func next() -> Double { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Double((seed >> 33) & 0xFFFFF) / Double(0xFFFFF) }
+                let n = Int(size.width * size.height / 900)
+                for _ in 0..<min(n, 1800) {
+                    let x = next() * size.width, y = next() * size.height, r = 0.4 + next() * 0.9
+                    ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: r, height: r)), with: .color(Theme.ink.opacity(0.05 + next() * 0.05)))
+                }
+            }.allowsHitTesting(false)
+        }.ignoresSafeArea()
+    }
+}
+
+/// A section heading in the storybook style: serif small caps, a small gold diamond and a thin rule.
+struct SectionTitle: View {
+    let text: String; let tint: Color
+    init(_ text: String, _ tint: Color) { self.text = text; self.tint = tint }
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "diamond.fill").font(.system(size: 7)).foregroundStyle(Theme.goldLight).accessibilityHidden(true)
+            Text(text).font(.system(.title3, design: .serif).weight(.semibold).smallCaps()).kerning(1.2).foregroundStyle(tint)
+            Rectangle().fill(Theme.goldLight.opacity(0.5)).frame(height: 1)
+        }.padding(.top, 6).accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension View {
+    /// A card with a thin gold hairline, like a page in an illuminated book.
+    func parchmentCard(_ radius: CGFloat = 12) -> some View {
+        background(Theme.card, in: RoundedRectangle(cornerRadius: radius))
+            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.goldLight.opacity(0.45), lineWidth: 0.8))
     }
 }

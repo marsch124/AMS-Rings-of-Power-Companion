@@ -202,16 +202,21 @@
    {
     "from": "pharazon",
     "to": "miriel",
-    "how": "servant of"
+    "how": "cousin of"
    },
    {
     "from": "pharazon",
     "to": "kemen",
     "how": "father of"
+   },
+   {
+    "from": "tar-palantir",
+    "to": "pharazon",
+    "how": "uncle of"
    }
   ],
   "unlockAt": "s1e03",
-  "spoiler": "Míriel is blinded, and in Season 3 chooses to marry Pharazôn, who seizes power."
+  "spoiler": "Míriel is blinded; Pharazôn seizes the throne in Season 2, and in Season 3 she agrees to marry him."
  },
  {
   "id": "house-of-elendil",

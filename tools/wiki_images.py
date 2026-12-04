@@ -30,6 +30,9 @@ def batch(cands):
             if pg and "thumbnail" in pg:
                 out[key] = {"url": pg["thumbnail"]["source"], "page": pg.get("fullurl", ""), "title": pg["title"]}
 
+# wiki page titles that differ from the app's names (checked by hand against the page text)
+MANUAL = {"chars/gundabale": "Gundabel Earthauler", "places/blue-mountains": "Ered Luin", "places/greenwood": "Eryn Galen", "places/mount-doom": "Orodruin"}
+batch(list(MANUAL.items()))
 batch([(f"{k}/{it['id']}", it["name"]) for k, it in items])
 batch([(f"{k}/{it['id']}", a) for k, it in items for a in it.get("aka", [])])
 # last try: search, first hit whose title starts with the first word of the name
@@ -41,7 +44,7 @@ for k, it in items:
     for pg in sorted(r.get("pages", {}).values(), key=lambda p: p.get("index", 9)):
         if "thumbnail" in pg and pg["title"].lower().startswith(first):
             out[key] = {"url": pg["thumbnail"]["source"], "page": pg.get("fullurl", ""), "title": pg["title"]}; break
-for bad in ["chars/halbrand", "chars/high-priest", "places/harad", "places/bombadils-forest", "places/gundabad"]:  # wrong page or spoils a twist
+for bad in ["chars/halbrand", "chars/high-priest", "places/harad", "places/bombadils-forest", "places/gundabad", "places/southlands", "chars/the-dark-wizard", "chars/rian-archer", "chars/mirdania"]:  # wrong page or spoils a twist
     out.pop(bad, None)
 for v in out.values():  # always ask the wiki for an 800-pixel copy
     v["url"] = re.sub(r"scale-to-width-down/\d+", "scale-to-width-down/800", v["url"]) if "scale-to-width-down" in v["url"] else v["url"].replace("/revision/latest", "/revision/latest/scale-to-width-down/800", 1)

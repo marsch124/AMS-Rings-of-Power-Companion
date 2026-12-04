@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct GuideSection: Identifiable { let id: String; let title: String; let symbol: String; let tint: Color; let lines: [String] }
+struct GuideSection: Identifiable { let id: String; let title: String; let symbol: String; let tint: Color; let lines: [String]; var points: [CGPoint] = [] }
 struct WhatsNewEntry: Identifiable { let id: String; let date: String; let items: [String] }
 
 enum Guide {
@@ -8,49 +8,47 @@ enum Guide {
         GuideSection(id: "search", title: "Search", symbol: "magnifyingglass", tint: Theme.blue, lines: [
             "Type a name you just heard; answers appear as you type.",
             "Other names work too, and so does the actor's name.",
-            "Tap an answer to open its card."]),
+            "Tap an answer to open its card."], points: [CGPoint(x: 0.5, y: 0.11), CGPoint(x: 0.62, y: 0.32), CGPoint(x: 0.95, y: 0.25)]),
         GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
-            "Every season and episode, with a short recap.",
-            "Open an episode to see who is in it and where it happens.",
-            "Tap any character or place to read about them."]),
+            "Every season is a banner, with its episodes below.",
+            "Open an episode to see its recap, who is in it and where it happens.",
+            "The number with two people is how many characters appear in it.",
+            "I stopped at shows your mark; Change moves it."], points: [CGPoint(x: 0.5, y: 0.25), CGPoint(x: 0.38, y: 0.47), CGPoint(x: 0.52, y: 0.48), CGPoint(x: 0.62, y: 0.155)]),
         GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
-            "Every character with a drawn badge: its colour shows the people (Elf, Dwarf, Harfoot, Human, Orc).",
+            "The round badge colour shows the people: Elf, Dwarf, Harfoot, Human, Orc.",
             "The buttons at the top show one people only.",
-            "A card shows who they are, who they are connected to, and where you saw them."]),
+            "Tap a card to see who they are, who they are connected to, and where you saw them."], points: [CGPoint(x: 0.52, y: 0.185), CGPoint(x: 0.5, y: 0.12), CGPoint(x: 0.3, y: 0.3)]),
         GuideSection(id: "map", title: "Map", symbol: "map", tint: Theme.forest, lines: [
-            "A painted map of the whole Second Age; drag it and pinch to zoom.",
-            "Realm and region pins appear when you zoom in.",
-            "A drawn map of Middle-earth in the Second Age; pinch or use + and − to zoom, drag to move.",
-            "Tap a pin to read about the place; tap the card to open it.",
-            "A place page lists what happened there: the episode, the scene, who was involved and what it led to.",
-            "No exact times yet: scenes are in story order. Tap My note on a scene to write your own time.",
-            "The buttons at the top show one kind of place; List shows them all in a list."]),
+            "The round buttons zoom the painted map; drag to move.",
+            "Realm and region names are on the map; pins appear as you zoom in.",
+            "Tap a pin to read about the place and what happened there.",
+            "The buttons under the map show one kind of place.",
+            "Map and List at the top switch between the picture and a list."], points: [CGPoint(x: 0.82, y: 0.31), CGPoint(x: 0.6, y: 0.37), CGPoint(x: 0.56, y: 0.47), CGPoint(x: 0.5, y: 0.935), CGPoint(x: 0.66, y: 0.047)]),
         GuideSection(id: "mine", title: "My notes", symbol: "pencil.and.list.clipboard", tint: Theme.rose, lines: [
-            "I stopped at: mark the episode and time where you paused; it shows who saved it, when and on which device.",
+            "I stopped at: mark the episode and time where you paused.",
             "Add comment: write what you think while you watch; the time is optional.",
-            "Comments sit in story order, and also on their episode page. Swipe a comment to Remove it.",
-            "Everything is kept in iCloud, so it follows you to your other devices."]),
+            "Comments sit in story order under their episode; swipe one to Remove it."], points: [CGPoint(x: 0.7, y: 0.145), CGPoint(x: 0.9, y: 0.25), CGPoint(x: 0.9, y: 0.35)]),
         GuideSection(id: "spoilers", title: "Spoilers", symbol: "eye", tint: Theme.rust, lines: [
-            "Settings › Hide what I haven't watched yet: later episodes show as locked.",
+            "Turn on Hide what I haven't watched yet: later episodes show as locked.",
             "Choose the episode you are up to, or follow your “I stopped at” mark.",
-            "Characters, places, scenes and search results first seen later are hidden too.",
-            "A card tells only what you know by that point.",
-            "Later twists sit behind Show spoiler; tap it only if you want to know."]),
+            "Later people, places, scenes and search results stay hidden, and twists sit behind Show spoiler."], points: [CGPoint(x: 0.72, y: 0.37), CGPoint(x: 0.42, y: 0.416), CGPoint(x: 0.46, y: 0.497)]),
         GuideSection(id: "now", title: "On screen now", symbol: "play.rectangle", tint: Theme.blue, lines: [
-            "Shows who is in the episode you are up to, most-seen first.",
-            "Use the arrows to step to the episode before.",
-            "Who was that? searches only people you have already met."]),
+            "Shows the episode you are up to; the arrows step to the episode before.",
+            "Who is in it, most-seen first; ×8 means they were in eight episodes so far.",
+            "Where it happens lists the places of the episode."], points: [CGPoint(x: 0.14, y: 0.153), CGPoint(x: 0.52, y: 0.242), CGPoint(x: 0.34, y: 0.805)]),
         GuideSection(id: "families", title: "Families", symbol: "person.3.sequence", tint: Theme.violet, lines: [
-            "A family tree for each house, by generation.",
-            "A family unlocks when you reach its episode; later twists sit behind Show spoiler."]),
+            "One card for each house or group of people.",
+            "Tap one to open its family tree, by generation."], points: [CGPoint(x: 0.7, y: 0.15), CGPoint(x: 0.94, y: 0.245)]),
         GuideSection(id: "quiz", title: "Quiz", symbol: "questionmark.circle", tint: Theme.amber, lines: [
-            "Pick topics and how many questions; the questions are made fresh each time.",
-            "Questions only use episodes up to where you are, so nothing is spoiled.",
-            "Wrong answers are collected under To remember."]),
+            "Choose how far you have watched, so nothing is spoiled.",
+            "Tick the topics you want questions on.",
+            "Choose 5, 10 or 15 questions.",
+            "Start quiz; wrong answers are collected under To remember."], points: [CGPoint(x: 0.5, y: 0.2), CGPoint(x: 0.6, y: 0.296), CGPoint(x: 0.22, y: 0.33), CGPoint(x: 0.9, y: 0.416)]),
         GuideSection(id: "predictions", title: "Predictions", symbol: "lightbulb", tint: Theme.indigo, lines: [
-            "A moment in the story where you guess what comes next.",
-            "Write your guess; the answer unlocks once you have watched past it.",
-            "Then mark it Nailed it, Close or Missed."]),
+            "Each card is a moment in the story where you guess what comes next.",
+            "Write your guess in the box.",
+            "Save my guess keeps it.",
+            "The answer unlocks once you have watched past it; then mark it Nailed it, Close or Missed."], points: [CGPoint(x: 0.39, y: 0.185), CGPoint(x: 0.93, y: 0.338), CGPoint(x: 0.33, y: 0.39), CGPoint(x: 0.7, y: 0.418)]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
             "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
             "A round badge with letters = a character; its colour shows the people they belong to.",
@@ -61,6 +59,22 @@ enum Guide {
             "Place pictures are old paintings chosen for the mood; they are not pictures from the series."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.6", date: "4 Dec 2026", items: [
+            "Changed: the map now opens showing the whole of Middle-earth; zoom in from there. Pins are bigger and easier to tap, names appear when you zoom in, and the zoom buttons are round and sit on the map. Double-tap zooms in and out. The filters moved to a tray under the map and Map/List to the top bar.",
+            "Fixed: a character's picture now keeps the face in view (before, Arondir showed only the top of his head). On a wide screen the picture sits beside the name.",
+            "Changed: pages have a paper look with a faint grain, cards have a thin gold edge, and night colours are warmer.",
+            "Changed: section headings (Connected to, Places, Seen in…) are in the storybook style: serif small capitals with a small gold diamond and a thin rule.",
+            "Changed: the sidebar is calmer — standard row size, a gold bar on the row you are in, and Settings now at the top.",
+            "Changed: episodes you have not reached look like sealed scrolls with a red wax seal; each season banner has a large gold numeral.",
+            "Changed: a place page shows \u{201C}What happened here\u{201D} on a gold timeline, one dot per scene.",
+            "New: a card zooms open into its page, the pictures on a page drift slowly, and a spoiler fades in softly (not with Reduce Motion).",
+            "New: soft taps you can feel when you choose a filter or a row, press a pin, and when you answer a quiz question (right and wrong feel different).",
+            "New: keyboard — ⌘F opens Search and ⌘1 to ⌘9 open the areas; cards react to a mouse pointer on the Mac.",
+            "Changed: text follows your text size setting, picture credits are easier to read, and gold text is darker by day.",
+            "New: pictures from the series for Gundabale, the Blue Mountains, Greenwood and Mount Doom.",
+            "New: 5 places on the map — Meneltarma, the Grey Havens, Mirrormere, Dúrnost and The Grove. Lindon now sits on land (it was in the sea) and Umbar moved off the coast.",
+            "Fixed: season 3 predictions checked against the episodes — Gil-galad goes to Míriel himself, Maitalle is imprisoned, Thrain challenges Durin IV, and the One Ring and Pallando answers are exact. Five earlier predictions were corrected, and hints that gave the answer away were reworded.",
+            "Fixed: Families — Pharazôn is Míriel's cousin, and Tar-Palantir is Pharazôn's uncle."]),
         WhatsNewEntry(id: "0.5", date: "4 Dec 2026", items: [
             "New: a painted map of the whole Second Age, from Valinor and Númenor in the west to Rhûn in the east and Harad in the south. It fills the screen, and you can drag and zoom it.",
             "New: every character shows their picture from the series, as they look on screen. The pictures come from the Rings of Power fan wiki and are kept on your iPad after the first time, so they also show without internet.",

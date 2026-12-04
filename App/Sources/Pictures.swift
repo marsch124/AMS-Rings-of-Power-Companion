@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import ImageIO
+import Vision
 import RopCore
 
 /// Pictures shipped with the app: free photos of the actors, public-domain paintings for places, and the painted map.
@@ -49,6 +50,7 @@ enum Credits {
 }
 
 /// A cinematic header: picture, dark fade, serif title over it, a small credit line.
+/// A portrait picture on a wide screen goes beside the name instead of being cropped to a strip.
 struct HeroHeader: View {
     var key: String = ""
     var image: UIImage? = nil
@@ -57,27 +59,60 @@ struct HeroHeader: View {
     var credit: Credit? = nil
     var height: CGFloat = 280
     var portrait = false
-    var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            if WikiPics.has(key) || image != nil {
-                PicView(key: key, fallback: image, alignment: portrait ? .top : .center)
-            } else {
-                LinearGradient(colors: [Theme.night, Theme.goldFill.opacity(0.5)], startPoint: .top, endPoint: .bottom)
-            }
-            LinearGradient(colors: [.clear, .black.opacity(0.25), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(.white).shadow(radius: 6)
-                if !subtitle.isEmpty { Text(subtitle).font(.system(.headline, design: .serif)).foregroundStyle(Theme.goldLight) }
-            }.padding(18)
-            if let line = WikiPics.memory(key) != nil || (WikiPics.has(key) && image == nil) ? "From the series · The Rings of Power fan wiki" : credit?.subject {
-                Text(line).font(.system(size: 9)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
-                    .padding(6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-            }
+    var numeral: String? = nil
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var numeralSize: CGFloat = 72
+    @State private var drift = false
+    var hasPicture: Bool { WikiPics.has(key) || image != nil }
+    var creditLine: String? { WikiPics.memory(key) != nil || (WikiPics.has(key) && image == nil) ? "From the series · The Rings of Power fan wiki" : credit?.subject }
+    var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(.white).shadow(radius: 6)
+            if !subtitle.isEmpty { Text(subtitle).font(.system(.headline, design: .serif)).foregroundStyle(Theme.goldLight) }
         }
-        .frame(height: height).frame(maxWidth: .infinity)
+    }
+    var creditPill: some View {
+        Group { if let line = creditLine { Text(line).font(.caption2).foregroundStyle(.white).lineLimit(1).padding(.horizontal, 8).padding(.vertical, 3)
+            .background(.black.opacity(0.45), in: Capsule()).padding(8).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing) } }
+    }
+    var body: some View {
+        Group {
+            if portrait && hasPicture && hSize == .regular { split } else { full }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 22))
         .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Theme.goldLight.opacity(0.45), lineWidth: 1))
         .accessibilityElement(children: .combine)
+    }
+    var split: some View {
+        HStack(spacing: 0) {
+            PicView(key: key, fallback: image, faces: true).frame(width: height * 0.75, height: height).clipped()
+            ZStack(alignment: .bottomLeading) {
+                LinearGradient(colors: [Theme.night, Theme.goldFill.opacity(0.55)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                titleBlock.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                creditPill
+            }
+        }.frame(height: height).frame(maxWidth: .infinity)
+    }
+    var full: some View {
+        ZStack(alignment: .bottomLeading) {
+            if hasPicture {
+                PicView(key: key, fallback: image, alignment: portrait ? .top : .center, faces: portrait)
+                    .scaleEffect(drift && !reduceMotion ? 1.06 : 1.0)
+                    .onAppear { if !reduceMotion { withAnimation(.easeInOut(duration: 14).repeatForever(autoreverses: true)) { drift = true } } }
+                    .onDisappear { withAnimation(nil) { drift = false } }
+            } else {
+                LinearGradient(colors: [Theme.night, Theme.goldFill.opacity(0.5)], startPoint: .top, endPoint: .bottom)
+            }
+            LinearGradient(colors: [.clear, .black.opacity(0.35), .black.opacity(0.88)], startPoint: .center, endPoint: .bottom)
+            titleBlock.padding(18)
+            if let n = numeral {
+                Text(n).font(.system(size: numeralSize, weight: .bold, design: .serif)).foregroundStyle(Theme.goldLight.opacity(0.85)).shadow(radius: 6)
+                    .padding(18).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).accessibilityHidden(true)
+            }
+            creditPill
+        }
+        .frame(height: portrait && hSize != .regular ? max(height, 420) : height).frame(maxWidth: .infinity).clipped()
     }
 }
 
@@ -167,22 +202,60 @@ enum WikiPics {
     }
 }
 
+/// Where the face is in a picture (found once with Apple's Vision, then remembered), so a crop keeps the face in view.
+@MainActor enum Faces {
+    private static var known: [String: UnitPoint] = [:]
+    private static var running: [String: Task<UnitPoint, Never>] = [:]
+    static let fallback = UnitPoint(x: 0.5, y: 0.28)
+    static func focus(_ key: String) -> UnitPoint { known[key] ?? fallback }
+    static func detect(_ key: String, _ image: UIImage) async -> UnitPoint {
+        if let k = known[key] { return k }
+        if let t = running[key] { return await t.value }
+        let job = Task<UnitPoint, Never> { await Task.detached(priority: .utility) {
+            guard let cg = image.cgImage else { return fallback }
+            let req = VNDetectFaceRectanglesRequest()
+            try? VNImageRequestHandler(cgImage: cg).perform([req])
+            guard let f = req.results?.max(by: { $0.boundingBox.width < $1.boundingBox.width }) else { return fallback }
+            return UnitPoint(x: f.boundingBox.midX, y: 1 - f.boundingBox.midY)   // Vision's origin is bottom-left
+        }.value }
+        running[key] = job
+        let p = await job.value
+        running[key] = nil; known[key] = p; return p
+    }
+}
+
 /// Shows the series picture for `key` ("chars/<id>" or "places/<id>"), else the fallback picture, else nothing.
+/// With `faces` on, the crop is centred on the face instead of the middle of the picture.
 struct PicView: View {
     let key: String
     var fallback: UIImage? = nil
     var alignment: Alignment = .center
+    var faces = false
     @State private var img: UIImage?
+    @State private var focus = Faces.fallback
+    var current: UIImage? { img ?? WikiPics.memory(key) ?? fallback }
     var body: some View {
-        Color.clear.overlay(alignment: alignment) {
-            if let i = img ?? WikiPics.memory(key) ?? fallback { Image(uiImage: i).resizable().scaledToFill() }
+        GeometryReader { g in
+            if let i = current {
+                if faces {
+                    let sc = max(g.size.width / i.size.width, g.size.height / i.size.height)
+                    let w = i.size.width * sc, h = i.size.height * sc
+                    let x = min(0, max(g.size.width - w, g.size.width / 2 - focus.x * w))
+                    let y = min(0, max(g.size.height - h, g.size.height * 0.4 - focus.y * h))
+                    Image(uiImage: i).resizable().frame(width: w, height: h).offset(x: x, y: y)
+                } else {
+                    Image(uiImage: i).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height, alignment: alignment)
+                }
+            }
         }
         .clipped()
         .task(id: key) {
-            guard WikiPics.has(key), WikiPics.memory(key) == nil else { return }
-            let k = key
-            if let i = await Task.detached(priority: .userInitiated, operation: { WikiPics.cached(k) }).value { img = i; return }
-            if let i = await WikiPics.fetch(k) { img = i }
+            if WikiPics.has(key), WikiPics.memory(key) == nil {
+                let k = key
+                if let i = await Task.detached(priority: .userInitiated, operation: { WikiPics.cached(k) }).value { img = i }
+                else if let i = await WikiPics.fetch(k) { img = i }
+            }
+            if faces, let i = current { focus = await Faces.detect(key, i) }
         }
     }
 }

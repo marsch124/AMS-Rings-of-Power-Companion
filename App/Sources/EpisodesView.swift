@@ -3,6 +3,8 @@ import RopCore
 
 struct EpisodesView: View {
     @EnvironmentObject var model: AppModel
+    @Environment(\.ropNamespace) private var ns
+    @State private var tapped = 0
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -11,26 +13,31 @@ struct EpisodesView: View {
                     ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
                         let reached = model.allEpisodes.contains { $0.season == s && model.isVisible(episode: $0.id) }
                         HeroHeader(key: reached ? "places/\(Pics.seasonPlace(s))" : "", image: reached ? Pics.place(Pics.seasonPlace(s)) : nil, title: "Season \(s)",
-                                   subtitle: reached ? "\(model.allEpisodes.filter { $0.season == s }.count) episodes" : "Not reached yet", height: 170)
+                                   subtitle: reached ? "\(model.allEpisodes.filter { $0.season == s }.count) episodes" : "Not reached yet", height: 170, numeral: ["I", "II", "III", "IV", "V"][min(4, s - 1)])
                             .accessibilityIdentifier("season-\(s)")
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12)], spacing: 12) {
                             ForEach(model.allEpisodes.filter { $0.season == s }) { e in
                                 if !model.isVisible(episode: e.id) {
                                     HStack(spacing: 12) {
-                                        Text("\(e.number)").font(.system(.title, design: .serif).weight(.bold)).foregroundStyle(Theme.soft).frame(width: 40)
-                                        Text("Hidden until you get here").foregroundStyle(Theme.soft)
-                                        Spacer(); Image(systemName: "lock.fill").foregroundStyle(Theme.soft)
-                                    }.padding(14).frame(maxWidth: .infinity, minHeight: 84).background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+                                        Text("\(e.number)").font(.system(.title, design: .serif).weight(.bold)).foregroundStyle(Theme.goldLight).frame(width: 40)
+                                        Text("Hidden until you get here").font(.system(.subheadline, design: .serif)).italic().foregroundStyle(.white.opacity(0.85))
+                                        Spacer()
+                                        ZStack { Image(systemName: "seal.fill").font(.title).foregroundStyle(Color(light: 0x9C2F27, dark: 0xB5473D)); Image(systemName: "lock.fill").font(.caption.weight(.bold)).foregroundStyle(.white.opacity(0.9)) }.accessibilityHidden(true)
+                                    }.padding(14).frame(maxWidth: .infinity, minHeight: 84)
+                                    .background(LinearGradient(colors: [Theme.night, Color(light: 0x4A3A2A, dark: 0x2A2118)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 16))
+                                    .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.goldLight.opacity(0.3), lineWidth: 0.8))
                                     .accessibilityIdentifier("locked-\(e.id)")
                                 } else {
                                     NavigationLink(value: Route.episode(e.id)) { EpisodeCard(e: e) }.buttonStyle(.plain).accessibilityIdentifier("episode-\(e.id)")
+                                        .zoomSource(Route.episode(e.id), ns).hoverEffect(.highlight)
+                                        .simultaneousGesture(TapGesture().onEnded { tapped += 1 }).sensoryFeedback(.impact(weight: .light), trigger: tapped)
                                 }
                             }
                         }
                     }
                 }.padding()
             }
-            .background(Theme.paper)
+            .background(Paper())
             .navigationTitle("Episodes").ropDestinations()
         }
     }
@@ -47,10 +54,10 @@ struct EpisodeCard: View {
             PicView(key: "places/\(pid)", fallback: Pics.place(pid))
             LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
             HStack(alignment: .bottom, spacing: 10) {
-                Text("\(e.number)").font(.system(size: 40, weight: .bold, design: .serif)).foregroundStyle(Theme.goldLight)
+                Text("\(e.number)").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Theme.goldLight)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title).font(.system(.headline, design: .serif)).foregroundStyle(.white).lineLimit(2)
-                    Text(e.airDate).font(.caption).foregroundStyle(.white.opacity(0.7))
+                    Text(e.airDate).font(.caption).foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
                 Label("\(e.characters.filter { model.character($0) != nil }.count)", systemImage: "person.2.fill").font(.caption.weight(.semibold)).foregroundStyle(.white)
@@ -75,22 +82,22 @@ struct EpisodeDetail: View {
                     Text(e.summary).font(.body).foregroundStyle(Theme.ink)
                     EpisodeNotes(episodeID: e.id)
                     if !e.keyMoments.isEmpty {
-                        Text("Things to notice").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
+                        SectionTitle("Things to notice", Theme.gold)
                         ForEach(e.keyMoments, id: \.self) { Label($0, systemImage: "circle.fill").labelStyle(Bullet()) }
                     }
-                    Text("Who is in it (\(e.characters.filter { model.character($0) != nil }.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
+                    SectionTitle("Who is in it (\(e.characters.filter { model.character($0) != nil }.count))", Theme.violet)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
                         ForEach(e.characters, id: \.self) { cid in
                             if let c = model.character(cid) { NavigationLink(value: Route.character(cid)) { CharacterTile(c: c) }.buttonStyle(.plain) }
                         }
                     }
-                    Text("Where it happens").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
+                    SectionTitle("Where it happens", Theme.forest)
                     FlowChips { ForEach(e.places, id: \.self) { pid in
                         if let p = model.place(pid) { NavigationLink(value: Route.place(pid)) { Chip(text: p.name, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)) }.buttonStyle(.plain) }
                     } }
-                }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
+                }.padding().frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity)
             }
-            .background(Theme.paper).navigationTitle(e.title).navigationBarTitleDisplayMode(.inline)
+            .background(Paper()).navigationTitle(e.title).navigationBarTitleDisplayMode(.inline)
         }
     }
 }
@@ -111,7 +118,7 @@ struct CharacterTile: View {
                 Text(c.role).font(.caption).foregroundStyle(Theme.soft).lineLimit(2)
             }
             Spacer(minLength: 0)
-        }.padding(8).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+        }.padding(8).frame(maxWidth: .infinity, alignment: .leading).parchmentCard()
     }
 }
 

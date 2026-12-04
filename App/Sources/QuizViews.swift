@@ -44,7 +44,7 @@ struct QuizHome: View {
                     Text("Kinds of question: who is it, which people, which actor, which place, where it happened, who was there, which came first, which episode, true or false.").font(.footnote).foregroundStyle(Theme.soft)
                 }.padding().frame(maxWidth: 700, alignment: .leading).frame(maxWidth: .infinity)
             }
-            .background(Theme.paper).navigationTitle("Quiz")
+            .background(Paper()).navigationTitle("Quiz")
             .navigationDestination(isPresented: $playing) { QuizPlay(questions: questions, onClose: { playing = false }) }
         }
     }
@@ -78,12 +78,13 @@ struct QuizPlay: View {
                 if done { result } else { question(questions[index]) }
             }.padding().frame(maxWidth: 700, alignment: .leading).frame(maxWidth: .infinity)
         }
-        .background(Theme.paper).navigationTitle(done ? "Result" : "Question \(index + 1) of \(questions.count)").navigationBarTitleDisplayMode(.inline)
+        .background(Paper()).navigationTitle(done ? "Result" : "Question \(index + 1) of \(questions.count)").navigationBarTitleDisplayMode(.inline)
     }
 
     func question(_ q: Question) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             ProgressView(value: Double(index), total: Double(questions.count)).tint(Theme.amber)
+                .sensoryFeedback(trigger: picked) { _, new in guard let n = new else { return nil }; return n == q.answer ? .success : .error }
             Chip(text: q.format, tint: Theme.amber)
             Text(q.prompt).font(.title2.weight(.semibold)).foregroundStyle(Theme.ink)
             if !q.clue.isEmpty { Text(q.clue).font(.body).foregroundStyle(Theme.ink).padding(12).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12)) }
@@ -111,7 +112,7 @@ struct QuizPlay: View {
             Text(score == results.count ? "Perfect — you know your Middle-earth." : score * 2 >= results.count ? "Well done. A few more to learn." : "Good try. Check the answers below and try again.").foregroundStyle(Theme.ink)
             let misses = results.filter { $0.0.answer != $0.1 }
             if !misses.isEmpty {
-                Text("To remember").font(.title3.weight(.bold)).foregroundStyle(Theme.amber)
+                SectionTitle("To remember", Theme.amber)
                 ForEach(misses, id: \.0.id) { q, p in
                     VStack(alignment: .leading, spacing: 3) {
                         Text(q.prompt).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)

@@ -16,21 +16,27 @@ struct MapScreen: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 8) {
-                Picker("View", selection: $mode) { Text("Map").tag("Map"); Text("List").tag("List") }.pickerStyle(.segmented).padding(.horizontal)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
-                        ForEach(allKinds, id: \.self) { k in
-                            Button { if kinds.contains(k) { kinds.remove(k) } else { kinds.insert(k) } } label: {
-                                Chip(text: k, symbol: Theme.symbol(forKind: k), tint: Theme.tint(forKind: k)).overlay(Capsule().stroke(kinds.contains(k) ? Theme.tint(forKind: k) : .clear, lineWidth: 1.5))
-                            }.buttonStyle(.plain)
-                        }
-                    }.padding(.horizontal)
-                }
-                if mode == "Map" { mapView } else { list }
+            VStack(spacing: 0) {
+                if mode == "Map" { mapView; tray } else { list }
             }
-            .background(Theme.paper).navigationTitle("Map").ropDestinations()
+            .background(Paper()).navigationTitle("Map").navigationBarTitleDisplayMode(.inline).ropDestinations()
+            .toolbar { ToolbarItem(placement: .principal) {
+                Picker("View", selection: $mode) { Text("Map").tag("Map"); Text("List").tag("List") }.pickerStyle(.segmented).frame(width: 200)
+            } }
         }
+    }
+
+    /// The parchment tray under the map: filters by kind of place.
+    var tray: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(allKinds, id: \.self) { k in
+                    Button { if kinds.contains(k) { kinds.remove(k) } else { kinds.insert(k) } } label: {
+                        Chip(text: k, symbol: Theme.symbol(forKind: k), tint: Theme.tint(forKind: k)).overlay(Capsule().stroke(kinds.contains(k) ? Theme.tint(forKind: k) : .clear, lineWidth: 1.5))
+                    }.buttonStyle(.plain).sensoryFeedback(.selection, trigger: kinds)
+                }
+            }.padding(.horizontal).padding(.vertical, 8)
+        }.background(Theme.card).overlay(alignment: .top) { Rectangle().fill(Theme.goldLight.opacity(0.5)).frame(height: 1) }
     }
 
     @State private var view = CGSize(width: 1, height: 1)
@@ -44,16 +50,20 @@ struct MapScreen: View {
             NavigationLink(value: Route.place(p.id)) {
                 HStack(spacing: 12) { Thumb(key: "places/\(p.id)", image: Pics.place(p.id), symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind))
                     VStack(alignment: .leading) { Text(p.name).font(.headline); Text(p.kind).font(.footnote).foregroundStyle(Theme.soft) } }
-            }
-        }.listStyle(.plain)
+            }.listRowBackground(Theme.card)
+        }.listStyle(.plain).scrollContentBackground(.hidden)
     }
+
+    func zoomBy(_ f: CGFloat, _ w: CGFloat, _ h: CGFloat) { withAnimation(.snappy) { zoom = min(5, max(1, zoom * f)); base = zoom; offset = clamp(offset, w, h); dragBase = offset } }
 
     var mapView: some View {
         GeometryReader { geo in
-            let h = max(geo.size.height, geo.size.width * 0.7), w = h / 0.7
+            // The whole map is visible first (fit, not fill); zoom in from there.
+            let w = min(geo.size.width, geo.size.height / 0.7), h = w * 0.7
             ZStack(alignment: .bottom) {
                 ZStack {
                     MapArt().frame(width: w, height: h)
+                        .onTapGesture(count: 2) { if zoom > 1.01 { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } } else { zoomBy(2.2, w, h) } }
                     ForEach(visible.filter { selected == $0.id || zoom >= 1.6 || !kinds.isEmpty || !["Region", "Realm"].contains($0.kind) }) { p in
                         let big = selected == p.id
                         VStack(spacing: 1) {
@@ -62,28 +72,33 @@ struct MapScreen: View {
                                 .background(RadialGradient(colors: [Theme.tint(forKind: p.kind), Theme.tint(forKind: p.kind).opacity(0.75)], center: .topLeading, startRadius: 1, endRadius: 30), in: Circle())
                                 .overlay(Circle().stroke(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: big ? 3 : 1.5))
                                 .shadow(color: .black.opacity(0.45), radius: 2, y: 1)
-                            if big || zoom >= 1.8 || ["City", "Landmark", "Island"].contains(p.kind) {
-                                Text(p.name).font(.system(size: 11, weight: .semibold, design: .serif)).foregroundStyle(Color(light: 0x2B2014, dark: 0x2B2014))
-                                    .padding(.horizontal, 4).padding(.vertical, 1).background(Color(light: 0xF3E6C4, dark: 0xF3E6C4).opacity(0.85), in: RoundedRectangle(cornerRadius: 3)).fixedSize()
+                            if big || zoom >= 1.5 {
+                                Text(p.name).font(.system(.caption2, design: .serif).weight(.semibold)).foregroundStyle(Color(light: 0x2B2014, dark: 0x2B2014))
+                                    .padding(.horizontal, 4).padding(.vertical, 1).background(Color(light: 0xF3E6C4, dark: 0xF3E6C4).opacity(0.9), in: RoundedRectangle(cornerRadius: 3)).fixedSize()
                             }
                         }
-                        .scaleEffect(1 / zoom).contentShape(Rectangle().inset(by: -8))
+                        .frame(minWidth: zoom >= 2 ? 44 : 30, minHeight: zoom >= 2 ? 44 : 30)
+                        .scaleEffect(1 / zoom).contentShape(Rectangle())
                         .position(x: p.x / 1000 * w, y: p.y / 700 * h)
                         .onTapGesture { selected = p.id }
+                        .accessibilityElement(children: .ignore).accessibilityLabel("\(p.name), \(p.kind)").accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("pin-\(p.id)")
                     }
                 }
                 .frame(width: w, height: h)
+                .overlay(MapFrame(scale: zoom).allowsHitTesting(false))
                 .scaleEffect(zoom).offset(offset)
                 .gesture(DragGesture().onChanged { offset = clamp(CGSize(width: dragBase.width + $0.translation.width, height: dragBase.height + $0.translation.height), w, h) }.onEnded { _ in dragBase = offset })
                 .gesture(MagnifyGesture().onChanged { zoom = min(5, max(1, base * $0.magnification)); offset = clamp(offset, w, h) }.onEnded { _ in base = zoom; offset = clamp(offset, w, h); dragBase = offset })
-                .frame(width: geo.size.width, height: geo.size.height, alignment: .center).clipped().background(Theme.night)
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .center).clipped()
                 .onAppear { view = geo.size }.onChange(of: geo.size) { _, n in view = n; offset = clamp(offset, w, h); dragBase = offset }
-                HStack {
-                    Button { zoom = min(5, zoom * 1.5); base = zoom } label: { Image(systemName: "plus") }.accessibilityLabel("Zoom in")
-                    Button { zoom = max(1, zoom / 1.5); base = zoom; offset = clamp(offset, w, h); dragBase = offset } label: { Image(systemName: "minus") }.accessibilityLabel("Zoom out")
-                    Button { zoom = 1; base = 1; offset = .zero; dragBase = .zero } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
-                }.buttonStyle(.bordered).padding(8).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .sensoryFeedback(.impact(weight: .medium), trigger: selected)
+                .accessibilityZoomAction { action in zoomBy(action.direction == .zoomIn ? 1.5 : 1 / 1.5, w, h) }
+                VStack(spacing: 8) {
+                    zoomButton("plus", "Zoom in") { zoomBy(1.5, w, h) }
+                    zoomButton("minus", "Zoom out") { zoomBy(1 / 1.5, w, h) }
+                    zoomButton("arrow.counterclockwise", "Show the whole map") { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } }
+                }.padding(10).frame(width: w, height: h, alignment: .topTrailing).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 if let id = selected, let p = model.place(id) {
                     NavigationLink(value: Route.place(id)) {
                         VStack(alignment: .leading, spacing: 4) {
@@ -95,6 +110,24 @@ struct MapScreen: View {
                     }.buttonStyle(.plain).foregroundStyle(Theme.ink)
                 }
             }
+        }
+    }
+
+    func zoomButton(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Image(systemName: symbol).font(.headline).frame(width: 44, height: 44).background(.ultraThinMaterial, in: Circle())
+            .overlay(Circle().strokeBorder(Theme.goldLight.opacity(0.7), lineWidth: 1)) }
+            .buttonStyle(.plain).foregroundStyle(Theme.ink).accessibilityLabel(label)
+    }
+}
+
+/// A thin double rule around the painted map (the compass rose is part of the painting).
+struct MapFrame: View {
+    var scale: CGFloat = 1
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Rectangle().strokeBorder(Color(light: 0x5A4128, dark: 0x5A4128), lineWidth: 3 / scale)
+            Rectangle().strokeBorder(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: 1 / scale).padding(5 / scale)
+            EmptyView()
         }
     }
 }
@@ -120,25 +153,25 @@ struct PlaceDetail: View {
                     SpoilerBox(text: p.spoiler)
                     let inside = model.places.filter { $0.region == p.id }
                     if !inside.isEmpty {
-                        Text("Inside it").font(.title3.weight(.bold)).foregroundStyle(Theme.forest)
+                        SectionTitle("Inside it", Theme.forest)
                         FlowChips { ForEach(inside) { q in NavigationLink(value: Route.place(q.id)) { Chip(text: q.name, symbol: Theme.symbol(forKind: q.kind), tint: Theme.tint(forKind: q.kind)) }.buttonStyle(.plain) } }
                     }
                     PlaceEvents(placeID: p.id)
                     let people = model.characters(at: p.id)
                     if !people.isEmpty {
-                        Text("Who is connected to it").font(.title3.weight(.bold)).foregroundStyle(Theme.violet)
+                        SectionTitle("Who is connected to it", Theme.violet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
                             ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { CharacterTile(c: c) }.buttonStyle(.plain) }
                         }
                     }
                     let eps = model.episodes(at: p.id)
                     if !eps.isEmpty {
-                        Text("Seen in (\(eps.count))").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
+                        SectionTitle("Seen in (\(eps.count))", Theme.gold)
                         FlowChips { ForEach(eps) { e in NavigationLink(value: Route.episode(e.id)) { Chip(text: "S\(e.season)·E\(e.number) \(e.title)", tint: Theme.gold) }.buttonStyle(.plain) } }
                     }
-                }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
+                }.padding().frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity)
             }
-            .background(Theme.paper).navigationTitle(p.name).navigationBarTitleDisplayMode(.inline)
+            .background(Paper()).navigationTitle(p.name).navigationBarTitleDisplayMode(.inline)
         }
     }
 }
@@ -152,7 +185,8 @@ struct PlaceEvents: View {
         let evs = model.events(at: placeID)
         if !evs.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Text("What happened here").font(.title3.weight(.bold)).foregroundStyle(Theme.gold)
+                SectionTitle("What happened here", Theme.gold)
+                VStack(alignment: .leading, spacing: 10) {
                 ForEach(evs) { ev in
                     let ep = model.episode(ev.episode)
                     VStack(alignment: .leading, spacing: 6) {
@@ -168,8 +202,11 @@ struct PlaceEvents: View {
                             FlowChips { ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { Chip(text: c.name, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)) }.buttonStyle(.plain) } }
                         }
                         if !ev.result.isEmpty { Label(ev.result, systemImage: "arrow.right").font(.subheadline).foregroundStyle(Theme.soft).labelStyle(.titleAndIcon) }
-                    }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+                    }.padding(10).frame(maxWidth: .infinity, alignment: .leading).parchmentCard()
+                    .overlay(alignment: .topLeading) { Circle().fill(Theme.gold).frame(width: 12, height: 12).overlay(Circle().stroke(Theme.paper, lineWidth: 2)).offset(x: -23, y: 16).accessibilityHidden(true) }
                 }
+                }.padding(.leading, 24)
+                .overlay(alignment: .topLeading) { Rectangle().fill(Theme.goldLight.opacity(0.6)).frame(width: 2).padding(.vertical, 20).offset(x: 5) }
             }
             .sheet(item: $noteFor) { ev in NoteEditor(note: Note(episodeID: ev.episode, seconds: ev.time.flatMap(Clock.parse), text: ""), isNew: true) }
         }
