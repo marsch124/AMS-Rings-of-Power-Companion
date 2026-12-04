@@ -1,0 +1,950 @@
+[
+ {
+  "id": "s1e01",
+  "season": 1,
+  "number": 1,
+  "title": "A Shadow of the Past",
+  "airDate": "2022-09-01",
+  "summary": "Galadriel's hunt for Sauron ends at an abandoned fortress in the frozen north, and she is sent home to Lindon. In the Southlands, the Elf Arondir and the healer Bronwyn find a village destroyed and a strange sword. Far away, the Harfoot Nori finds a mysterious man in a meteor crater.",
+  "keyMoments": [
+   "Finrod dies hunting Sauron; Galadriel takes up the search",
+   "Gil-galad declares the war over and offers Galadriel a ship to Valinor",
+   "Theo finds a broken sword marked with Sauron's sign",
+   "Galadriel jumps from the ship back into the sea",
+   "Nori finds the man in the crater (the Stranger)"
+  ],
+  "characters": [
+   "galadriel",
+   "finrod",
+   "gil-galad",
+   "elrond",
+   "celebrimbor",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "marigold",
+   "largo",
+   "malva",
+   "the-stranger"
+  ],
+  "places": [
+   "forodwaith",
+   "lindon",
+   "valinor",
+   "sundering-seas",
+   "southlands",
+   "hordern",
+   "tirharad",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e02",
+  "season": 1,
+  "number": 2,
+  "title": "Adrift",
+  "airDate": "2022-09-01",
+  "summary": "Galadriel swims back and finds a raft of survivors, but a sea monster leaves only Halbrand alive. Nori and Poppy hide the Stranger from the Harfoots, while Orcs attack Tirharad. Elrond is sent to ask the Dwarf Durin IV for help.",
+  "keyMoments": [
+   "Galadriel and Halbrand survive the sea monster and a storm",
+   "The Stranger talks through fireflies and stares at the stars",
+   "Bronwyn and Theo kill an Orc and take the villagers to the tower of Ostirith",
+   "Elrond travels to Khazad-dum to see his friend Durin IV",
+   "Disa makes Durin listen to Elrond"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "marigold",
+   "largo",
+   "malva",
+   "the-stranger",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "gil-galad",
+   "elrond",
+   "celebrimbor",
+   "durin-iv",
+   "disa"
+  ],
+  "places": [
+   "sundering-seas",
+   "southlands",
+   "hordern",
+   "tirharad",
+   "ostirith",
+   "lindon",
+   "eregion",
+   "khazad-dum",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e03",
+  "season": 1,
+  "number": 3,
+  "title": "Adar",
+  "airDate": "2022-09-09",
+  "summary": "Elendil's ship takes Galadriel and Halbrand to the island kingdom of Numenor. Queen Regent Miriel refuses Galadriel a ship, and Halbrand is revealed as heir to the Southlands. In the Southlands, Arondir is brought before the Orc leader Adar.",
+  "keyMoments": [
+   "Galadriel and Halbrand reach Numenor and meet Elendil and Miriel",
+   "Sauron's mark turns out to be a map of the Southlands",
+   "Halbrand is revealed as the Southlands' lost heir",
+   "Arondir meets Adar, the Orc leader",
+   "The Harfoots let the Stranger join their migration"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "elendil",
+   "miriel",
+   "isildur",
+   "earien",
+   "tar-palantir",
+   "arondir",
+   "adar",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "largo",
+   "malva",
+   "the-stranger"
+  ],
+  "places": [
+   "numenor",
+   "armenelos",
+   "southlands",
+   "tirharad",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e04",
+  "season": 1,
+  "number": 4,
+  "title": "The Great Wave",
+  "airDate": "2022-09-16",
+  "summary": "Miriel will not help the Southlands and locks Galadriel up, but Galadriel escapes to the ailing King Tar-Palantir. Miriel tells of her vision of Numenor drowned by a great wave and decides to sail south. Adar demands that the Southlanders surrender, and Elves and Dwarves start building the forge in Eregion.",
+  "keyMoments": [
+   "Adar sends Arondir back with an ultimatum for the Southlanders",
+   "Waldreg tells Theo the sword is a gift from Sauron",
+   "Elrond learns Durin IV has been mining mithril and keeps it secret",
+   "Miriel's palantir vision of a giant wave destroying Numenor",
+   "The White Tree's petals fall and Miriel decides to go south"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "miriel",
+   "tar-palantir",
+   "elendil",
+   "isildur",
+   "earien",
+   "adar",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "elrond",
+   "celebrimbor",
+   "durin-iv",
+   "disa",
+   "nori",
+   "poppy",
+   "the-stranger"
+  ],
+  "places": [
+   "numenor",
+   "armenelos",
+   "southlands",
+   "tirharad",
+   "eregion",
+   "ost-in-edhil",
+   "khazad-dum",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e05",
+  "season": 1,
+  "number": 5,
+  "title": "Partings",
+  "airDate": "2022-09-23",
+  "summary": "The Stranger drives off wolves and heals himself with magic, scaring Nori. In Tirharad's refuge, Waldreg wins over half the Southlanders to join the Orcs. The Numenorean ships set sail for the Southlands.",
+  "keyMoments": [
+   "The Stranger saves the Harfoots from wolves and nearly hurts Nori",
+   "Waldreg turns half the refugees toward the Orcs",
+   "Arondir believes the broken sword is a key to enslave the Southlanders",
+   "Gil-galad tells Elrond he knows about mithril",
+   "Halbrand agrees to go south with Galadriel"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "miriel",
+   "elendil",
+   "isildur",
+   "tar-palantir",
+   "valandil",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "adar",
+   "elrond",
+   "gil-galad",
+   "durin-iv",
+   "durin-iii",
+   "disa",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "largo",
+   "the-stranger"
+  ],
+  "places": [
+   "numenor",
+   "armenelos",
+   "southlands",
+   "ostirith",
+   "lindon",
+   "khazad-dum",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e06",
+  "season": 1,
+  "number": 6,
+  "title": "Udun",
+  "airDate": "2022-09-30",
+  "summary": "Arondir collapses Ostirith on the Orcs, and the Orcs strike back at Tirharad. The Numenoreans arrive on horseback and capture Adar. Waldreg steals the sword and floods the Orc tunnels, which sets off the volcano.",
+  "keyMoments": [
+   "Ostirith is a trap and the tower is brought down on Adar's Orcs",
+   "Theo reveals where the sword is hidden to save Bronwyn",
+   "The Numenoreans charge in and Adar is captured",
+   "Halbrand is proclaimed King of the Southlands",
+   "Waldreg opens the dam and Mount Doom erupts"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "miriel",
+   "elendil",
+   "isildur",
+   "valandil",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "waldreg",
+   "adar",
+   "rowan"
+  ],
+  "places": [
+   "southlands",
+   "tirharad",
+   "ostirith",
+   "mount-doom"
+  ]
+ },
+ {
+  "id": "s1e07",
+  "season": 1,
+  "number": 7,
+  "title": "The Eye",
+  "airDate": "2022-10-07",
+  "summary": "After the eruption, Galadriel finds Theo in the ash, and Miriel loses her sight. The Harfoots send the Stranger away, then three mysterious women hunt him. In Khazad-dum, Elrond is banished for the secret mithril, and the Southlands become Mordor.",
+  "keyMoments": [
+   "Ash covers the Southlands, now renamed Mordor",
+   "Isildur is presumed dead and Miriel is blinded",
+   "Three mysterious women destroy the Harfoot caravans",
+   "Elrond is banished from Khazad-dum with a piece of mithril",
+   "A Balrog stirs deep beneath the mine"
+  ],
+  "characters": [
+   "galadriel",
+   "halbrand",
+   "miriel",
+   "elendil",
+   "isildur",
+   "earien",
+   "arondir",
+   "bronwyn",
+   "theo",
+   "adar",
+   "elrond",
+   "durin-iv",
+   "durin-iii",
+   "disa",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "largo",
+   "malva",
+   "the-stranger",
+   "the-ascetic",
+   "the-nomad",
+   "the-dweller",
+   "durins-bane"
+  ],
+  "places": [
+   "southlands",
+   "mordor",
+   "mount-doom",
+   "khazad-dum",
+   "numenor",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s1e08",
+  "season": 1,
+  "number": 8,
+  "title": "Alloyed",
+  "airDate": "2022-10-14",
+  "summary": "The Stranger is told he is Sauron, banishes the three women, and sets off east with Nori. In Eregion, Halbrand is revealed to be Sauron, and Galadriel refuses to join him. Three Rings of Power are forged, but Elrond works it out too late.",
+  "keyMoments": [
+   "Halbrand suggests making an object from the mithril",
+   "Galadriel works out that Halbrand is Sauron and refuses him",
+   "Sauron flees to Mordor",
+   "The Stranger sends the three women away and heads for Rhun",
+   "Three Rings of Power are forged"
+  ],
+  "characters": [
+   "galadriel",
+   "sauron",
+   "celebrimbor",
+   "elrond",
+   "gil-galad",
+   "miriel",
+   "elendil",
+   "isildur",
+   "tar-palantir",
+   "adar",
+   "the-stranger",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "the-ascetic",
+   "the-nomad",
+   "the-dweller"
+  ],
+  "places": [
+   "eregion",
+   "ost-in-edhil",
+   "numenor",
+   "armenelos",
+   "mordor",
+   "eriador",
+   "rhun"
+  ]
+ },
+ {
+  "id": "s2e01",
+  "season": 2,
+  "number": 1,
+  "title": "Elven Kings Under the Sky",
+  "airDate": "2024-08-29",
+  "summary": "Sauron, apparently killed by Adar's Orcs, slowly rebuilds his body and tells how he helped forge the three Elven rings. Gil-galad decides to use the rings, and Elrond takes them to Cirdan, where the Elves put them on. Meanwhile the Stranger and Nori are lost on the way to Rhun, and Halbrand is brought before Adar.",
+  "keyMoments": [
+   "Sauron's spirit survives and slowly rebuilds a body",
+   "Gil-galad, Galadriel and Cirdan put on the three Elven rings",
+   "Nori and the Stranger are lost on the road to Rhun",
+   "Poppy follows with Harfoot maps",
+   "Sauron offers to go to Eregion; Adar prepares an army"
+  ],
+  "characters": [
+   "sauron",
+   "adar",
+   "galadriel",
+   "gil-galad",
+   "elrond",
+   "cirdan",
+   "celebrimbor",
+   "the-stranger",
+   "nori",
+   "poppy",
+   "sadoc-burrows",
+   "largo",
+   "malva"
+  ],
+  "places": [
+   "mordor",
+   "lindon",
+   "eregion",
+   "ost-in-edhil",
+   "rhun",
+   "eriador"
+  ]
+ },
+ {
+  "id": "s2e02",
+  "season": 2,
+  "number": 2,
+  "title": "Where the Stars Are Strange",
+  "airDate": "2024-08-29",
+  "summary": "Mount Doom's eruption shakes Khazad-dum, but Durin III and Durin IV still will not make peace. Galadriel is sent toward Eregion with Elrond, and Sauron, posing as Halbrand, tricks Celebrimbor into trusting him as Annatar. In Rhun a Dark Wizard sends riders after the Stranger, and a sandstorm sweeps Nori and Poppy away.",
+  "keyMoments": [
+   "Earthquake in Khazad-dum; the Durins still quarrel",
+   "Galadriel has a vision of Celebrimbor's death",
+   "Sauron calls himself Annatar, Lord of Gifts",
+   "The Stranger loses control of a sandstorm and his staff breaks",
+   "Nori and Poppy are swept away"
+  ],
+  "characters": [
+   "sauron",
+   "celebrimbor",
+   "galadriel",
+   "elrond",
+   "gil-galad",
+   "cirdan",
+   "durin-iii",
+   "durin-iv",
+   "disa",
+   "the-stranger",
+   "the-dark-wizard",
+   "nori",
+   "poppy"
+  ],
+  "places": [
+   "lindon",
+   "eregion",
+   "ost-in-edhil",
+   "khazad-dum",
+   "rhun"
+  ]
+ },
+ {
+  "id": "s2e03",
+  "season": 2,
+  "number": 3,
+  "title": "The Eagle and the Sceptre",
+  "airDate": "2024-08-29",
+  "summary": "Isildur survives the eruption, escapes from giant spiders, and heads for the Numenorean colony of Pelargir with a girl named Estrid. Theo and Isildur chase Wild Men who stole Isildur's horse and are captured by an unknown force. In Numenor Miriel is crowned, and a Great Eagle appears.",
+  "keyMoments": [
+   "Isildur's horse Berek finds him alive among spiders",
+   "Estrid secretly carries Adar's brand",
+   "Arondir saves them from Wild Men",
+   "A Great Eagle appears at Miriel's coronation, and Belzagar says it favours Pharazon",
+   "Durin III agrees to give mithril for more rings"
+  ],
+  "characters": [
+   "isildur",
+   "estrid",
+   "arondir",
+   "theo",
+   "earien",
+   "miriel",
+   "pharazon",
+   "belzagar",
+   "elendil",
+   "tar-palantir",
+   "sauron",
+   "celebrimbor",
+   "durin-iii",
+   "durin-iv",
+   "disa",
+   "hagen"
+  ],
+  "places": [
+   "pelargir",
+   "southlands",
+   "numenor",
+   "armenelos",
+   "eregion",
+   "ost-in-edhil",
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "s2e04",
+  "season": 2,
+  "number": 4,
+  "title": "Eldest",
+  "airDate": "2024-09-05",
+  "summary": "The Stranger meets Tom Bombadil, while Nori and Poppy find a community of Stoors. Isildur, Arondir and Estrid meet two Ents who hold Theo and the Wild Men captive. Elrond and Galadriel meet Adar's army on the road, and Galadriel gives her ring to Elrond and is captured.",
+  "keyMoments": [
+   "Tom Bombadil appears",
+   "Nori and Poppy find the Stoors, ancestors of the Harfoots",
+   "Ents free Theo after Arondir promises to protect the forest",
+   "Arondir learns Estrid is one of the Wild Men",
+   "Galadriel gives Nenya to Elrond and is captured by Adar"
+  ],
+  "characters": [
+   "the-stranger",
+   "tom-bombadil",
+   "nori",
+   "poppy",
+   "isildur",
+   "arondir",
+   "estrid",
+   "theo",
+   "hagen",
+   "elrond",
+   "galadriel",
+   "adar"
+  ],
+  "places": [
+   "rhun",
+   "southlands",
+   "eregion"
+  ]
+ },
+ {
+  "id": "s2e05",
+  "season": 2,
+  "number": 5,
+  "title": "Halls of Stone",
+  "airDate": "2024-09-12",
+  "summary": "Durin III uses a ring to restore Khazad-dum and grows greedy, ignoring Disa's warning. In Eregion Sauron pushes Celebrimbor to make rings for Men. In Numenor, King Pharazon sends Kemen after the Faithful, and Elendil is arrested.",
+  "keyMoments": [
+   "Durin III's ring brings sunlight back to the mines",
+   "Celebrimbor agrees to make rings for Men",
+   "Kemen kills Valandil",
+   "Elendil is blamed for a riot and arrested",
+   "Elrond reaches Lindon and warns Gil-galad"
+  ],
+  "characters": [
+   "durin-iii",
+   "durin-iv",
+   "disa",
+   "sauron",
+   "celebrimbor",
+   "pharazon",
+   "kemen",
+   "valandil",
+   "elendil",
+   "isildur",
+   "miriel",
+   "earien",
+   "belzagar",
+   "elrond",
+   "gil-galad"
+  ],
+  "places": [
+   "khazad-dum",
+   "eregion",
+   "ost-in-edhil",
+   "numenor",
+   "armenelos",
+   "lindon"
+  ]
+ },
+ {
+  "id": "s2e06",
+  "season": 2,
+  "number": 6,
+  "title": "Where Is He?",
+  "airDate": "2024-09-19",
+  "summary": "Celebrimbor works on the rings for Men while Sauron takes charge of Eregion's affairs. Adar tells Galadriel that Morgoth's crown could destroy Sauron for good. Elendil is condemned to trial by abyss, and Miriel takes his place and survives.",
+  "keyMoments": [
+   "Adar believes Morgoth's crown plus the Elven rings could destroy Sauron",
+   "Sauron hands Celebrimbor a container he says holds mithril",
+   "Miriel faces the Sea Worm and is hailed Queen of the Sea",
+   "Tom leads the Stranger to a forest of dead trees to find a staff",
+   "Adar begins the siege of Eregion"
+  ],
+  "characters": [
+   "celebrimbor",
+   "sauron",
+   "galadriel",
+   "adar",
+   "elendil",
+   "miriel",
+   "pharazon",
+   "kemen",
+   "belzagar",
+   "isildur",
+   "the-stranger",
+   "tom-bombadil",
+   "the-dark-wizard",
+   "nori",
+   "poppy"
+  ],
+  "places": [
+   "eregion",
+   "ost-in-edhil",
+   "numenor",
+   "armenelos",
+   "rhun"
+  ]
+ },
+ {
+  "id": "s2e07",
+  "season": 2,
+  "number": 7,
+  "title": "Doomed to Die",
+  "airDate": "2024-09-26",
+  "summary": "Orcs besiege Eregion with trebuchets and a rockslide that dams the river. Celebrimbor forges nine rings for Men, then learns Annatar is Sauron and that the rings contain his blood. Elrond and Gil-galad arrive, and Galadriel escapes and takes the nine rings.",
+  "keyMoments": [
+   "Durin IV refuses to help Elrond",
+   "Celebrimbor sees through Sauron's illusion",
+   "Galadriel takes the nine rings and Celebrimbor stays behind",
+   "Adar stabs Arondir and takes Nenya from Elrond",
+   "Lindon's army reaches Eregion"
+  ],
+  "characters": [
+   "celebrimbor",
+   "sauron",
+   "galadriel",
+   "elrond",
+   "gil-galad",
+   "adar",
+   "arondir",
+   "durin-iv",
+   "durin-iii",
+   "disa"
+  ],
+  "places": [
+   "eregion",
+   "ost-in-edhil",
+   "khazad-dum",
+   "lindon"
+  ]
+ },
+ {
+  "id": "s2e08",
+  "season": 2,
+  "number": 8,
+  "title": "Shadow and Flame",
+  "airDate": "2024-10-03",
+  "summary": "A Balrog attacks Durin III in Khazad-dum, and he names Durin IV king. The Stranger refuses the Dark Wizard's offer and takes a staff, believing he will be called Gandalf. In Eregion Sauron kills Celebrimbor and takes the nine rings, and the Elves escape north.",
+  "keyMoments": [
+   "The Balrog awakens under the mithril mine",
+   "The Stranger is named Gandalf",
+   "Ar-Pharazon learns from the palantir that Halbrand is Sauron",
+   "Sauron kills Celebrimbor and takes the nine rings",
+   "Adar is killed by his own Orcs"
+  ],
+  "characters": [
+   "durin-iii",
+   "durin-iv",
+   "disa",
+   "durins-bane",
+   "the-stranger",
+   "the-dark-wizard",
+   "nori",
+   "poppy",
+   "pharazon",
+   "miriel",
+   "elendil",
+   "isildur",
+   "kemen",
+   "estrid",
+   "hagen",
+   "sauron",
+   "celebrimbor",
+   "galadriel",
+   "adar",
+   "gil-galad",
+   "elrond",
+   "arondir"
+  ],
+  "places": [
+   "khazad-dum",
+   "rhun",
+   "numenor",
+   "armenelos",
+   "pelargir",
+   "eregion",
+   "ost-in-edhil"
+  ]
+ },
+ {
+  "id": "s3e01",
+  "season": 3,
+  "number": 1,
+  "title": "Marnukh",
+  "airDate": "2026-11-11",
+  "summary": "Five years into the war, Sauron tries to forge a master ring and turns Men into Nazgnagol. Durin IV hides the Dwarven rings, and Theo heads for Mordor.",
+  "keyMoments": [
+   "Sauron tries to forge a master ring",
+   "Men are corrupted into Nazgnagol",
+   "Durin IV hides the Dwarven rings",
+   "Theo travels to Mordor"
+  ],
+  "characters": [
+   "sauron",
+   "theo",
+   "durin-iv",
+   "disa",
+   "galadriel",
+   "arondir",
+   "marnukh",
+   "khamul"
+  ],
+  "places": [
+   "mordor",
+   "barad-dur",
+   "khazad-dum"
+  ]
+ },
+ {
+  "id": "s3e02",
+  "season": 3,
+  "number": 2,
+  "title": "The Gift of Men",
+  "airDate": "2026-11-11",
+  "summary": "Pharazon survives an assassination attempt in Numenor, and Earien chooses death rather than be used against the Faithful. Sauron offers Theo a ring at Barad-dur. Marnukh reveals that Maitalle is held at Gundabad.",
+  "keyMoments": [
+   "Pharazon survives an assassination attempt",
+   "Earien jumps rather than be used against the Faithful",
+   "Isildur finds her body",
+   "Sauron offers Theo a ring at Barad-dur",
+   "Thrain secretly tells the Nazgnagol the Elves have Marnukh"
+  ],
+  "characters": [
+   "pharazon",
+   "earien",
+   "isildur",
+   "elendil",
+   "kemen",
+   "miriel",
+   "sauron",
+   "theo",
+   "marnukh",
+   "thrain",
+   "bronwyn",
+   "galadriel",
+   "arondir",
+   "maitalle"
+  ],
+  "places": [
+   "numenor",
+   "armenelos",
+   "barad-dur",
+   "khazad-dum",
+   "gundabad"
+  ]
+ },
+ {
+  "id": "s3e03",
+  "season": 3,
+  "number": 3,
+  "title": "The Secret Fire",
+  "airDate": "2026-11-11",
+  "summary": "Khamul takes power in Rhun, while Gandalf learns the Dark Wizard was once named Pallando. Elendil is captured in a trap in Numenor. Galadriel, Arondir and Marnukh set out for Gundabad.",
+  "keyMoments": [
+   "Gandalf frees a corrupted mumakil",
+   "The Dark Wizard is named as Pallando",
+   "Sauron learns Maitalle was taken to Gundabad",
+   "Kemen captures Elendil",
+   "Galadriel's ring illusion fools the Nazgnagol"
+  ],
+  "characters": [
+   "khamul",
+   "the-stranger",
+   "the-dark-wizard",
+   "tom-bombadil",
+   "sauron",
+   "maitalle",
+   "marnukh",
+   "elendil",
+   "anarion",
+   "isildur",
+   "pharazon",
+   "kemen",
+   "galadriel",
+   "arondir"
+  ],
+  "places": [
+   "rhun",
+   "barad-dur",
+   "gundabad",
+   "numenor"
+  ]
+ },
+ {
+  "id": "s3e04",
+  "season": 3,
+  "number": 4,
+  "title": "Gundabad",
+  "airDate": "2026-11-11",
+  "summary": "Galadriel and Arondir find Celeborn alive at Gundabad, but Maitalle is dead. In Khazad-dum Thrain beats Durin IV in a trial by combat. Sauron arrives and forces Theo to kill Arondir, and Galadriel and Celeborn escape on an Eagle.",
+  "keyMoments": [
+   "Celeborn is found alive in Gundabad",
+   "Thrain wins trial by combat and becomes king",
+   "Disa admits she was with Thrain before her marriage",
+   "Theo is forced to kill Arondir",
+   "Galadriel and Celeborn escape on the Eagle Landroval"
+  ],
+  "characters": [
+   "marnukh",
+   "galadriel",
+   "arondir",
+   "celeborn",
+   "maitalle",
+   "sauron",
+   "theo",
+   "thrain",
+   "durin-iv",
+   "durin-iii",
+   "disa",
+   "gamli",
+   "gil-galad",
+   "elrond",
+   "anarion",
+   "elendil",
+   "kemen"
+  ],
+  "places": [
+   "gundabad",
+   "khazad-dum",
+   "lindon",
+   "numenor"
+  ]
+ },
+ {
+  "id": "s3e05",
+  "season": 3,
+  "number": 5,
+  "title": "The Lady of Lorien",
+  "airDate": "2026-11-18",
+  "summary": "Galadriel and Celeborn hide in the Greenwood, but Celeborn surrenders to protect her and is taken to Mordor. Elrond and Gil-galad reach Numenor, and Elrond remembers his brother Elros. In Rhun, Khamul captures Gandalf.",
+  "keyMoments": [
+   "Celeborn tells of their dream of Lothlorien",
+   "Celeborn surrenders to Sauron to save Galadriel",
+   "Pharazon will help the Elves once the Faithful are dealt with",
+   "Elrond recalls Elros choosing mortality",
+   "Gandalf is captured in Rhun"
+  ],
+  "characters": [
+   "sauron",
+   "marnukh",
+   "galadriel",
+   "celeborn",
+   "gil-galad",
+   "elrond",
+   "elros",
+   "pharazon",
+   "khamul",
+   "the-stranger",
+   "the-dark-wizard"
+  ],
+  "places": [
+   "greenwood",
+   "mordor",
+   "numenor",
+   "armenelos",
+   "rhun"
+  ]
+ },
+ {
+  "id": "s3e06",
+  "season": 3,
+  "number": 6,
+  "title": "From Valinor",
+  "airDate": "2026-11-18",
+  "summary": "Theo asks Galadriel to help destroy his ring. Sauron tortures Celeborn and tricks him into revealing the Elven rings used Valinor metals. Disa frees Durin IV, and Pharazon proposes to Miriel.",
+  "keyMoments": [
+   "Theo asks Galadriel to destroy his ring",
+   "Sauron tricks Celeborn by posing as Galadriel",
+   "Disa frees Durin IV",
+   "Gil-galad restores Miriel's sight",
+   "Pharazon proposes marriage to Miriel"
+  ],
+  "characters": [
+   "theo",
+   "galadriel",
+   "sauron",
+   "celeborn",
+   "thrain",
+   "disa",
+   "durin-iv",
+   "gil-galad",
+   "elrond",
+   "pharazon",
+   "miriel"
+  ],
+  "places": [
+   "barad-dur",
+   "mordor",
+   "khazad-dum",
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "s3e07",
+  "season": 3,
+  "number": 7,
+  "title": "Orodruin",
+  "airDate": "2026-11-24",
+  "summary": "Sauron forges the One Ring at Mount Doom with the Balrog's help. Galadriel rescues Celeborn, and Durin IV's family escapes Khazad-dum with a ring. Miriel agrees to marry Pharazon and the Numenorean fleet sails.",
+  "keyMoments": [
+   "Sauron forges the One Ring",
+   "Galadriel rescues Celeborn from Barad-dur",
+   "Durin IV and Disa are banished but keep the seventh ring",
+   "Miriel marries for Numenor's sake, and the fleet sets sail",
+   "The Elven ring-bearers feel the One Ring and take their rings off"
+  ],
+  "characters": [
+   "sauron",
+   "galadriel",
+   "theo",
+   "celeborn",
+   "narvi",
+   "durin-iv",
+   "disa",
+   "thrain",
+   "elendil",
+   "miriel",
+   "pharazon",
+   "durins-bane"
+  ],
+  "places": [
+   "mordor",
+   "barad-dur",
+   "mount-doom",
+   "khazad-dum",
+   "numenor",
+   "armenelos"
+  ]
+ },
+ {
+  "id": "s3e08",
+  "season": 3,
+  "number": 8,
+  "title": "The Doom of Men",
+  "airDate": "2026-11-24",
+  "summary": "Sauron proclaims the One Ring, and the Numenorean army lands near Mordor. Gandalf defeats Khamul and persuades Pallando to turn back, but Pallando dies. Outnumbered, Sauron appears to surrender to Pharazon.",
+  "keyMoments": [
+   "Sauron announces the One Ring",
+   "Gandalf throws Khamul off Barad-dur",
+   "Pallando dies after rejecting evil",
+   "Elrond rallies the army with a speech about Elros",
+   "Sauron seems to surrender to Pharazon"
+  ],
+  "characters": [
+   "sauron",
+   "theo",
+   "the-dark-wizard",
+   "khamul",
+   "pharazon",
+   "galadriel",
+   "celeborn",
+   "the-stranger",
+   "nori",
+   "elrond",
+   "gil-galad",
+   "tom-bombadil"
+  ],
+  "places": [
+   "barad-dur",
+   "mordor",
+   "umbar"
+  ]
+ }
+]

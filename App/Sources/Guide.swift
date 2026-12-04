@@ -1,0 +1,50 @@
+import SwiftUI
+
+struct GuideSection: Identifiable { let id: String; let title: String; let symbol: String; let tint: Color; let lines: [String] }
+struct WhatsNewEntry: Identifiable { let id: String; let date: String; let items: [String] }
+
+enum Guide {
+    static let howItWorks: [GuideSection] = [
+        GuideSection(id: "search", title: "Search", symbol: "magnifyingglass", tint: Theme.blue, lines: [
+            "Type a name you just heard; answers appear as you type.",
+            "Other names work too: Halbrand, Annatar, the actor's name.",
+            "Tap an answer to open its card."]),
+        GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
+            "Every season and episode, with a short recap.",
+            "Open an episode to see who is in it and where it happens.",
+            "Tap any character or place to read about them."]),
+        GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
+            "Every character with a drawn badge: its colour shows the people (Elf, Dwarf, Harfoot, Human, Orc).",
+            "The buttons at the top show one people only.",
+            "A card shows who they are, who they are connected to, and where you saw them."]),
+        GuideSection(id: "map", title: "Map", symbol: "map", tint: Theme.forest, lines: [
+            "A drawn map of Middle-earth in the Second Age; pinch or use + and − to zoom, drag to move.",
+            "Tap a pin to read about the place; tap the card to open it.",
+            "The buttons at the top show one kind of place; List shows them all in a list."]),
+        GuideSection(id: "mine", title: "My notes", symbol: "pencil.and.list.clipboard", tint: Theme.rose, lines: [
+            "I stopped at: mark the episode and time where you paused; it shows who saved it, when and on which device.",
+            "Add comment: write what you think while you watch; the time is optional.",
+            "Comments sit in story order, and also on their episode page. Swipe a comment to Remove it.",
+            "Everything is kept in iCloud, so it follows you to your other devices."]),
+        GuideSection(id: "spoilers", title: "Spoilers", symbol: "eye", tint: Theme.rust, lines: [
+            "A card tells only what you know by that point.",
+            "Later twists sit behind Show spoiler; tap it only if you want to know."]),
+        GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
+            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler.",
+            "A round badge with letters = a character; its colour shows the people they belong to.",
+            "A round pin with a symbol on the map = a place; the symbol shows the kind (city, sea, mountains, forest, island, realm).",
+            "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
+            "The little number with two people = how many characters are in that episode."])
+    ]
+    static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.1", date: "4 Dec 2026", items: [
+            "New: a companion for The Lord of the Rings: The Rings of Power, made for the iPad mini (also works on iPhone, and next to your video in split view).",
+            "New: Episodes — every season and episode with a recap, who is in it and where it happens.",
+            "New: Who's who — every character with a drawn badge, a short plain explanation and who they are connected to.",
+            "New: Map — all realms, cities, seas, mountains and forests on a map you can zoom, plus a list.",
+            "New: Search — find a character, place or episode by name, other name or actor.",
+            "New: My notes — comments while you watch, with an optional time in the episode.",
+            "New: I stopped at — a manual mark of episode and time that follows you through iCloud and shows when and where it was saved.",
+            "New: spoilers are hidden until you tap Show spoiler."])
+    ]
+}
