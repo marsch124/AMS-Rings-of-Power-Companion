@@ -10,13 +10,13 @@ public struct NameIndex: Sendable {
         public let kind: Kind
         public let id: String
     }
-    struct Entry: Sendable { let surface: [Character]; let kind: Kind; let id: String }
+    struct Entry: Sendable { let surface: [Swift.Character]; let kind: Kind; let id: String }
 
     /// Other names that are ordinary words or that name more than one person in the show; never turned into links.
     static let notLinked: Set<String> = ["Nobody", "The Father", "Dark Lord"]
     static let numerals: Set<String> = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
-    let byFirst: [Character: [Entry]]
+    let byFirst: [Swift.Character: [Entry]]
 
     public init(_ lib: Library) {
         // surface → (priority, kind, id); 0 = the card's name, 1 = another name, 2 = a short form of the name
@@ -56,12 +56,12 @@ public struct NameIndex: Sendable {
         byFirst = Dictionary(grouping: entries) { $0.surface[0] }
     }
 
-    static func fold(_ c: Character) -> Character {
+    static func fold(_ c: Swift.Character) -> Swift.Character {
         let f = String(c).folding(options: .diacriticInsensitive, locale: nil)
-        return f.count == 1 ? Character(f) : c
+        return f.count == 1 ? Swift.Character(f) : c
     }
-    static func fold(_ s: String) -> [Character] { s.map(fold) }
-    static func isWord(_ c: Character) -> Bool { c.isLetter || c.isNumber }
+    static func fold(_ s: String) -> [Swift.Character] { s.map(fold) }
+    static func isWord(_ c: Swift.Character) -> Bool { c.isLetter || c.isNumber }
 
     /// Every name in `text`, in order, without overlaps. `allow` says whether a card may be linked
     /// (hidden by the spoiler setting, or the page's own card, are not).
