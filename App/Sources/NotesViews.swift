@@ -66,6 +66,9 @@ struct NoteEditor: View {
                     ForEach(model.allEpisodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(e.id) }
                 }
                 TextField("Time in the episode, for example 24:10 (optional)", text: $time).keyboardType(.numbersAndPunctuation).accessibilityIdentifier("noteTime")
+                if let b = model.bookmark, b.episodeID != note.episodeID || Clock.parse(time) != b.seconds {
+                    Button { note.episodeID = b.episodeID; time = Clock.format(b.seconds) } label: { Label("Use the time I stopped at (\(Clock.format(b.seconds)))", systemImage: "clock.arrow.circlepath") }.accessibilityIdentifier("useStopTime")
+                }
                 Section("Comment") {
                     TextEditor(text: $note.text).frame(minHeight: 140).accessibilityIdentifier("noteText")
                     Text("Return makes a new line · ⌘ Return saves · Esc cancels").font(.caption).foregroundStyle(Theme.soft)
@@ -143,6 +146,7 @@ struct MyNotesView: View {
             }
             .scrollContentBackground(.hidden).background(Paper())
             .navigationTitle("My notes").ropDestinations()
+            .toolbar { if !model.notes.isEmpty { ToolbarItem(placement: .topBarTrailing) { ShareLink(item: model.notesText, subject: Text("My notes on The Rings of Power")) { Label("Share my notes", systemImage: "square.and.arrow.up") }.accessibilityIdentifier("shareNotes") } } }
             .sheet(isPresented: $adding) {
                 let b = model.bookmark
                 NoteEditor(note: Note(episodeID: b?.episodeID ?? model.allEpisodes.first?.id ?? "", seconds: b?.seconds, text: ""), isNew: true)

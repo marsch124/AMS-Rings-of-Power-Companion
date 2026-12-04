@@ -202,12 +202,15 @@ enum WikiPics {
     }
 }
 
+extension Notification.Name { static let myPicturesChanged = Notification.Name("myPicturesChanged") }
+
 /// Where the face is in a picture (found once with Apple's Vision, then remembered), so a crop keeps the face in view.
 @MainActor enum Faces {
     private static var known: [String: UnitPoint] = [:]
     private static var running: [String: Task<UnitPoint, Never>] = [:]
     static let fallback = UnitPoint(x: 0.5, y: 0.28)
     static func focus(_ key: String) -> UnitPoint { known[key] ?? fallback }
+    static func forget(_ key: String) { known[key] = nil; running[key] = nil }
     static func detect(_ key: String, _ image: UIImage) async -> UnitPoint {
         if let k = known[key] { return k }
         if let t = running[key] { return await t.value }
@@ -233,7 +236,8 @@ struct PicView: View {
     var faces = false
     @State private var img: UIImage?
     @State private var focus = Faces.fallback
-    var current: UIImage? { img ?? WikiPics.memory(key) ?? fallback }
+    @State private var rev = 0
+    var current: UIImage? { MyPics.image(key) ?? img ?? WikiPics.memory(key) ?? fallback }
     var body: some View {
         GeometryReader { g in
             if let i = current {
@@ -249,6 +253,8 @@ struct PicView: View {
             }
         }
         .clipped()
+        .onReceive(NotificationCenter.default.publisher(for: .myPicturesChanged)) { _ in rev += 1; Task { if faces, let i = current { focus = await Faces.detect(key, i) } } }
+        .id(rev)
         .task(id: key) {
             if WikiPics.has(key), WikiPics.memory(key) == nil {
                 let k = key
@@ -261,6 +267,6 @@ struct PicView: View {
 }
 
 extension Pics {
-    static func hasCharacter(_ id: String) -> Bool { WikiPics.has("chars/\(id)") || character(id) != nil }
-    static func hasPlace(_ id: String) -> Bool { WikiPics.has("places/\(id)") || place(id) != nil }
+    static func hasCharacter(_ id: String) -> Bool { MyPics.has("chars/\(id)") || WikiPics.has("chars/\(id)") || character(id) != nil }
+    static func hasPlace(_ id: String) -> Bool { MyPics.has("places/\(id)") || WikiPics.has("places/\(id)") || place(id) != nil }
 }

@@ -180,8 +180,13 @@ public struct Library: Sendable {
     public var families: [Family]
     public var predictions: [Prediction]
     public var journeys: [Journey]
-    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = [], families: [Family] = [], predictions: [Prediction] = [], journeys: [Journey] = []) {
+    public var rings: [Ring] = []
+    public var pairs: [Pair] = []
+    public var deaths: [Death] = []
+    public var similar: [SimilarGroup] = []
+    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = [], families: [Family] = [], predictions: [Prediction] = [], journeys: [Journey] = [], rings: [Ring] = [], pairs: [Pair] = [], deaths: [Death] = [], similar: [SimilarGroup] = []) {
         self.families = families; self.predictions = predictions; self.journeys = journeys
+        self.rings = rings; self.pairs = pairs; self.deaths = deaths; self.similar = similar
         self.events = events.sorted { ($0.episode, $0.scene) < ($1.episode, $1.scene) }
         self.characters = characters.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         self.places = places.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
@@ -192,7 +197,7 @@ public struct Library: Sendable {
             guard let data = try? Data(contentsOf: directory.appendingPathComponent(n)) else { return [] }
             return (try? JSONDecoder().decode([T].self, from: data)) ?? []
         }
-        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self), families: read("families.json", Family.self), predictions: read("predictions.json", Prediction.self), journeys: read("journeys.json", Journey.self))
+        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self), families: read("families.json", Family.self), predictions: read("predictions.json", Prediction.self), journeys: read("journeys.json", Journey.self), rings: read("rings.json", Ring.self), pairs: read("pairs.json", Pair.self), deaths: read("deaths.json", Death.self), similar: read("similar.json", SimilarGroup.self))
     }
     public func character(_ id: String) -> Character? { characters.first { $0.id == id } }
     public func place(_ id: String) -> Place? { places.first { $0.id == id } }
@@ -208,6 +213,11 @@ public struct Library: Sendable {
         for f in families { for g in f.gens { for i in g where character(i) == nil { m.insert("family-character:\(i)") } }; for l in f.links { for i in [l.from, l.to] where character(i) == nil { m.insert("link-character:\(i)") } }; if !f.unlockAt.isEmpty, !episodes.contains(where: { $0.id == f.unlockAt }) { m.insert("family-episode:\(f.unlockAt)") } }
         for j in journeys { if character(j.character) == nil { m.insert("journey-character:\(j.character)") }; for st in j.steps { if place(st.place) == nil { m.insert("journey-place:\(st.place)") }; if !episodes.contains(where: { $0.id == st.episode }) { m.insert("journey-episode:\(st.episode)") } } }
         for p in predictions { for e in [p.askAt, p.revealAfter, p.answerEpisode] where !episodes.contains(where: { $0.id == e }) { m.insert("prediction-episode:\(e)") }; for i in p.who where character(i) == nil { m.insert("prediction-character:\(i)") } }
+        for r in rings { if !r.unlockAt.isEmpty, !episodes.contains(where: { $0.id == r.unlockAt }) { m.insert("ring-episode:\(r.unlockAt)") }
+            for st in r.steps { if !episodes.contains(where: { $0.id == st.episode }) { m.insert("ring-episode:\(st.episode)") }; if !st.holder.isEmpty, character(st.holder) == nil { m.insert("ring-character:\(st.holder)") }; if !st.place.isEmpty, place(st.place) == nil { m.insert("ring-place:\(st.place)") } } }
+        for p in pairs { for i in [p.a, p.b] where character(i) == nil { m.insert("pair-character:\(i)") }; if !episodes.contains(where: { $0.id == p.unlockAt }) { m.insert("pair-episode:\(p.unlockAt)") } }
+        for d in deaths { if character(d.character) == nil { m.insert("death-character:\(d.character)") }; if !episodes.contains(where: { $0.id == d.episode }) { m.insert("death-episode:\(d.episode)") } }
+        for g in similar { for i in g.ids where character(i) == nil { m.insert("similar-character:\(i)") }; if !episodes.contains(where: { $0.id == g.unlockAt }) { m.insert("similar-episode:\(g.unlockAt)") } }
         for c in characters { for r in c.relations where character(r.id) == nil { m.insert("relation:\(r.id)") }; for p in c.places where place(p) == nil { m.insert("place:\(p)") } }
         return m.sorted()
     }

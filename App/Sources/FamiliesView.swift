@@ -3,9 +3,13 @@ import RopCore
 
 struct FamiliesView: View {
     @EnvironmentObject var model: AppModel
+    @State private var tab = "Houses"
     var shown: [Family] { model.lib.families.filter { model.isVisible(episode: $0.unlockAt) || $0.unlockAt.isEmpty } }
     var body: some View {
         NavigationStack {
+            VStack(spacing: 0) {
+            Picker("Show", selection: $tab) { Text("Houses").tag("Houses"); Text("Pairs").tag("Pairs") }.pickerStyle(.segmented).padding(.horizontal).padding(.bottom, 6).accessibilityIdentifier("familiesTab")
+            if tab == "Pairs" { ScrollView { PairsList().padding().frame(maxWidth: 760).frame(maxWidth: .infinity) } } else {
             List(shown) { f in
                 NavigationLink { FamilyDetail(family: f) } label: {
                     HStack(spacing: 12) {
@@ -19,6 +23,7 @@ struct FamiliesView: View {
             }
             .scrollContentBackground(.hidden).background(Paper())
             .overlay { if shown.isEmpty { Text("No families yet.").foregroundStyle(Theme.soft) } }
+            } }
             .navigationTitle("Families").ropDestinations()
         }
     }

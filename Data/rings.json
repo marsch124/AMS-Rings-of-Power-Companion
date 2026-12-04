@@ -1,0 +1,266 @@
+[
+ {
+  "id": "narya",
+  "name": "Narya",
+  "kind": "Elven ring",
+  "blurb": "One of the three Elven rings, forged in Eregion with mithril.",
+  "unlockAt": "s1e08",
+  "steps": [
+   {
+    "episode": "s1e08",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Forged in Eregion as one of three Elven rings."
+   },
+   {
+    "episode": "s2e01",
+    "holder": "cirdan",
+    "place": "lindon",
+    "note": "Cirdan puts on one of the three Elven rings."
+   }
+  ]
+ },
+ {
+  "id": "nenya",
+  "name": "Nenya",
+  "kind": "Elven ring",
+  "blurb": "One of the three Elven rings, forged in Eregion with mithril.",
+  "unlockAt": "s1e08",
+  "steps": [
+   {
+    "episode": "s1e08",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Forged in Eregion as one of three Elven rings."
+   },
+   {
+    "episode": "s2e01",
+    "holder": "galadriel",
+    "place": "lindon",
+    "note": "Galadriel puts on her Elven ring."
+   },
+   {
+    "episode": "s2e04",
+    "holder": "elrond",
+    "place": "",
+    "note": "Galadriel gives Nenya to Elrond before she is captured by Adar."
+   },
+   {
+    "episode": "s2e07",
+    "holder": "adar",
+    "place": "eregion",
+    "note": "Adar stabs Arondir and takes Nenya from Elrond."
+   }
+  ]
+ },
+ {
+  "id": "vilya",
+  "name": "Vilya",
+  "kind": "Elven ring",
+  "blurb": "One of the three Elven rings, forged in Eregion with mithril.",
+  "unlockAt": "s1e08",
+  "steps": [
+   {
+    "episode": "s1e08",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Forged in Eregion as one of three Elven rings."
+   },
+   {
+    "episode": "s2e01",
+    "holder": "gil-galad",
+    "place": "lindon",
+    "note": "Gil-galad puts on his Elven ring."
+   }
+  ]
+ },
+ {
+  "id": "dwarven-rings",
+  "name": "Rings of the Dwarf-lords",
+  "kind": "Dwarven ring",
+  "blurb": "Rings made for the Dwarves of Khazad-dum in exchange for their mithril.",
+  "unlockAt": "s2e03",
+  "steps": [
+   {
+    "episode": "s2e03",
+    "holder": "durin-iii",
+    "place": "khazad-dum",
+    "note": "Durin III agrees to give mithril in return for more rings."
+   },
+   {
+    "episode": "s2e05",
+    "holder": "durin-iii",
+    "place": "khazad-dum",
+    "note": "Durin III uses his ring to bring sunlight back to the mines."
+   },
+   {
+    "episode": "s3e01",
+    "holder": "durin-iv",
+    "place": "khazad-dum",
+    "note": "Durin IV hides the Dwarven rings."
+   },
+   {
+    "episode": "s3e07",
+    "holder": "durin-iv",
+    "place": "",
+    "note": "Durin IV and Disa are banished but keep the seventh ring."
+   }
+  ]
+ },
+ {
+  "id": "nine-rings",
+  "name": "The nine rings for Men",
+  "kind": "Ring for Men",
+  "blurb": "Nine rings made in Eregion for Men, carrying a secret of Sauron's.",
+  "unlockAt": "s2e05",
+  "steps": [
+   {
+    "episode": "s2e05",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Celebrimbor agrees to make rings for Men."
+   },
+   {
+    "episode": "s2e07",
+    "holder": "galadriel",
+    "place": "eregion",
+    "note": "Celebrimbor forges nine rings; Galadriel escapes with them."
+   },
+   {
+    "episode": "s2e08",
+    "holder": "sauron",
+    "place": "eregion",
+    "note": "Sauron kills Celebrimbor and takes the nine rings."
+   },
+   {
+    "episode": "s3e01",
+    "holder": "",
+    "place": "",
+    "note": "Men are corrupted into the Nazgnagol."
+   }
+  ]
+ },
+ {
+  "id": "one-ring",
+  "name": "The One Ring",
+  "kind": "One Ring",
+  "blurb": "A single ring made to rule the others.",
+  "unlockAt": "s3e07",
+  "steps": [
+   {
+    "episode": "s3e07",
+    "holder": "sauron",
+    "place": "mount-doom",
+    "note": "Sauron forges the One Ring at Mount Doom."
+   },
+   {
+    "episode": "s3e08",
+    "holder": "sauron",
+    "place": "",
+    "note": "Sauron announces the One Ring."
+   }
+  ]
+ },
+ {
+  "id": "mithril",
+  "name": "Mithril",
+  "kind": "Other",
+  "blurb": "A rare, bright metal found deep under Khazad-dum.",
+  "unlockAt": "s1e04",
+  "steps": [
+   {
+    "episode": "s1e04",
+    "holder": "durin-iv",
+    "place": "khazad-dum",
+    "note": "Durin IV has been mining mithril and keeps it secret."
+   },
+   {
+    "episode": "s1e07",
+    "holder": "elrond",
+    "place": "",
+    "note": "Elrond is banished from Khazad-dum with a piece of mithril."
+   },
+   {
+    "episode": "s1e08",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Mithril is used to make three rings in Eregion."
+   },
+   {
+    "episode": "s2e06",
+    "holder": "celebrimbor",
+    "place": "eregion",
+    "note": "Sauron hands Celebrimbor a container he says holds mithril."
+   }
+  ]
+ },
+ {
+  "id": "southlands-sword",
+  "name": "The broken sword",
+  "kind": "Sword",
+  "blurb": "A broken sword marked with a sign, found in the Southlands.",
+  "unlockAt": "s1e01",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "holder": "theo",
+    "place": "southlands",
+    "note": "Theo finds a broken sword marked with a strange sign."
+   },
+   {
+    "episode": "s1e06",
+    "holder": "waldreg",
+    "place": "southlands",
+    "note": "Waldreg steals the sword."
+   }
+  ]
+ },
+ {
+  "id": "strangers-staff",
+  "name": "The Stranger's staff",
+  "kind": "Other",
+  "blurb": "A staff the Stranger uses to focus his power.",
+  "unlockAt": "s2e02",
+  "steps": [
+   {
+    "episode": "s2e02",
+    "holder": "the-stranger",
+    "place": "rhun",
+    "note": "The Stranger's staff breaks when he loses control of a sandstorm."
+   },
+   {
+    "episode": "s2e06",
+    "holder": "the-stranger",
+    "place": "bombadils-forest",
+    "note": "Tom leads the Stranger to a forest of dead trees to find a staff."
+   },
+   {
+    "episode": "s2e08",
+    "holder": "the-stranger",
+    "place": "",
+    "note": "The Stranger takes a staff and is named Gandalf."
+   }
+  ]
+ },
+ {
+  "id": "palantir",
+  "name": "The palantir",
+  "kind": "Other",
+  "blurb": "A seeing stone that shows visions.",
+  "unlockAt": "s1e04",
+  "steps": [
+   {
+    "episode": "s1e04",
+    "holder": "miriel",
+    "place": "numenor",
+    "note": "Miriel sees a vision of a great wave in the palantir."
+   },
+   {
+    "episode": "s2e08",
+    "holder": "pharazon",
+    "place": "numenor",
+    "note": "Ar-Pharazon learns from the palantir that Halbrand is Sauron."
+   }
+  ]
+ }
+]

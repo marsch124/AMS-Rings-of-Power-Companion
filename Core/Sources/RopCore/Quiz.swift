@@ -1,11 +1,11 @@
 import Foundation
 
-public enum QuizTopic: String, CaseIterable, Sendable, Identifiable {
+public enum QuizTopic: String, CaseIterable, Sendable, Identifiable, Codable {
     case people = "People", places = "Places", scenes = "Scenes", episodes = "Episodes"
     public var id: String { rawValue }
 }
 
-public struct Question: Identifiable, Hashable, Sendable {
+public struct Question: Identifiable, Hashable, Sendable, Codable {
     public let id: String
     public let topic: QuizTopic
     public let format: String        // "Who is it?", "True or false", "Which came first?" …

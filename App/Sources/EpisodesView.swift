@@ -11,7 +11,9 @@ struct EpisodesView: View {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     OnScreenStrip()
                     NextToWatchCard()
-                    StorySoFarCard()
+                    LastTimeCard()
+                    StorySoFarBySeason()
+                    NamesToLearn()
                     BookmarkCard()
                     ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
                         let reached = model.allEpisodes.contains { $0.season == s && model.isVisible(episode: $0.id) }

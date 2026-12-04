@@ -4,7 +4,8 @@ import RopCore
 struct SearchView: View {
     @EnvironmentObject var model: AppModel
     var metOnly = false
-    @State private var q = ""
+    @State private var q: String
+    init(metOnly: Bool = false, initial: String = "") { self.metOnly = metOnly; _q = State(initialValue: initial) }
     @FocusState private var focus: Bool
     var hits: [Search.Hit] { Search.run(q, in: metOnly ? Library(characters: model.metCharacters, places: model.metPlaces, episodes: []) : Library(characters: model.characters, places: model.places, episodes: model.episodes)) }
 

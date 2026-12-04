@@ -12,7 +12,12 @@ struct MapScreen: View {
     @State private var kinds: Set<String> = []
     @State private var fog = true
     @State private var pendingEpisode: String?
-    @State private var journeyChar: String?
+    @State private var routes: [String] = []
+    @State private var sliderIdx: Double?
+    @State private var measure = false
+    @State private var measureA: String?
+    @State private var measureB: String?
+    static let routeColors: [Color] = [Color(light: 0xE8B923, dark: 0xF0C63C), Color(light: 0x2F7DB5, dark: 0x5AA6DB), Color(light: 0xB5473D, dark: 0xE0675B), Color(light: 0x3F8F57, dark: 0x5DBB78), Color(light: 0x8A55B5, dark: 0xB07DDB)]
     @State private var routeDraw: CGFloat = 1
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     static let officialMapPage = URL(string: "https://the-rings-of-power.fandom.com/wiki/File:Amazon_Prime_Middle-earth.png")!
@@ -20,14 +25,15 @@ struct MapScreen: View {
     var allKinds: [String] { Array(Set(model.places.map(\.kind))).sorted() }
     /// With the fog on, places he has not reached yet stay dark: no pin, no name.
     var fogOn: Bool { fog && model.nowIndex != nil }
-    var reached: Set<String> { Set(model.metPlaces.map(\.id)) }
+    /// Where the map "is" in the story: the slider, else where he is.
+    var mapNow: Int? { guard let n = model.nowIndex else { return nil }; return sliderIdx.map { min(Int($0), n) } ?? n }
+    var reached: Set<String> { mapNow.map { model.reached(upTo: $0) } ?? [] }
     var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) && (!fogOn || reached.contains($0.id) || housePins.contains($0.id)) } }
     var house: Family? { model.houseOnMap.flatMap { id in model.lib.families.first { $0.id == id } } }
     var housePins: Set<String> { house.map { model.housePlaceIDs($0) } ?? [] }
     var journeyChars: [Character] { model.lib.journeys.compactMap { j in model.character(j.character) }.sorted { $0.name < $1.name } }
-    func routeStops() -> [Place] {
-        guard let c = journeyChar else { return [] }
-        return model.lib.journey(of: c, upTo: model.nowIndex ?? model.limit).compactMap { model.place($0.place) }
+    func routeStops(_ c: String) -> [Place] {
+        model.lib.journey(of: c, upTo: mapNow ?? model.limit).compactMap { model.place($0.place) }
     }
 
     var body: some View {
@@ -35,6 +41,8 @@ struct MapScreen: View {
             VStack(spacing: 0) {
                 if mode == "Map" { mapView; tray } else { list }
             }
+            .onAppear { if let j = model.journeyRequest { followRouteOnce(j) } }
+            .onChange(of: model.journeyRequest) { _, j in if let j { followRouteOnce(j) } }
             .background(Paper()).navigationTitle("Map").navigationBarTitleDisplayMode(.inline).ropDestinations()
             .toolbar { ToolbarItem(placement: .principal) {
                 Picker("View", selection: $mode) { Text("Map").tag("Map"); Text("List").tag("List") }.pickerStyle(.segmented).frame(width: 200)
@@ -43,7 +51,23 @@ struct MapScreen: View {
     }
 
     /// The parchment tray under the map: filters by kind of place.
+    var slider: some View {
+        Group {
+            if let now = model.nowIndex, now > 0 {
+                let cur = min(Int(sliderIdx ?? Double(now)), now), e = model.lib.episodes[cur]
+                HStack(spacing: 10) {
+                    Image(systemName: "clock.arrow.circlepath").foregroundStyle(Theme.forest)
+                    Slider(value: Binding(get: { Double(cur) }, set: { sliderIdx = Int($0) == now ? nil : $0 }), in: 0...Double(now), step: 1).tint(Theme.forest).accessibilityIdentifier("mapSlider")
+                        .accessibilityLabel("Map in the story").accessibilityValue("Season \(e.season), episode \(e.number)")
+                    Text("S\(e.season) · E\(e.number)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.forest).frame(minWidth: 54)
+                }.padding(.horizontal).padding(.vertical, 4).background(Theme.card)
+            }
+        }
+    }
     var tray: some View {
+        VStack(spacing: 0) { slider; trayChips }
+    }
+    var trayChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 if model.nowIndex != nil {
@@ -54,14 +78,16 @@ struct MapScreen: View {
                     Button { withAnimation(.easeInOut(duration: 0.3)) { model.houseOnMap = nil } } label: { Chip(text: "\(h.name) ✕", symbol: "shield.fill", tint: Theme.gold) }
                         .buttonStyle(.plain).accessibilityIdentifier("houseChip").accessibilityLabel("Showing \(h.name). Tap to clear.")
                 }
+                Button { withAnimation { measure.toggle(); measureA = nil; measureB = nil } } label: { Chip(text: "Measure", symbol: "ruler", tint: measure ? Theme.forest : Theme.soft) }
+                    .buttonStyle(.plain).accessibilityIdentifier("measureChip").accessibilityValue(measure ? "On" : "Off")
                 if house != nil && housePins.isEmpty {
                     Chip(text: model.nowIndex == nil ? "Tell me where you are to see its places" : "No places reached yet", symbol: "info.circle", tint: Theme.soft)
                 }
                 if !journeyChars.isEmpty {
                     Menu {
-                        Button("No route") { journeyChar = nil }
-                        ForEach(journeyChars) { c in Button(c.name) { followRoute(c.id) } }
-                    } label: { Chip(text: journeyChar.flatMap { model.character($0)?.name }.map { "Route: \($0)" } ?? "Journey", symbol: "point.topleft.down.to.point.bottomright.curvepath", tint: journeyChar == nil ? Theme.soft : Theme.gold) }
+                        Button("Clear all routes") { routes = [] }
+                        ForEach(journeyChars) { c in Button { followRoute(c.id) } label: { Label(c.name, systemImage: routes.contains(c.id) ? "checkmark" : "circle") } }
+                    } label: { Chip(text: routes.isEmpty ? "Journeys" : "Journeys: \(routes.count)", symbol: "point.topleft.down.to.point.bottomright.curvepath", tint: routes.isEmpty ? Theme.soft : Theme.gold) }
                         .accessibilityIdentifier("journeyMenu")
                 }
                 Menu {
@@ -104,9 +130,17 @@ struct MapScreen: View {
         withAnimation(anim) { zoom = z; base = z; offset = clamp(CGSize(width: -px * z, height: -py * z), w, h, zoom: z); dragBase = offset }
     }
     func followRoute(_ id: String) {
-        journeyChar = id
+        if let i = routes.firstIndex(of: id) { routes.remove(at: i); return }
+        routes.append(id)
         routeDraw = reduceMotion ? 1 : 0
         if !reduceMotion { DispatchQueue.main.async { withAnimation(.easeInOut(duration: 2.2)) { routeDraw = 1 } } }
+    }
+    func measureTap(_ p: Place) {
+        if measureA == nil || measureB != nil { measureA = p.id; measureB = nil } else { measureB = p.id }
+    }
+    func followRouteOnce(_ id: String) {
+        if !routes.contains(id) { followRoute(id) }
+        model.journeyRequest = nil
     }
     func flyToEpisode(_ id: String, _ w: CGFloat, _ h: CGFloat) {
         guard let e = model.episode(id) else { return }
@@ -124,8 +158,12 @@ struct MapScreen: View {
                 ZStack {
                     MapArt().frame(width: w, height: h)
                         .onTapGesture(count: 2) { if zoom > 1.01 { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } } else { zoomBy(2.2, w, h) } }
-                    if fogOn { FogLayer(places: model.metPlaces.filter { $0.id != "middle-earth" }, w: w, h: h).allowsHitTesting(false).transition(.opacity) }
-                    if journeyChar != nil { RouteLayer(stops: routeStops(), w: w, h: h, zoom: zoom, draw: routeDraw).allowsHitTesting(false) }
+                    if fogOn { FogLayer(places: model.lib.places.filter { reached.contains($0.id) && $0.id != "middle-earth" }, w: w, h: h).allowsHitTesting(false).transition(.opacity) }
+                    ForEach(Array(routes.enumerated()), id: \.element) { i, c in RouteLayer(stops: routeStops(c), w: w, h: h, zoom: zoom, draw: routeDraw, tint: Self.routeColors[i % Self.routeColors.count]).allowsHitTesting(false) }
+                    if let a = measureA.flatMap({ model.place($0) }), let b = measureB.flatMap({ model.place($0) }) {
+                        Path { $0.move(to: CGPoint(x: a.x / 1000 * w, y: a.y / 700 * h)); $0.addLine(to: CGPoint(x: b.x / 1000 * w, y: b.y / 700 * h)) }
+                            .stroke(Color(light: 0x2B2014, dark: 0x2B2014), style: StrokeStyle(lineWidth: 2.5 / zoom, lineCap: .round, dash: [7 / zoom, 5 / zoom])).allowsHitTesting(false)
+                    }
                     ForEach(visible.filter { selected == $0.id || zoom >= 1.6 || !kinds.isEmpty || housePins.contains($0.id) || !["Region", "Realm"].contains($0.kind) }) { p in
                         let big = selected == p.id
                         let inHouse = housePins.contains(p.id), dim = house != nil && !housePins.isEmpty && !inHouse
@@ -144,7 +182,7 @@ struct MapScreen: View {
                         .frame(minWidth: zoom >= 2 ? 44 : 30, minHeight: zoom >= 2 ? 44 : 30)
                         .opacity(dim ? 0.3 : 1).scaleEffect(1 / zoom).contentShape(Rectangle())
                         .position(x: p.x / 1000 * w, y: p.y / 700 * h)
-                        .onTapGesture { fly(to: p, w, h) }
+                        .onTapGesture { if measure { measureTap(p) } else { fly(to: p, w, h) } }
                         .accessibilityElement(children: .ignore).accessibilityLabel("\(p.name), \(p.kind)").accessibilityValue(inHouse ? "Place of \(house?.name ?? "the house")" : "").accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("pin-\(p.id)")
                     }
@@ -164,7 +202,12 @@ struct MapScreen: View {
                     zoomButton("minus", "Zoom out") { zoomBy(1 / 1.5, w, h) }
                     zoomButton("arrow.counterclockwise", "Show the whole map") { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } }
                 }.padding(10).frame(width: w, height: h, alignment: .topTrailing).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-                if let id = selected, let p = model.place(id) {
+                if measure {
+                    VStack(alignment: .leading, spacing: 3) {
+                        if let a = measureA.flatMap({ model.place($0) }), let b = measureB.flatMap({ model.place($0) }) { TravelLine(a: a, b: b) }
+                        else { Text(measureA == nil ? "Measure: tap the first place." : "Measure: now tap the second place.").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink) }
+                    }.padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)).padding(8)
+                } else if let id = selected, let p = model.place(id) {
                     NavigationLink(value: Route.place(id)) {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack { Text(p.name).font(.headline); Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); Spacer(); Image(systemName: "chevron.right") }
@@ -223,6 +266,7 @@ struct RouteLayer: View, Animatable {
     let stops: [Place]
     let w: CGFloat, h: CGFloat, zoom: CGFloat
     var draw: CGFloat
+    var tint: Color = Color(light: 0xE8B923, dark: 0xF0C63C)
     var animatableData: CGFloat { get { draw } set { draw = newValue } }
     var body: some View {
         Canvas { ctx, size in
@@ -236,9 +280,9 @@ struct RouteLayer: View, Animatable {
             }
             let line = path.trimmedPath(from: 0, to: draw)
             ctx.stroke(line, with: .color(.black.opacity(0.35)), style: StrokeStyle(lineWidth: 5 / zoom, lineCap: .round, dash: [0.1, 9 / zoom]))
-            ctx.stroke(line, with: .color(Color(light: 0xE8B923, dark: 0xF0C63C)), style: StrokeStyle(lineWidth: 3.4 / zoom, lineCap: .round, dash: [0.1, 9 / zoom]))
+            ctx.stroke(line, with: .color(tint), style: StrokeStyle(lineWidth: 3.4 / zoom, lineCap: .round, dash: [0.1, 9 / zoom]))
             if draw >= 1, let last = pts.last { let r = 9 / zoom
-                ctx.stroke(Path(ellipseIn: CGRect(x: last.x - r, y: last.y - r, width: r * 2, height: r * 2)), with: .color(Color(light: 0xE8B923, dark: 0xF0C63C)), lineWidth: 2.2 / zoom)
+                ctx.stroke(Path(ellipseIn: CGRect(x: last.x - r, y: last.y - r, width: r * 2, height: r * 2)), with: .color(tint), lineWidth: 2.2 / zoom)
                 let r0 = pts[0]; ctx.fill(Path(ellipseIn: CGRect(x: r0.x - 4 / zoom, y: r0.y - 4 / zoom, width: 8 / zoom, height: 8 / zoom)), with: .color(Color(light: 0x2B2014, dark: 0x2B2014)))
             }
         }
@@ -270,6 +314,9 @@ struct PlaceDetail: View {
                         SectionTitle("Inside it", Theme.forest)
                         FlowChips { ForEach(inside) { q in NavigationLink(value: Route.place(q.id)) { Chip(text: q.name, symbol: Theme.symbol(forKind: q.kind), tint: Theme.tint(forKind: q.kind)) }.buttonStyle(.plain) } }
                     }
+                    HStack { MyPictureButton(key: "places/\(p.id)") }
+                    WhoIsHere(placeID: p.id)
+                    TravelFrom(place: p)
                     PlaceEvents(placeID: p.id)
                     let people = model.characters(at: p.id)
                     if !people.isEmpty {
@@ -286,6 +333,7 @@ struct PlaceDetail: View {
                 }.padding().frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity)
             }
             .background(Paper()).navigationTitle(p.name).navigationBarTitleDisplayMode(.inline)
+            .onAppear { model.lastViewed = p.name }
         }
     }
 }

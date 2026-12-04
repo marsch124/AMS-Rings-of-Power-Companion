@@ -4,6 +4,8 @@ struct SettingsView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var device = AppModel.deviceName
+    @AppStorage("theatre") private var theatre = false
+    @AppStorage("sofa") private var sofa = false
     var body: some View {
         NavigationStack {
             Form {
@@ -16,6 +18,12 @@ struct SettingsView: View {
                         }.accessibilityIdentifier("upTo")
                     }
                     Text(model.progress.enabled ? "Later episodes, the characters and places first seen in them, and their scenes stay hidden. Search and the map follow." : "Everything is shown. Turn this on to keep later episodes a surprise.").font(.footnote).foregroundStyle(Theme.soft)
+                }
+                Section("Watching mode") {
+                    Toggle("Theatre mode", isOn: $theatre).accessibilityIdentifier("theatreToggle")
+                    Text("Very dark and dimmed, for watching with the TV on.").font(.footnote).foregroundStyle(Theme.soft)
+                    Toggle("Sofa mode", isOn: $sofa).accessibilityIdentifier("sofaToggle")
+                    Text("Bigger text and bigger faces, for the iPad mini on the sofa.").font(.footnote).foregroundStyle(Theme.soft)
                 }
                 Section("This device") {
                     TextField("Name shown on my stop mark", text: $device).onChange(of: device) { _, v in AppModel.deviceName = v }.accessibilityIdentifier("deviceName")

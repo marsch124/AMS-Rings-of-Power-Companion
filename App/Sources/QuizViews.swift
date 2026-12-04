@@ -39,6 +39,7 @@ struct QuizHome: View {
                     }
                     Text("Length").font(.headline).foregroundStyle(Theme.amber)
                     Picker("Questions", selection: $count) { ForEach([5, 10, 15], id: \.self) { Text("\($0) questions").tag($0) } }.pickerStyle(.segmented)
+                    RetryCard { qs in questions = qs; playing = true }
                     Button { start() } label: { Label("Start quiz", systemImage: "play.fill") }
                         .buttonStyle(AmberButtonStyle()).disabled(limit == nil).accessibilityIdentifier("quizStart")
                     if limit == nil { Text("Choose an episode above, or mark where you stopped.").font(.footnote).foregroundStyle(Theme.rust) }
@@ -65,6 +66,7 @@ struct AmberButtonStyle: ButtonStyle {
 }
 
 struct QuizPlay: View {
+    @EnvironmentObject var model: AppModel
     let questions: [Question]
     var onClose: () -> Void
     @State private var index = 0
@@ -100,7 +102,7 @@ struct QuizPlay: View {
             if let p = picked {
                 Label(p == q.answer ? "Right!" : "Not quite", systemImage: p == q.answer ? "hand.thumbsup" : "arrow.uturn.right").font(.headline).foregroundStyle(p == q.answer ? Theme.forest : Theme.rust)
                 Text(q.explanation).font(.subheadline).foregroundStyle(Theme.ink)
-                Button { results.append((q, p)); picked = nil; index += 1 } label: { Label(index + 1 == questions.count ? "See result" : "Next", systemImage: "arrow.right") }.buttonStyle(AmberButtonStyle()).accessibilityIdentifier("quizNext")
+                Button { results.append((q, p)); model.recordQuiz(q, correct: p == q.answer); picked = nil; index += 1 } label: { Label(index + 1 == questions.count ? "See result" : "Next", systemImage: "arrow.right") }.buttonStyle(AmberButtonStyle()).accessibilityIdentifier("quizNext")
             }
         }
     }

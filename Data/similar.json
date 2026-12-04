@@ -1,0 +1,117 @@
+[
+ {
+  "ids": [
+   "durin-iii",
+   "durin-iv"
+  ],
+  "note": "Durin III is the old Dwarf king of Khazad-dûm; Durin IV is his son and prince.",
+  "unlockAt": "s1e05"
+ },
+ {
+  "ids": [
+   "rian",
+   "rian-archer"
+  ],
+  "note": "Rían of Season 1 is an Elf soldier under Galadriel; the Season 2 Rían is a different Elf archer under Elrond.",
+  "unlockAt": "s2e03"
+ },
+ {
+  "ids": [
+   "elrond",
+   "elros"
+  ],
+  "note": "Elrond is the Elf adviser to Gil-galad; Elros is his brother who chose a mortal life.",
+  "unlockAt": "s3e05"
+ },
+ {
+  "ids": [
+   "miriel",
+   "mirdania"
+  ],
+  "note": "Míriel is the queen of Númenor; Mirdania is an Elf smith, student of Celebrimbor.",
+  "unlockAt": "s2e02"
+ },
+ {
+  "ids": [
+   "durin-iv",
+   "durins-bane"
+  ],
+  "note": "Durin IV is a Dwarf prince and later king; Durin's Bane is the fire monster under his mine.",
+  "unlockAt": "s1e07"
+ },
+ {
+  "ids": [
+   "elendil",
+   "isildur",
+   "anarion"
+  ],
+  "note": "Elendil is the father; Isildur and Anárion are his sons, both from Númenor.",
+  "unlockAt": "s3e03"
+ },
+ {
+  "ids": [
+   "durin-iv",
+   "thrain"
+  ],
+  "note": "Durin IV and Thrain are brothers, both Dwarves; Thrain appears later and rivals Durin IV.",
+  "unlockAt": "s3e02"
+ },
+ {
+  "ids": [
+   "halbrand",
+   "sauron"
+  ],
+  "note": "Halbrand is the name used by Sauron when he first appears; Sauron is the real name of the Dark Lord.",
+  "unlockAt": "s1e08"
+ },
+ {
+  "ids": [
+   "the-stranger",
+   "the-dark-wizard",
+   "tom-bombadil"
+  ],
+  "note": "The Stranger and the Dark Wizard are two wizards; Tom Bombadil is not a wizard but a strange forest-dweller.",
+  "unlockAt": "s2e04"
+ },
+ {
+  "ids": [
+   "marigold",
+   "malva"
+  ],
+  "note": "Marigold is Nori's stepmother; Malva is a young Harfoot and not family.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "ids": [
+   "celeborn",
+   "celebrimbor"
+  ],
+  "note": "Celeborn is Galadriel's husband; Celebrimbor is the Elven smith who forges the rings.",
+  "unlockAt": "s3e04"
+ },
+ {
+  "ids": [
+   "marnukh",
+   "khamul"
+  ],
+  "note": "Marnûkh is an Orc commander; Khamûl is a Man of Rhûn who becomes a Nazgûl.",
+  "unlockAt": "s3e01"
+ },
+ {
+  "ids": [
+   "arondir",
+   "adar"
+  ],
+  "note": "Arondir is a Silvan Elf soldier; Adar is the Orc leader.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "ids": [
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller"
+  ],
+  "note": "The Nomad, the Ascetic and the Dweller are three mysterious women from Rhûn.",
+  "unlockAt": "s1e07"
+ }
+]

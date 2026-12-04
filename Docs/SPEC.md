@@ -1,4 +1,4 @@
-# AMS Rings of Power Companion — specification (0.8)
+# AMS Rings of Power Companion — specification (0.9)
 
 Unofficial fan companion for *The Lord of the Rings: The Rings of Power* (seasons 1–3). iPad mini first (sidebar + large detail), also iPhone and split view next to a video. One iOS target, SwiftUI, iOS 17+. Public repository: nothing private in it.
 
@@ -76,6 +76,21 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Who is on screen now strip: row of round faces, most-seen first, at most 12, small ×N (episodes so far, same meaning as ×N in On screen now) under each; at the top of Episodes and of On screen now. Follows the stop mark / chosen episode. Tap a face to open the person. Hidden until a progress point exists.
 - Signs: gold ring on a pin = place of the chosen house; dimmed pin = not part of it; ×N under a face = in N episodes so far; "Show on map" = crest button.
 - Guide: What's new 0.8; How it works lines of episodes, map, now, families; three new lines in Signs in this app.
+
+## 0.9 recaps, journeys, lore, theories, modes
+- Episodes: "Last time on…" = collapsed card with the full `summary` of the episode just before the Next to watch episode (nothing when there is none). "Story so far" = one fold-out (DisclosureGroup) per season, the current season open, one sentence per watched episode (same rule as 0.8: strictly before the Next to watch episode, never past the spoiler limit); replaces the 0.8 "last 3 / Show all" toggle. "Names to learn" = 5 flash cards of the people met most recently; face only, a tap shows name and role; never anyone not yet met.
+- Tap-face journey: person page button "Journey on the map" opens Map with that person's route; press-and-hold on a face in the faces strip does the same, a tap still opens the person.
+- Map: a slider above the bottom bar sets the mark the map uses (places, routes, fog follow it); right end = the real progress point. Chip "Measure": tap two places, a dashed dark line and the text "about N miles, about X days on foot or Y by ship — a rough guess from the drawn map, not from the series". Chip "Journeys" picks several people at once; each route has its own colour (gold, blue, red, green, purple, in the order added); chip shows "Journeys: N". Place page: "How far is it?" and "Last seen here" (people whose latest scene up to the mark was at that place).
+- Person page: "Not to be confused with" (same first name, or listed lookalikes; only people met); web of connections (person in the middle, met people connected to them around, tap a face); "Add my own picture" / "Change my picture" / "Remove my picture" (photo from the library, stored on this device only, not in iCloud); same on place pages.
+- Rings and the fallen (new sidebar row under The story): "Rings and swords" = where each ring or sword is at the end of the episode you are up to (data hand-built from the episode recaps, not all checked); "The fallen" = people who have died on screen so far, with the episode, face grey-toned. Both stop at the mark and need "I stopped at".
+- Families: switch "Houses | Pairs". Pairs = friends, allies, couples, family, enemies, each with a one-line how they met, only for people you have met.
+- My theories (new row under Mine): write a theory, mark it later Right, Close or Wrong (Still open until then); syncs like notes. Marks mean the same as Nailed it / Close / Missed in Predictions.
+- Notes: when writing a comment, "Use the time I stopped at" fills episode and time from the stop mark. My notes has a share button: all comments as plain text in story order.
+- Quiz: wrong answers return as "Try again: N questions you missed" after 3 days, then 7, then 14 if missed again; a right answer clears them.
+- Wait, who?: small speech-bubble button at the bottom right of every screen; opens "Who was that?" (people and places met so far) already filled with the last person or place opened.
+- Settings › Watching mode: Theatre mode (forced dark and dimmed), Sofa mode (larger text and larger faces).
+- Signs: "Journeys: N" chip; route colours; ruler chip "Measure" (green when on); dashed dark line = measured distance; "!" triangle box = not to be confused with; theory marks (hourglass Open, star Right, half circle Close, cross Wrong); grey-toned face = has died; speech-bubble "Wait, who?".
+- Guide: What's new 0.9; How it works lines of episodes, map, mine, families, quiz; new sections lore, theories, modes, waitwho (lines only, no pictures); six new lines in Signs in this app.
 
 ## Colours (one meaning each)
 Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.

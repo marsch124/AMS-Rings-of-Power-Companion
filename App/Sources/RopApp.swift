@@ -38,7 +38,14 @@ final class AppModel: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "deviceName") }
     }
     let lib: Library
-    private let store: NoteStore
+    let store: NoteStore
+    @Published var theories: [Theory] = []
+    @Published var retries: [Retry] = []
+    /// The name of the last person or place he opened: the "Wait, who?" button starts its search with it.
+    @Published var lastViewed = ""
+    /// A person whose route the map should draw (set from a person page or a face).
+    @Published var journeyRequest: String?
+    @Published var pictureRev = 0
     @Published var notes: [Note] = []
     @Published var bookmark: Bookmark?
     @Published var progress = SpoilerSetting()
@@ -66,8 +73,23 @@ final class AppModel: ObservableObject {
         bookmark = store.bookmark()
         progress = store.progress()
         guesses = store.guesses()
+        theories = store.theories().sorted { $0.created > $1.created }
+        retries = store.retries()
     }
     func save(_ g: Guess) { store.save(g); reload() }
+    func save(_ t: Theory) { store.save(t); reload() }
+    func remove(_ t: Theory) { store.remove(t); reload() }
+    func recordQuiz(_ q: Question, correct: Bool) { store.record(q, correct: correct); reload() }
+    var retriesDue: [Retry] {
+        let hidden: [String] = limit == nil ? [] : (lib.characters.filter { character($0.id) == nil }.map(\.name) + lib.places.filter { place($0.id) == nil }.map(\.name))
+        return retries.filter { r in
+            guard r.due <= Date() else { return false }
+            let text = ([r.question.prompt, r.question.clue, r.question.explanation] + r.question.options).joined(separator: " ")
+            return !hidden.contains { text.contains($0) }
+        }.sorted { $0.due < $1.due }
+    }
+    func showJourney(_ id: String) { journeyRequest = id; mapRequest += 1 }
+    func reached(upTo i: Int) -> Set<String> { Set(lib.places.filter { p in index(of: p.firstSeen).map { $0 <= i } ?? false }.map(\.id)) }
     /// Where he is in the series (chosen episode, else the stop mark), also when hiding is off. nil = not told yet.
     var nowIndex: Int? { progress.current(episodes: lib.episodes, bookmark: bookmark) }
     func index(of episodeID: String) -> Int? { lib.episodes.firstIndex { $0.id == episodeID } }
@@ -134,23 +156,28 @@ enum Route: Hashable { case character(String), place(String), episode(String) }
 enum Area: String, CaseIterable, Identifiable {
     case search = "Search", whoWas = "Who was that?", now = "On screen now"
     case episodes = "Episodes", who = "Who's who", families = "Families", map = "Map"
-    case quiz = "Quiz", predictions = "Predictions", mine = "My notes"
+    case lore = "Rings and the fallen"
+    case quiz = "Quiz", predictions = "Predictions", mine = "My notes", theories = "My theories"
     var id: String { rawValue }
     var symbol: String {
         switch self {
         case .search: return "magnifyingglass"; case .whoWas: return "questionmark.bubble"; case .now: return "rectangle.stack.person.crop"
         case .episodes: return "tv"; case .who: return "person.2"; case .families: return "figure.2.and.child.holdinghands"; case .map: return "map"
         case .quiz: return "graduationcap"; case .predictions: return "lightbulb"; case .mine: return "pencil.and.list.clipboard"
+        case .lore: return "seal"; case .theories: return "questionmark.bubble.fill"
         }
     }
     var tint: Color {
         switch self {
         case .search, .whoWas: return Theme.blue; case .now, .who, .families: return Theme.violet; case .episodes: return Theme.gold
-        case .map: return Theme.forest; case .quiz: return Theme.amber; case .predictions: return Theme.indigo; case .mine: return Theme.rose
+        case .map: return Theme.forest; case .quiz: return Theme.amber; case .predictions: return Theme.indigo; case .mine, .theories: return Theme.rose; case .lore: return Theme.gold
         }
     }
-    static let groups: [(String, [Area])] = [("While watching", [.search, .whoWas, .now]), ("The story", [.episodes, .who, .families, .map]), ("Play", [.quiz, .predictions]), ("Mine", [.mine])]
+    static let groups: [(String, [Area])] = [("While watching", [.search, .whoWas, .now]), ("The story", [.episodes, .who, .families, .map, .lore]), ("Play", [.quiz, .predictions]), ("Mine", [.mine, .theories])]
 }
+
+private struct SofaKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues { var sofa: Bool { get { self[SofaKey.self] } set { self[SofaKey.self] = newValue } } }
 
 private struct RopNamespaceKey: EnvironmentKey { static let defaultValue: Namespace.ID? = nil }
 extension EnvironmentValues {
@@ -175,6 +202,9 @@ struct RootView: View {
     @State private var area: Area? = .episodes
     @State private var showSettings = false
     @State private var columns: NavigationSplitViewVisibility = .automatic
+    @AppStorage("theatre") private var theatre = false
+    @AppStorage("sofa") private var sofa = false
+    @State private var whoSheet = false
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
@@ -221,12 +251,23 @@ struct RootView: View {
             case .who: CharactersView()
             case .map: MapScreen()
             case .mine: MyNotesView()
+            case .lore: LoreView()
+            case .theories: TheoriesView()
             }
         }
         .navigationSplitViewStyle(.balanced)
         .environment(\.ropNamespace, zoomNS)
         .background { ShortcutKeys(area: $area) }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $whoSheet) { SearchView(metOnly: true, initial: (model.lib.characters.first { $0.name == model.lastViewed }.flatMap { model.character($0.id) } != nil || model.lib.places.first { $0.name == model.lastViewed }.flatMap { model.place($0.id) } != nil) ? model.lastViewed : "").environmentObject(model).presentationDetents([.large]) }
+        .overlay(alignment: .bottomTrailing) {
+            Button { whoSheet = true } label: { Label("Wait, who?", systemImage: "questionmark.bubble").font(.footnote.weight(.semibold)).padding(.horizontal, 12).frame(minHeight: 44).background(.regularMaterial, in: Capsule()).overlay(Capsule().strokeBorder(Theme.goldLight, lineWidth: 1)) }
+                .buttonStyle(.plain).foregroundStyle(Theme.blue).padding(.trailing, 12).padding(.bottom, 74).accessibilityIdentifier("waitWho")
+        }
+        .overlay { if theatre { Color.black.opacity(0.28).ignoresSafeArea().allowsHitTesting(false) } }
+        .preferredColorScheme(theatre ? .dark : nil)
+        .dynamicTypeSize(sofa ? (DynamicTypeSize.xxxLarge ... DynamicTypeSize.accessibility5) : (DynamicTypeSize.xSmall ... DynamicTypeSize.accessibility5))
+        .environment(\.sofa, sofa)
         .onChange(of: model.mapRequest) { _, _ in area = .map }
     }
 }

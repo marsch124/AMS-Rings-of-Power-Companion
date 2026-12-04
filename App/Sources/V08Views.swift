@@ -22,36 +22,11 @@ extension AppModel {
     }
 }
 
-/// "Story so far": one sentence for each episode he has watched, from the recaps already in the app.
-struct StorySoFarCard: View {
-    @EnvironmentObject var model: AppModel
-    @State private var all = false
-    var body: some View {
-        let lines = model.storySoFar
-        if !lines.isEmpty {
-            let shown = all ? lines : Array(lines.suffix(3))
-            VStack(alignment: .leading, spacing: 8) {
-                SectionTitle("Story so far", Theme.gold)
-                ForEach(shown) { l in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("S\(l.season) · E\(l.number) · \(l.title)").font(.caption.weight(.semibold)).foregroundStyle(Theme.violet)
-                        Text(l.sentence).font(.subheadline).foregroundStyle(Theme.ink)
-                    }
-                }
-                if lines.count > 3 {
-                    Button { withAnimation(.snappy) { all.toggle() } } label: { Text(all ? "Show fewer" : "Show all \(lines.count) episodes").font(.subheadline.weight(.semibold)) }
-                        .foregroundStyle(Theme.gold).accessibilityIdentifier("storyToggle")
-                }
-            }
-            .padding(12).frame(maxWidth: .infinity, alignment: .leading).parchmentCard()
-            .accessibilityElement(children: .contain).accessibilityIdentifier("storySoFar")
-        }
-    }
-}
-
 /// A row of faces: who is on screen in the episode he is up to, most-seen first. Tap a face to open the person.
 struct OnScreenStrip: View {
     @EnvironmentObject var model: AppModel
+    @Environment(\.sofa) private var sofa
+    @EnvironmentObject var model2: AppModel
     var index: Int?
     var heading = "On screen now"
     /// The first name, or the whole name when two faces in the row share it (Durin, Durin).
@@ -70,11 +45,12 @@ struct OnScreenStrip: View {
                             ForEach(people, id: \.character.id) { p in
                                 NavigationLink(value: Route.character(p.character.id)) {
                                     VStack(spacing: 2) {
-                                        Portrait(name: p.character.name, people: p.character.people, size: 52, id: p.character.id)
+                                        Portrait(name: p.character.name, people: p.character.people, size: sofa ? 72 : 52, id: p.character.id)
                                         Text(shortName(p.character, in: people)).font(.caption2).foregroundStyle(Theme.ink).lineLimit(1).frame(maxWidth: 76)
                                         Text("×\(p.seen)").font(.caption2.weight(.semibold)).foregroundStyle(Theme.violet)
                                     }.frame(minWidth: 56, minHeight: 44)
                                 }.buttonStyle(.plain).accessibilityLabel("\(p.character.name), in \(p.seen) episodes so far")
+                                .contextMenu { Button { model2.showJourney(p.character.id) } label: { Label("Journey on the map", systemImage: "point.topleft.down.to.point.bottomright.curvepath") } }
                                 .accessibilityIdentifier("strip-\(p.character.id)")
                             }
                         }.padding(.vertical, 2)

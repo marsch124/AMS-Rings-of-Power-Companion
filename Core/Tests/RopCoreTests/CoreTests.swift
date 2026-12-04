@@ -109,3 +109,50 @@ final class V08Tests: XCTestCase {
         XCTAssertTrue(r.allSatisfy { lib.episodes[3].characters.contains($0.character.id) })
     }
 }
+
+final class V09Tests: XCTestCase {
+    var dir: URL { URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data") }
+    func testNewDataHasNoBrokenLinks() {
+        let lib = Library.load(directory: dir)
+        XCTAssertGreaterThan(lib.rings.count, 5); XCTAssertGreaterThan(lib.pairs.count, 20); XCTAssertGreaterThan(lib.deaths.count, 3); XCTAssertGreaterThan(lib.similar.count, 5)
+        XCTAssertEqual(lib.missingIDs(), [])
+    }
+    func testFallenAndRingsAndPairsStopAtTheMark() {
+        let lib = Library.load(directory: dir)
+        XCTAssertEqual(lib.fallen(now: -1), [])
+        XCTAssertTrue(lib.fallen(now: 99).count == lib.deaths.count)
+        XCTAssertLessThan(lib.fallen(now: 1).count, lib.fallen(now: 99).count)
+        XCTAssertEqual(lib.visibleRings(now: -1).count, 0)
+        XCTAssertGreaterThan(lib.visibleRings(now: 99).count, lib.visibleRings(now: 0).count)
+        XCTAssertLessThanOrEqual(lib.visiblePairs(now: 0, met: { _ in true }).count, lib.visiblePairs(now: 99, met: { _ in true }).count)
+        XCTAssertEqual(lib.visiblePairs(now: 99, met: { _ in false }), [])
+        let r = lib.visibleRings(now: 99)[0]
+        XCTAssertNil(lib.ringState(r, now: -1))
+    }
+    func testNamesToLearnAreOnlyMetPeopleNewestFirst() {
+        let lib = Library.load(directory: dir)
+        let n = lib.namesToLearn(now: 2)
+        XCTAssertLessThanOrEqual(n.count, 5)
+        XCTAssertTrue(n.allSatisfy { c in (lib.episodes.firstIndex { $0.id == c.firstSeen } ?? 99) <= 2 })
+        XCTAssertEqual(lib.namesToLearn(now: -1), [])
+        XCTAssertNil(lib.lastTimeOn(before: 0)); XCTAssertEqual(lib.lastTimeOn(before: 3)?.episode.id, lib.episodes[2].id)
+    }
+    func testTravelIsRoughAndNeverZeroDays() {
+        let lib = Library.load(directory: dir)
+        let a = lib.places[0], b = lib.places.last!
+        let d = Travel.days(a, b)
+        XCTAssertGreaterThanOrEqual(d.foot, 1); XCTAssertGreaterThanOrEqual(d.foot, d.ship)
+        XCTAssertEqual(Travel.days(a, a).foot, 1)
+    }
+    func testRetryBackoffAndNotesExport() {
+        let s = NoteStore(backing: MemoryBacking())
+        let q = Question(id: "q1", topic: .people, format: "x", prompt: "Who?", clue: "", options: ["a", "b"], answer: 0, explanation: "")
+        s.record(q, correct: false); XCTAssertEqual(s.retries().first?.misses, 1)
+        s.record(q, correct: false); XCTAssertEqual(s.retries().first?.misses, 2); XCTAssertEqual(Retry.days(afterMisses: 1), 3); XCTAssertEqual(Retry.days(afterMisses: 2), 7)
+        s.record(q, correct: true); XCTAssertTrue(s.retries().isEmpty)
+        let t = Theory(text: "Halbrand is Sauron", episodeID: "s1e03", verdict: 2); s.save(t); XCTAssertEqual(s.theories().first?.verdict, 2)
+        let lib = Library.load(directory: dir)
+        let out = NotesExport.text(notes: [Note(episodeID: lib.episodes[0].id, seconds: 90, text: "hello")], episodes: lib.episodes)
+        XCTAssertTrue(out.contains("1:30") && out.contains("hello"))
+    }
+}

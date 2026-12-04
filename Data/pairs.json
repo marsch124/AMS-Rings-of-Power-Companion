@@ -1,0 +1,282 @@
+[
+ {
+  "a": "galadriel",
+  "b": "finrod",
+  "kind": "family",
+  "how": "Finrod is Galadriel's older brother; she hunts the great enemy in his memory.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "galadriel",
+  "b": "gil-galad",
+  "kind": "allies",
+  "how": "Gil-galad is the High King of the Elves in Lindon; Galadriel serves as his commander.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "galadriel",
+  "b": "elrond",
+  "kind": "friends",
+  "how": "Elrond is a young Elf adviser to Gil-galad who is a friend of Galadriel.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "elrond",
+  "b": "gil-galad",
+  "kind": "allies",
+  "how": "Elrond is Gil-galad's adviser and serves the High King.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "elrond",
+  "b": "celebrimbor",
+  "kind": "allies",
+  "how": "Elrond visits the Elven smith Celebrimbor in Eregion, a trusted friend of Gil-galad.",
+  "unlockAt": "s1e04"
+ },
+ {
+  "a": "elrond",
+  "b": "durin-iv",
+  "kind": "friends",
+  "how": "Elrond and the Dwarf prince Durin IV are old, close friends.",
+  "unlockAt": "s1e02"
+ },
+ {
+  "a": "durin-iv",
+  "b": "disa",
+  "kind": "couple",
+  "how": "Durin IV and Disa are husband and wife in Khazad-dûm; she makes him listen to Elrond.",
+  "unlockAt": "s1e02"
+ },
+ {
+  "a": "durin-iv",
+  "b": "durin-iii",
+  "kind": "family",
+  "how": "Durin III is the king of Khazad-dûm and the father of Durin IV.",
+  "unlockAt": "s1e05"
+ },
+ {
+  "a": "arondir",
+  "b": "bronwyn",
+  "kind": "couple",
+  "how": "The Silvan Elf Arondir and the Southlands healer Bronwyn share a forbidden love.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "arondir",
+  "b": "theo",
+  "kind": "friends",
+  "how": "Arondir is a friend to Bronwyn's son Theo, who looks up to him.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "bronwyn",
+  "b": "theo",
+  "kind": "family",
+  "how": "Bronwyn is Theo's mother and a healer in the Southlands.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "arondir",
+  "b": "medhor",
+  "kind": "allies",
+  "how": "Arondir and Médhor are fellow Silvan Elf soldiers watching over the Southlands.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "galadriel",
+  "b": "halbrand",
+  "kind": "allies",
+  "how": "Galadriel meets Halbrand on a raft after a shipwreck and the two survive together.",
+  "unlockAt": "s1e02"
+ },
+ {
+  "a": "galadriel",
+  "b": "miriel",
+  "kind": "enemies",
+  "how": "Míriel, Queen Regent of Númenor, refuses to give Galadriel a ship to fight in Middle-earth.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "galadriel",
+  "b": "elendil",
+  "kind": "allies",
+  "how": "Elendil is the Númenórean captain who brings Galadriel and Halbrand to Númenor.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "elendil",
+  "b": "isildur",
+  "kind": "family",
+  "how": "Isildur is Elendil's son, a young Númenórean sailor.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "elendil",
+  "b": "earien",
+  "kind": "family",
+  "how": "Eärien is Elendil's daughter and Isildur's sister.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "isildur",
+  "b": "earien",
+  "kind": "family",
+  "how": "Eärien is Isildur's sister and the two are close.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "isildur",
+  "b": "ontamo",
+  "kind": "friends",
+  "how": "Ontamo is a friend and fellow trainee of Isildur on Númenor.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "elendil",
+  "b": "miriel",
+  "kind": "friends",
+  "how": "Elendil is a friend of the Queen Regent Míriel and one of the Faithful.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "miriel",
+  "b": "tar-palantir",
+  "kind": "family",
+  "how": "Míriel is the daughter of the ailing King Tar-Palantir.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "adar",
+  "b": "arondir",
+  "kind": "enemies",
+  "how": "Arondir is captured by the Orc leader Adar, who holds him prisoner.",
+  "unlockAt": "s1e03"
+ },
+ {
+  "a": "adar",
+  "b": "sauron",
+  "kind": "enemies",
+  "how": "Adar, the Orc leader, is a rival of Sauron, who is rebuilding his body.",
+  "unlockAt": "s2e01"
+ },
+ {
+  "a": "nori",
+  "b": "poppy",
+  "kind": "friends",
+  "how": "Nori and Poppy are best friends among the Harfoots.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "nori",
+  "b": "the-stranger",
+  "kind": "friends",
+  "how": "Nori finds the Stranger in a crater and befriends him.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "nori",
+  "b": "largo",
+  "kind": "family",
+  "how": "Largo is Nori's father and a Harfoot.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "nori",
+  "b": "dilly",
+  "kind": "family",
+  "how": "Dilly is Nori's younger sister.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "largo",
+  "b": "marigold",
+  "kind": "couple",
+  "how": "Largo and Marigold are married Harfoots.",
+  "unlockAt": "s1e01"
+ },
+ {
+  "a": "celebrimbor",
+  "b": "gil-galad",
+  "kind": "allies",
+  "how": "Celebrimbor is the Elven smith of Eregion and a friend of High King Gil-galad.",
+  "unlockAt": "s1e04"
+ },
+ {
+  "a": "celebrimbor",
+  "b": "sauron",
+  "kind": "enemies",
+  "how": "Sauron deceives Celebrimbor into trusting him as Annatar, the Lord of Gifts.",
+  "unlockAt": "s2e02"
+ },
+ {
+  "a": "celebrimbor",
+  "b": "mirdania",
+  "kind": "friends",
+  "how": "Mirdania is Celebrimbor's protégée, a young Elf smith in Eregion.",
+  "unlockAt": "s2e02"
+ },
+ {
+  "a": "galadriel",
+  "b": "celebrimbor",
+  "kind": "friends",
+  "how": "Galadriel and Celebrimbor are friends; she is sent to Eregion with Elrond.",
+  "unlockAt": "s2e02"
+ },
+ {
+  "a": "durin-iv",
+  "b": "thrain",
+  "kind": "family",
+  "how": "Thrain is the brother of Durin IV.",
+  "unlockAt": "s3e02"
+ },
+ {
+  "a": "pharazon",
+  "b": "kemen",
+  "kind": "family",
+  "how": "Kemen is the son of Pharazôn.",
+  "unlockAt": "s2e05"
+ },
+ {
+  "a": "pharazon",
+  "b": "miriel",
+  "kind": "allies",
+  "how": "Pharazôn first advises Míriel and then seizes power as king.",
+  "unlockAt": "s2e03"
+ },
+ {
+  "a": "isildur",
+  "b": "valandil",
+  "kind": "friends",
+  "how": "Valandil is a friend of Isildur among the Faithful.",
+  "unlockAt": "s1e05"
+ },
+ {
+  "a": "hagen",
+  "b": "estrid",
+  "kind": "couple",
+  "how": "Hagen and Estrid are betrothed.",
+  "unlockAt": "s2e03"
+ },
+ {
+  "a": "tom-bombadil",
+  "b": "goldberry",
+  "kind": "couple",
+  "how": "Tom Bombadil and Goldberry are husband and wife.",
+  "unlockAt": "s2e04"
+ },
+ {
+  "a": "tom-bombadil",
+  "b": "the-stranger",
+  "kind": "friends",
+  "how": "Tom Bombadil leads the Stranger and teaches him.",
+  "unlockAt": "s2e04"
+ },
+ {
+  "a": "galadriel",
+  "b": "celeborn",
+  "kind": "couple",
+  "how": "Celeborn is Galadriel's husband, whom she thought lost.",
+  "unlockAt": "s3e04"
+ }
+]

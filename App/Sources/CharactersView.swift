@@ -55,6 +55,9 @@ struct CharacterDetail: View {
                     if !c.aka.isEmpty { Text("Also called: " + c.aka.joined(separator: ", ")).font(.subheadline).foregroundStyle(Theme.soft) }
                     Text(c.who).font(.body).foregroundStyle(Theme.ink)
                     SpoilerBox(text: c.spoiler)
+                    HStack { JourneyButton(id: c.id); MyPictureButton(key: "chars/\(c.id)") }
+                    LookalikeWarning(id: c.id)
+                    ConnectionWeb(id: c.id)
                     if !c.relations.isEmpty {
                         SectionTitle("Connected to", Theme.violet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
@@ -83,6 +86,7 @@ struct CharacterDetail: View {
                 }.padding().frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity)
             }
             .background(Paper()).navigationTitle(c.name).navigationBarTitleDisplayMode(.inline)
+            .onAppear { model.lastViewed = c.name }
         }
     }
 }
