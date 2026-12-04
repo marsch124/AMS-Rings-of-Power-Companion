@@ -164,6 +164,14 @@ public struct Prediction: Codable, Identifiable, Hashable, Sendable {
     enum K: String, CodingKey { case id, askAt, revealAfter, title, setup, question, answer, answerEpisode, hints, who }
 }
 
+public struct JourneyStep: Codable, Hashable, Sendable { public var episode: String, place: String }
+/// A character's route through the map, episode by episode (Data/journeys.json).
+public struct Journey: Codable, Identifiable, Hashable, Sendable {
+    public var character: String
+    public var steps: [JourneyStep]
+    public var id: String { character }
+}
+
 public struct Library: Sendable {
     public var characters: [Character]
     public var places: [Place]
@@ -171,8 +179,9 @@ public struct Library: Sendable {
     public var events: [PlaceEvent]
     public var families: [Family]
     public var predictions: [Prediction]
-    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = [], families: [Family] = [], predictions: [Prediction] = []) {
-        self.families = families; self.predictions = predictions
+    public var journeys: [Journey]
+    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = [], families: [Family] = [], predictions: [Prediction] = [], journeys: [Journey] = []) {
+        self.families = families; self.predictions = predictions; self.journeys = journeys
         self.events = events.sorted { ($0.episode, $0.scene) < ($1.episode, $1.scene) }
         self.characters = characters.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         self.places = places.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
@@ -183,7 +192,7 @@ public struct Library: Sendable {
             guard let data = try? Data(contentsOf: directory.appendingPathComponent(n)) else { return [] }
             return (try? JSONDecoder().decode([T].self, from: data)) ?? []
         }
-        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self), families: read("families.json", Family.self), predictions: read("predictions.json", Prediction.self))
+        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self), families: read("families.json", Family.self), predictions: read("predictions.json", Prediction.self), journeys: read("journeys.json", Journey.self))
     }
     public func character(_ id: String) -> Character? { characters.first { $0.id == id } }
     public func place(_ id: String) -> Place? { places.first { $0.id == id } }
@@ -197,6 +206,7 @@ public struct Library: Sendable {
         for e in episodes { for c in e.characters where character(c) == nil { m.insert("character:\(c)") }; for p in e.places where place(p) == nil { m.insert("place:\(p)") } }
         for ev in events { if place(ev.place) == nil { m.insert("event-place:\(ev.place)") }; if !episodes.contains(where: { $0.id == ev.episode }) { m.insert("event-episode:\(ev.episode)") }; for w in ev.who where character(w) == nil { m.insert("event-character:\(w)") } }
         for f in families { for g in f.gens { for i in g where character(i) == nil { m.insert("family-character:\(i)") } }; for l in f.links { for i in [l.from, l.to] where character(i) == nil { m.insert("link-character:\(i)") } }; if !f.unlockAt.isEmpty, !episodes.contains(where: { $0.id == f.unlockAt }) { m.insert("family-episode:\(f.unlockAt)") } }
+        for j in journeys { if character(j.character) == nil { m.insert("journey-character:\(j.character)") }; for st in j.steps { if place(st.place) == nil { m.insert("journey-place:\(st.place)") }; if !episodes.contains(where: { $0.id == st.episode }) { m.insert("journey-episode:\(st.episode)") } } }
         for p in predictions { for e in [p.askAt, p.revealAfter, p.answerEpisode] where !episodes.contains(where: { $0.id == e }) { m.insert("prediction-episode:\(e)") }; for i in p.who where character(i) == nil { m.insert("prediction-character:\(i)") } }
         for c in characters { for r in c.relations where character(r.id) == nil { m.insert("relation:\(r.id)") }; for p in c.places where place(p) == nil { m.insert("place:\(p)") } }
         return m.sorted()
@@ -228,5 +238,15 @@ public enum Search {
         for p in lib.places { if let s = score([p.name], [p.kind, p.who, p.region]) { out.append((s, .place(p))) } }
         for e in lib.episodes { if let s = score([e.title], ["season \(e.season)", "s\(e.season)e\(e.number)"]) { out.append((s, .episode(e))) } }
         return out.sorted { $0.0 < $1.0 }.map { $0.1 }
+    }
+}
+
+
+public extension Library {
+    /// The steps of a journey he may see: up to the given episode index, and in order.
+    func journey(of characterID: String, upTo limit: Int?) -> [JourneyStep] {
+        guard let j = journeys.first(where: { $0.character == characterID }) else { return [] }
+        guard let l = limit else { return j.steps }
+        return j.steps.filter { s in (episodes.firstIndex { $0.id == s.episode } ?? Int.max) <= l }
     }
 }

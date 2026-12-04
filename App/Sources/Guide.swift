@@ -10,24 +10,25 @@ enum Guide {
             "Other names work too, and so does the actor's name.",
             "Tap an answer to open its card."], points: [CGPoint(x: 0.5, y: 0.11), CGPoint(x: 0.62, y: 0.32), CGPoint(x: 0.95, y: 0.25)]),
         GuideSection(id: "episodes", title: "Episodes", symbol: "tv", tint: Theme.gold, lines: [
+            "Next to watch opens where you stopped, or at the next episode.",
+            "I stopped at shows your mark; Change moves it.",
             "Every season is a banner, with its episodes below.",
-            "Open an episode to see its recap, who is in it and where it happens.",
-            "The number with two people is how many characters appear in it.",
-            "I stopped at shows your mark; Change moves it."], points: [CGPoint(x: 0.5, y: 0.25), CGPoint(x: 0.38, y: 0.47), CGPoint(x: 0.52, y: 0.48), CGPoint(x: 0.62, y: 0.155)]),
+            "Open an episode for its recap, who is in it and where it happens."], points: [CGPoint(x: 0.14, y: 0.16), CGPoint(x: 0.5, y: 0.34), CGPoint(x: 0.5, y: 0.46), CGPoint(x: 0.26, y: 0.62)]),
         GuideSection(id: "who", title: "Who's who", symbol: "person.2", tint: Theme.violet, lines: [
             "The round badge colour shows the people: Elf, Dwarf, Harfoot, Human, Orc.",
             "The buttons at the top show one people only.",
             "Tap a card to see who they are, who they are connected to, and where you saw them."], points: [CGPoint(x: 0.52, y: 0.185), CGPoint(x: 0.5, y: 0.12), CGPoint(x: 0.3, y: 0.3)]),
         GuideSection(id: "map", title: "Map", symbol: "map", tint: Theme.forest, lines: [
-            "The round buttons zoom the painted map; drag to move.",
-            "Realm and region names are on the map; pins appear as you zoom in.",
-            "Tap a pin to read about the place and what happened there.",
-            "The buttons under the map show one kind of place.",
-            "Map and List at the top switch between the picture and a list."], points: [CGPoint(x: 0.82, y: 0.31), CGPoint(x: 0.6, y: 0.37), CGPoint(x: 0.56, y: 0.47), CGPoint(x: 0.5, y: 0.935), CGPoint(x: 0.66, y: 0.047)]),
+            "The map is drawn on leather; the round buttons zoom it, drag to move.",
+            "Tap a pin and the map flies to it; open it to read what happened there.",
+            "Fog of the unseen keeps places you have not reached dark.",
+            "Journey draws a character's route as a gold dotted line, up to where you are.",
+            "Fly to episode jumps to an episode's place. Official map opens the series' own map in your browser."], points: [CGPoint(x: 0.95, y: 0.34), CGPoint(x: 0.33, y: 0.45), CGPoint(x: 0.12, y: 0.96), CGPoint(x: 0.32, y: 0.55), CGPoint(x: 0.52, y: 0.96)]),
         GuideSection(id: "mine", title: "My notes", symbol: "pencil.and.list.clipboard", tint: Theme.rose, lines: [
+            "The banner is a scroll and quill; with no notes yet, a picture invites you to write the first.",
             "I stopped at: mark the episode and time where you paused.",
             "Add comment: write what you think while you watch; the time is optional.",
-            "Comments sit in story order under their episode; swipe one to Remove it."], points: [CGPoint(x: 0.7, y: 0.145), CGPoint(x: 0.9, y: 0.25), CGPoint(x: 0.9, y: 0.35)]),
+            "Comments sit in story order under their episode; swipe one to Remove it."], points: [CGPoint(x: 0.5, y: 0.17), CGPoint(x: 0.5, y: 0.3), CGPoint(x: 0.5, y: 0.39), CGPoint(x: 0.5, y: 0.49)]),
         GuideSection(id: "spoilers", title: "Spoilers", symbol: "eye", tint: Theme.rust, lines: [
             "Turn on Hide what I haven't watched yet: later episodes show as locked.",
             "Choose the episode you are up to, or follow your “I stopped at” mark.",
@@ -37,18 +38,19 @@ enum Guide {
             "Who is in it, most-seen first; ×8 means they were in eight episodes so far.",
             "Where it happens lists the places of the episode."], points: [CGPoint(x: 0.14, y: 0.153), CGPoint(x: 0.52, y: 0.242), CGPoint(x: 0.34, y: 0.805)]),
         GuideSection(id: "families", title: "Families", symbol: "person.3.sequence", tint: Theme.violet, lines: [
-            "One card for each house or group of people.",
-            "Tap one to open its family tree, by generation."], points: [CGPoint(x: 0.7, y: 0.15), CGPoint(x: 0.94, y: 0.245)]),
+            "One card for each house, with its crest: the colour and mark of its people.",
+            "Tap one to open its family tree: a row for each generation, a line for each link.",
+            "A solid line is family; a dashed line is a friend or ally. Tap a face to open the person."], points: [CGPoint(x: 0.06, y: 0.16), CGPoint(x: 0.45, y: 0.45), CGPoint(x: 0.17, y: 0.39)]),
         GuideSection(id: "quiz", title: "Quiz", symbol: "questionmark.circle", tint: Theme.amber, lines: [
-            "Choose how far you have watched, so nothing is spoiled.",
+            "The banner is a piece of the map. Choose how far you have watched, so nothing is spoiled.",
             "Tick the topics you want questions on.",
             "Choose 5, 10 or 15 questions.",
-            "Start quiz; wrong answers are collected under To remember."], points: [CGPoint(x: 0.5, y: 0.2), CGPoint(x: 0.6, y: 0.296), CGPoint(x: 0.22, y: 0.33), CGPoint(x: 0.9, y: 0.416)]),
+            "Start quiz. Answers are marked A, B, C, D; wrong ones are collected under To remember."], points: [CGPoint(x: 0.5, y: 0.14), CGPoint(x: 0.33, y: 0.37), CGPoint(x: 0.5, y: 0.44), CGPoint(x: 0.5, y: 0.49)]),
         GuideSection(id: "predictions", title: "Predictions", symbol: "lightbulb", tint: Theme.indigo, lines: [
-            "Each card is a moment in the story where you guess what comes next.",
+            "The banner is a night sky with a rune ring. Each card is a moment where you guess what comes next.",
             "Write your guess in the box.",
             "Save my guess keeps it.",
-            "The answer unlocks once you have watched past it; then mark it Nailed it, Close or Missed."], points: [CGPoint(x: 0.39, y: 0.185), CGPoint(x: 0.93, y: 0.338), CGPoint(x: 0.33, y: 0.39), CGPoint(x: 0.7, y: 0.418)]),
+            "The answer unlocks once you have watched past it; then mark it Nailed it, Close or Missed."], points: [CGPoint(x: 0.5, y: 0.17), CGPoint(x: 0.5, y: 0.46), CGPoint(x: 0.2, y: 0.51), CGPoint(x: 0.45, y: 0.54)]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
             "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
             "A round badge with letters = a character; its colour shows the people they belong to.",
@@ -56,9 +58,25 @@ enum Guide {
             "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
             "The little number with two people = how many characters are in that episode.",
             "A photo has a small coloured badge: the people the character belongs to (leaf Elf, hammer Dwarf, crown Men, walker Harfoot).",
+            "A shield = a house; its colour and mark are those of its people. A gold roman numeral beside a family tree row = the generation.",
+            "On the map, a dark fog = a place you have not reached yet. A gold dotted line = a character's route; the ring is where they are now.",
+            "A round letter A, B, C or D in the quiz = the answer choice.",
             "Place pictures are old paintings chosen for the mood; they are not pictures from the series."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.7", date: "4 Dec 2026", items: [
+            "New: Families are real family trees. Each person sits in a row for their generation (I, II, III) and a line joins every link: a solid line for family, a dashed line for friends and allies, with the link written on it. Tap a face to open the person. The old list is kept under All connections as a list.",
+            "New: every house has a crest, a shield in the colour of its people (blue Elves, copper Dwarves, rose Men, green Harfoots) with their mark on it. It shows in the list and on the family page.",
+            "New: Quiz, My notes and Predictions open with a drawn banner: a piece of the map, a scroll with a quill, and a night sky with a rune ring. My notes and Predictions show the same art as an invitation when they are empty.",
+            "New: quiz answers are marked with rune-style letters A, B, C, D.",
+            "New: Next to watch, the first card of Episodes. It opens at your stop mark (Continue at 24:10), or at the next episode when your mark is at the start, or at episode 1 when you have no mark.",
+            "Changed: the map is redrawn as aged leather with a stitched edge, dark inked coastlines and engraved lettering. It is original art, not a copy of the series' map.",
+            "New: the map flies. Tap a pin, or choose Fly to episode, and the map sweeps and zooms to the place.",
+            "New: Fog of the unseen. Places you have not reached yet stay dark, with no pin and no name. Turn it off with its button.",
+            "New: Journey. Pick a character and their route appears as a gold dotted line from place to place, drawn up to the episode you are at; a ring marks where they are now. 13 characters have a route.",
+            "New: Official map, a button that opens the series' own map on the fan wiki in your browser. It could not be shown under our pins: the wiki's picture server refuses apps, so it opens as a link only.",
+            "Fixed: the Families list now has the paper background; a place with one scene says 1 scene, not 1 scenes.",
+            "Not tried yet: a real iPad or Mac, and sync of notes and the stop mark between two devices (the simulators have no iCloud). Please write a note on one device and check that it shows on the other."]),
         WhatsNewEntry(id: "0.6", date: "4 Dec 2026", items: [
             "Changed: the map now opens showing the whole of Middle-earth; zoom in from there. Pins are bigger and easier to tap, names appear when you zoom in, and the zoom buttons are round and sit on the map. Double-tap zooms in and out. The filters moved to a tray under the map and Map/List to the top bar.",
             "Fixed: a character's picture now keeps the face in view (before, Arondir showed only the top of his head). On a wide screen the picture sits beside the name.",

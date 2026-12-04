@@ -19,6 +19,7 @@ struct QuizHome: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    ArtBanner(kind: .quiz, title: "Test your memory", subtitle: "Questions made only from what you have seen")
                     Text("Questions are made from what you have seen, so nothing is spoiled.").font(.subheadline).foregroundStyle(Theme.soft)
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Questions from the episodes up to").font(.headline).foregroundStyle(Theme.amber)
@@ -90,7 +91,7 @@ struct QuizPlay: View {
             if !q.clue.isEmpty { Text(q.clue).font(.body).foregroundStyle(Theme.ink).padding(12).frame(maxWidth: .infinity, alignment: .leading).background(Theme.card, in: RoundedRectangle(cornerRadius: 12)) }
             ForEach(Array(q.options.enumerated()), id: \.offset) { i, o in
                 Button { if picked == nil { picked = i } } label: {
-                    HStack { Text(o).multilineTextAlignment(.leading); Spacer()
+                    HStack(spacing: 10) { RuneBadge(letter: i < 4 ? ["A", "B", "C", "D"][i] : "\(i + 1)", tint: color(i, q)); Text(o).multilineTextAlignment(.leading); Spacer()
                         if let p = picked { if i == q.answer { Image(systemName: "checkmark.circle.fill") } else if i == p { Image(systemName: "xmark.circle.fill") } } }
                         .font(.body.weight(.medium)).foregroundStyle(color(i, q)).padding(14).frame(maxWidth: .infinity, alignment: .leading)
                         .background(fill(i, q), in: RoundedRectangle(cornerRadius: 12))

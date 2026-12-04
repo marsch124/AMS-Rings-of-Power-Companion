@@ -128,3 +128,18 @@ public extension NoteStore {
     func progress() -> SpoilerSetting { backing.data(forKey: Self.progressKey).flatMap { try? JSONDecoder.iso.decode(SpoilerSetting.self, from: $0) } ?? SpoilerSetting() }
     func saveProgress(_ p: SpoilerSetting) { if let d = try? JSONEncoder.iso.encode(p) { backing.set(d, forKey: Self.progressKey) } }
 }
+
+/// The "Next to watch" card: where to open Episodes. Stopped part-way → that episode at his time; stopped at the start (0:00) → the next one;
+/// no mark → the first episode. `visible` limits it to what he may see.
+public struct NextToWatch: Equatable, Sendable {
+    public var episodeID: String
+    public var seconds: Int?
+    public var started: Bool   // true when he has a stop mark
+    public static func pick(episodes: [Episode], bookmark: Bookmark?, visible: (String) -> Bool) -> NextToWatch? {
+        guard let first = episodes.first else { return nil }
+        guard let b = bookmark, let i = episodes.firstIndex(where: { $0.id == b.episodeID }) else { return NextToWatch(episodeID: first.id, seconds: nil, started: false) }
+        if b.seconds > 0 { return NextToWatch(episodeID: b.episodeID, seconds: b.seconds, started: true) }
+        if i + 1 < episodes.count, visible(episodes[i + 1].id) { return NextToWatch(episodeID: episodes[i + 1].id, seconds: nil, started: true) }
+        return NextToWatch(episodeID: b.episodeID, seconds: nil, started: true)
+    }
+}

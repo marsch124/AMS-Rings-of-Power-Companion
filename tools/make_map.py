@@ -11,7 +11,7 @@ W, H = 1000 * S, 700 * S
 rng = random.Random(7)
 np.random.seed(7)
 OUT = os.path.join(os.path.dirname(__file__), "..", "Data", "Pictures", "map.jpg")
-FONT = "/System/Library/Fonts/Supplemental/Cochin.ttc"
+FONT = "/System/Library/Fonts/Supplemental/Baskerville.ttc"
 
 
 def P(x, y):
@@ -83,7 +83,7 @@ land &= ~rhun
 water = ~land
 
 # ---------------- colours ----------------
-paper = np.array([233, 218, 182], np.float32)
+paper = np.array([228, 206, 160], np.float32)
 grain = noise(30, 3)
 fine = np.random.rand(H, W).astype(np.float32)
 img = np.zeros((H, W, 3), np.float32)
@@ -98,8 +98,8 @@ def tint(mask, col, strength):
 # sea: deep blue-grey wash, darker away from the coast
 far = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(70)), np.float32) / 255
 depth = np.clip(1 - far * 3, 0, 1)
-seacol = np.array([150, 166, 178], np.float32)[None, None] * (1 - depth[..., None]) + np.array([70, 92, 120], np.float32)[None, None] * depth[..., None]
-wm = water.astype(np.float32)[..., None] * 0.75
+seacol = np.array([190, 154, 104], np.float32)[None, None] * (1 - depth[..., None]) + np.array([146, 108, 68], np.float32)[None, None] * depth[..., None]
+wm = water.astype(np.float32)[..., None] * 0.92
 img[:] = img * (1 - wm) + seacol * wm
 waves = noise(12, 2)
 img[:] *= (1 - water.astype(np.float32) * (waves - 0.5) * 0.12)[..., None]
@@ -125,19 +125,37 @@ soft_tint(None, (190, 168, 128), 0.35, 50, ell=(860, 360, 120, 140))            
 glow = ellipse_mask(770, 540, 26, 26, blur=60)
 img[:] = img * (1 - (glow * 0.55)[..., None]) + np.array([200, 70, 30], np.float32) * (glow * 0.55)[..., None]
 
+# leather grain: pebbled cells + creases + stains
+peb = noise(5, 2) * 0.5 + noise(9, 2) * 0.5
+img *= (0.88 + 0.26 * peb)[..., None]
+crease = np.abs(noise(70, 3) - 0.5)
+img *= (1 - 0.10 * np.clip(1 - crease * 16, 0, 1))[..., None]
+stain = noise(260, 3)
+img *= (0.93 + 0.14 * stain)[..., None]
+img[..., 2] *= 0.96
+
 base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 d = ImageDraw.Draw(base, "RGBA")
-INK = (58, 44, 30, 255)
+INK = (44, 30, 20, 255)
 
 # ---------------- coast ink + ripples ----------------
 land_img = Image.fromarray((land * 255).astype(np.uint8))
 edge = ImageChops.difference(land_img.filter(ImageFilter.MaxFilter(5)), land_img.filter(ImageFilter.MinFilter(3)))
 ink = Image.new("RGBA", (W, H), INK)
 base.paste(ink, (0, 0), edge.point(lambda v: 230 if v > 0 else 0))
-for r, a in ((6, 110), (14, 70), (24, 40)):
+for r, a, wd in ((13, 215, 3), (24, 120, 3), (38, 60, 3)):
     grown = land_img.filter(ImageFilter.MaxFilter(2 * r + 1))
-    ring = ImageChops.difference(grown.filter(ImageFilter.MaxFilter(3)), grown)
-    base.paste(Image.new("RGBA", (W, H), (60, 70, 90, 255)), (0, 0), ring.point(lambda v, a=a: a if v > 0 else 0))
+    ring = ImageChops.difference(grown.filter(ImageFilter.MaxFilter(wd)), grown)
+    base.paste(Image.new("RGBA", (W, H), (52, 34, 20, 255)), (0, 0), ring.point(lambda v, a=a: a if v > 0 else 0))
+# small hatching strokes between the two coast lines
+g1 = land_img.filter(ImageFilter.MaxFilter(27))
+ring1 = np.asarray(ImageChops.difference(g1.filter(ImageFilter.MaxFilter(3)), g1)) > 0
+ys, xs = np.nonzero(ring1[::9, ::9])
+hd = ImageDraw.Draw(base, "RGBA")
+for yy_, xx_ in zip(ys, xs):
+    x_, y_ = xx_ * 9, yy_ * 9
+    if rng.random() < 0.5:
+        hd.line([(x_ - 4, y_ - 4), (x_ + 4, y_ + 6)], fill=(52, 34, 20, 150), width=2)
 d = ImageDraw.Draw(base, "RGBA")
 
 # ---------------- rivers ----------------
@@ -153,7 +171,7 @@ def river(pts, w0, w1):
     n = len(fine_pts)
     for i in range(n - 1):
         w = w0 + (w1 - w0) * i / n
-        d.line([fine_pts[i], fine_pts[i + 1]], fill=(70, 96, 130, 230), width=int(w))
+        d.line([fine_pts[i], fine_pts[i + 1]], fill=(58, 62, 74, 230), width=int(w))
 
 river([(600, 95), (592, 160), (598, 230), (588, 300), (594, 360), (588, 420), (600, 480), (606, 540), (604, 575), (590, 600)], 4, 11)  # Anduin
 river([(470, 250), (440, 300), (420, 360), (395, 420), (378, 452)], 3, 6)                                                       # Gwathló
@@ -243,14 +261,14 @@ X, Y = P(178, 428)
 d.polygon([(X - 14, Y + 8), (X, Y - 18), (X + 14, Y + 8)], fill=(196, 178, 148, 255), outline=INK)
 
 # ---------------- labels ----------------
-def label(text, x, y, size, col=(70, 52, 34), italic=False, spacing=0.0, angle=0):
-    f = ImageFont.truetype(FONT, size * S // 3, index=1 if italic else 0)
+def label(text, x, y, size, col=(40, 26, 16), italic=False, spacing=0.0, angle=0):
+    f = ImageFont.truetype(FONT, size * S // 3, index=2 if italic else 4)
     if spacing:
         text = (" " * int(spacing)).join(text)
     tw = d.textlength(text, font=f)
     layer = Image.new("RGBA", (int(tw) + 40, int(size * S // 3 * 1.6) + 20), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
-    ld.text((20, 10), text, font=f, fill=col + (235,), stroke_width=4, stroke_fill=(238, 226, 196, 150))
+    ld.text((20, 10), text, font=f, fill=col + (245,), stroke_width=1, stroke_fill=col + (245,))
     if angle:
         layer = layer.rotate(angle, expand=True, resample=Image.BICUBIC)
     X, Y = P(x, y)
@@ -262,15 +280,17 @@ for t, x, y, s in [("ERIADOR", 405, 330, 60), ("RHOVANION", 790, 150, 56), ("RH�
     if t == "VALINOR":
         label(t, 30, 340, s, spacing=1, angle=90); continue
     label(t, x, y, s, spacing=1)
-for t, x, y, s, a in [("Belegaer · the Great Sea", 170, 150, 48, 0), ("Sundering Seas", 110, 360, 36, 80), ("Bay of Belfalas", 520, 640, 34, 0),
-                      ("Sea of Rhûn", 935, 205, 30, 0), ("Anduin", 615, 440, 30, -80), ("Misty Mountains", 545, 200, 28, -84),
+for t, x, y, s, a in [("Belegaer · the Great Sea", 170, 150, 60, 0), ("Sundering Seas", 110, 360, 44, 80), ("Bay of Belfalas", 520, 640, 42, 0),
+                      ("Sea of Rhûn", 935, 205, 34, 0), ("Anduin", 615, 440, 30, -80), ("Misty Mountains", 545, 200, 28, -84),
                       ("Ered Luin", 288, 300, 26, 88), ("the Southlands", 640, 540, 30, 0), ("Greenwood the Great", 720, 330, 30, 0),
                       ("Ered Lithui", 765, 445, 24, 0), ("Ephel Dúath", 688, 530, 24, 88)]:
-    label(t, x, y, s, col=(46, 54, 74) if "Sea" in t or "Bay" in t or "Belegaer" in t or "Anduin" in t else (70, 52, 34), italic=True, angle=a)
+    label(t, x, y, s, col=(236, 218, 176) if "Sea" in t or "Bay" in t or "Belegaer" in t else (40, 26, 16), italic=True, angle=a)
 
 # ---------------- compass rose ----------------
 cx, cy = P(70, 640)
-R = 70
+R = 74
+d.ellipse([cx - R * 0.95, cy - R * 0.95, cx + R * 0.95, cy + R * 0.95], outline=INK, width=3)
+d.ellipse([cx - R * 0.88, cy - R * 0.88, cx + R * 0.88, cy + R * 0.88], outline=(44, 30, 20, 160), width=2)
 for i in range(16):
     a = i * math.pi / 8 - math.pi / 2
     r = R if i % 4 == 0 else (R * 0.62 if i % 2 == 0 else R * 0.4)
@@ -278,25 +298,48 @@ for i in range(16):
     tip = (cx + math.cos(a) * r, cy + math.sin(a) * r)
     l = (cx + math.cos(a - w) * 16, cy + math.sin(a - w) * 16)
     rr = (cx + math.cos(a + w) * 16, cy + math.sin(a + w) * 16)
-    d.polygon([l, tip, (cx, cy)], fill=(200, 160, 80, 255), outline=INK)
-    d.polygon([rr, tip, (cx, cy)], fill=(90, 66, 40, 255), outline=INK)
-d.ellipse([cx - R * 0.5, cy - R * 0.5, cx + R * 0.5, cy + R * 0.5], outline=INK, width=3)
-f = ImageFont.truetype(FONT, 36, index=0)
-d.text((cx - 11, cy - R - 46), "N", font=f, fill=INK)
+    d.polygon([l, tip, (cx, cy)], fill=(236, 214, 164, 255), outline=INK)
+    d.polygon([rr, tip, (cx, cy)], fill=(70, 46, 28, 255), outline=INK)
+d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=INK)
+f = ImageFont.truetype(FONT, 40, index=4)
+for ch, a in (("N", -90), ("E", 0), ("S", 90), ("W", 180)):
+    ax = cx + math.cos(math.radians(a)) * (R + 28)
+    ay = cy + math.sin(math.radians(a)) * (R + 28)
+    d.text((ax, ay), ch, font=f, fill=INK, anchor="mm")
 
-# ---------------- vignette + border ----------------
+# ---------------- burnt edges, vignette, stitched border ----------------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 v = ((xx / W - 0.5) ** 2 + (yy / H - 0.5) ** 2) ** 0.5
-vig = np.clip((v - 0.38) * 1.6, 0, 1)
+vig = np.clip((v - 0.30) * 1.5, 0, 1)
+edged = np.minimum(np.minimum(xx, W - xx), np.minimum(yy, H - yy))
+wob = noise(40, 3) * 60
+burn = np.clip(1 - (edged - 6) / (95 + wob), 0, 1) ** 1.6
 arr = np.asarray(base.convert("RGB"), np.float32)
-arr *= (1 - 0.45 * vig)[..., None]
+arr *= (1 - 0.40 * vig)[..., None]
+arr *= (1 - 0.80 * burn)[..., None]
+arr[..., 0] += burn * 18   # warm scorched rim
 base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-d = ImageDraw.Draw(base)
-m = 18
-d.rectangle([m, m, W - m, H - m], outline=(70, 50, 30), width=6)
-d.rectangle([m + 14, m + 14, W - m - 14, H - m - 14], outline=(150, 118, 60), width=3)
-for (x, y) in [(m + 7, m + 7), (W - m - 7, m + 7), (m + 7, H - m - 7), (W - m - 7, H - m - 7)]:
-    d.regular_polygon((x, y, 22), 4, rotation=45, fill=(176, 136, 60), outline=(70, 50, 30))
+d = ImageDraw.Draw(base, "RGBA")
+THREAD = (226, 196, 128, 255)
+SHADOW = (30, 18, 10, 200)
+m = 52
+def stitch_line(p0, p1, dash=26, gap=16):
+    (x0, y0), (x1, y1) = p0, p1
+    L = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    t = 0
+    while t < L:
+        e = min(t + dash, L)
+        a, b = (x0 + ux * t, y0 + uy * t), (x0 + ux * e, y0 + uy * e)
+        d.line([(a[0] + 2, a[1] + 3), (b[0] + 2, b[1] + 3)], fill=SHADOW, width=7)
+        d.line([a, b], fill=THREAD, width=6)
+        # small cross marks where the thread dives into the leather
+        for q in (a, b):
+            d.line([(q[0] - uy * 7, q[1] + ux * 7), (q[0] + uy * 7, q[1] - ux * 7)], fill=(44, 30, 20, 190), width=3)
+        t += dash + gap
+d.rectangle([m - 14, m - 14, W - m + 14, H - m + 14], outline=(40, 26, 16, 230), width=4)
+stitch_line((m, m), (W - m, m)); stitch_line((W - m, m), (W - m, H - m))
+stitch_line((W - m, H - m), (m, H - m)); stitch_line((m, H - m), (m, m))
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 base.save(OUT, quality=82)

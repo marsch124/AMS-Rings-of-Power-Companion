@@ -15,14 +15,16 @@ struct PredictionsView: View {
                     let later = model.lib.predictions.count - asked.count
                     let rated = ready.compactMap { model.guess(for: $0.id)?.rating }
                     List {
+                        Section { ArtBanner(kind: .predictions, title: "What happens next?", subtitle: "Guess now, check when you have watched on") }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                         if !rated.isEmpty { Section { Label("You nailed \(rated.filter { $0 == 2 }.count), came close on \(rated.filter { $0 == 1 }.count), missed \(rated.filter { $0 == 0 }.count).", systemImage: "chart.bar").foregroundStyle(Theme.indigo) } }
                         if !open.isEmpty { Section("Make your guess") { ForEach(open) { PredictionCard(p: $0, now: now) } } }
                         if !ready.isEmpty { Section("Answers ready") { ForEach(ready.reversed()) { PredictionCard(p: $0, now: now) } } }
-                        if open.isEmpty && ready.isEmpty { Section { Text("Nothing to guess yet — watch a little further.").foregroundStyle(Theme.soft) } }
+                        if open.isEmpty && ready.isEmpty { Section { EmptyArt(kind: .predictions, headline: "Nothing to guess yet", text: "Watch a little further and a question appears here.") }.listRowBackground(Color.clear) }
                         if later > 0 { Section { Label("\(later) more moments are waiting further on in the series.", systemImage: "lock").foregroundStyle(Theme.soft).font(.footnote) } }
                     }
                 } else { NeedProgress() }
             }
+            .scrollContentBackground(.hidden).background(Paper())
             .navigationTitle("Predictions").ropDestinations()
         }
     }

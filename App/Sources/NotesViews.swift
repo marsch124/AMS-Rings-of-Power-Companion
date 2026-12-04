@@ -5,8 +5,9 @@ import RopCore
 struct BookmarkCard: View {
     @EnvironmentObject var model: AppModel
     @State private var editing = false
+    @Environment(\.dynamicTypeSize) private var type
     var body: some View {
-        HStack(spacing: 12) {
+        (type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 12))) {
             Image(systemName: "bookmark.fill").font(.title2).foregroundStyle(Theme.rose)
             if let b = model.bookmark, let e = model.lib.episodes.first(where: { $0.id == b.episodeID }) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -17,7 +18,7 @@ struct BookmarkCard: View {
             } else {
                 Text("Mark where you stopped, so you find it on any device.").font(.subheadline).foregroundStyle(Theme.ink)
             }
-            Spacer()
+            if !type.isAccessibilitySize { Spacer() }
             Button { editing = true } label: { Label(model.bookmark == nil ? "Mark" : "Change", systemImage: "pencil") }.buttonStyle(.bordered).tint(Theme.rose).accessibilityIdentifier("bookmarkEdit")
         }
         .sheet(isPresented: $editing) { BookmarkEditor(episodeID: model.bookmark?.episodeID, seconds: model.bookmark?.seconds) }
@@ -126,11 +127,12 @@ struct MyNotesView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section { ArtBanner(kind: .notes, title: "Your margin notes", subtitle: "Comments in story order, kept on every device") }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 Section { BookmarkCard() }
                 Section {
                     Button { adding = true } label: { Label("Add comment", systemImage: "plus") }.buttonStyle(MainButtonStyleRose()).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).accessibilityIdentifier("addCommentMain")
                 }
-                if model.notes.isEmpty { Section { Text("Your comments will appear here, in story order.").foregroundStyle(Theme.soft) } }
+                if model.notes.isEmpty { Section { EmptyArt(kind: .notes, headline: "Write your first note", text: "Add a comment while you watch. It appears here, in story order.") }.listRowBackground(Color.clear) }
                 ForEach(model.allEpisodes.filter { e in !model.notes(for: e.id).isEmpty }) { e in
                     Section {
                         ForEach(model.notes(for: e.id)) { NoteRow(n: $0) }
@@ -139,6 +141,7 @@ struct MyNotesView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden).background(Paper())
             .navigationTitle("My notes").ropDestinations()
             .sheet(isPresented: $adding) {
                 let b = model.bookmark

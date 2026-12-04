@@ -1,0 +1,979 @@
+[
+ {
+  "character": "galadriel",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "forodwaith"
+   },
+   {
+    "episode": "s1e01",
+    "place": "forlindon"
+   },
+   {
+    "episode": "s1e01",
+    "place": "harlond"
+   },
+   {
+    "episode": "s1e01",
+    "place": "valinor"
+   },
+   {
+    "episode": "s1e01",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e02",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e03",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e04",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e04",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e05",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e06",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e06",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e08",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e08",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e01",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e02",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e04",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e06",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e07",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e08",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e08",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e01",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e01",
+    "place": "lossoth-lands"
+   },
+   {
+    "episode": "s3e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e03",
+    "place": "gundabad"
+   },
+   {
+    "episode": "s3e04",
+    "place": "gundabad"
+   },
+   {
+    "episode": "s3e05",
+    "place": "greenwood"
+   },
+   {
+    "episode": "s3e06",
+    "place": "greenwood"
+   },
+   {
+    "episode": "s3e06",
+    "place": "barad-dur"
+   },
+   {
+    "episode": "s3e07",
+    "place": "barad-dur"
+   },
+   {
+    "episode": "s3e08",
+    "place": "mordor"
+   },
+   {
+    "episode": "s3e08",
+    "place": "lothlorien"
+   }
+  ]
+ },
+ {
+  "character": "elrond",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "forlindon"
+   },
+   {
+    "episode": "s1e01",
+    "place": "middle-earth"
+   },
+   {
+    "episode": "s1e02",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e04",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e04",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s1e05",
+    "place": "lindon"
+   },
+   {
+    "episode": "s1e05",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e07",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e08",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e08",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e01",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e02",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e04",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e05",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e07",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e07",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e07",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e08",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e02",
+    "place": "lindon"
+   },
+   {
+    "episode": "s3e04",
+    "place": "lindon"
+   },
+   {
+    "episode": "s3e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e07",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e08",
+    "place": "umbar"
+   },
+   {
+    "episode": "s3e08",
+    "place": "mordor"
+   },
+   {
+    "episode": "s3e08",
+    "place": "lothlorien"
+   }
+  ]
+ },
+ {
+  "character": "halbrand",
+  "steps": [
+   {
+    "episode": "s1e02",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e03",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e04",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e05",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e06",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e08",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e08",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e01",
+    "place": "mordor"
+   },
+   {
+    "episode": "s2e02",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e02",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e08",
+    "place": "armenelos"
+   }
+  ]
+ },
+ {
+  "character": "arondir",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e01",
+    "place": "hordern"
+   },
+   {
+    "episode": "s1e01",
+    "place": "middle-earth"
+   },
+   {
+    "episode": "s1e02",
+    "place": "hordern"
+   },
+   {
+    "episode": "s1e03",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e04",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e04",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e04",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e05",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e06",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e03",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e04",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e07",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e07",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e08",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e01",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e01",
+    "place": "lossoth-lands"
+   },
+   {
+    "episode": "s3e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e03",
+    "place": "gundabad"
+   },
+   {
+    "episode": "s3e04",
+    "place": "gundabad"
+   }
+  ]
+ },
+ {
+  "character": "isildur",
+  "steps": [
+   {
+    "episode": "s1e03",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e04",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e06",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e03",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e03",
+    "place": "pelargir"
+   },
+   {
+    "episode": "s2e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e04",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e05",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e08",
+    "place": "pelargir"
+   },
+   {
+    "episode": "s3e02",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e02",
+    "place": "numenor"
+   }
+  ]
+ },
+ {
+  "character": "elendil",
+  "steps": [
+   {
+    "episode": "s1e03",
+    "place": "sundering-seas"
+   },
+   {
+    "episode": "s1e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e08",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e05",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e06",
+    "place": "numenor"
+   },
+   {
+    "episode": "s2e08",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e02",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e03",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e04",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e07",
+    "place": "armenelos"
+   }
+  ]
+ },
+ {
+  "character": "nori",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e01",
+    "place": "middle-earth"
+   },
+   {
+    "episode": "s1e01",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e02",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e03",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e05",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e07",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s1e08",
+    "place": "harfoot-lands"
+   },
+   {
+    "episode": "s2e01",
+    "place": "rhun"
+   },
+   {
+    "episode": "s2e02",
+    "place": "rhun"
+   },
+   {
+    "episode": "s2e04",
+    "place": "suzat"
+   },
+   {
+    "episode": "s2e06",
+    "place": "bombadils-forest"
+   },
+   {
+    "episode": "s2e08",
+    "place": "suzat"
+   }
+  ]
+ },
+ {
+  "character": "durin-iv",
+  "steps": [
+   {
+    "episode": "s1e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e04",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e04",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s1e05",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s1e07",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e02",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e03",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e03",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e05",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e05",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e07",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e08",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s2e08",
+    "place": "eregion"
+   },
+   {
+    "episode": "s3e01",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e04",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e06",
+    "place": "khazad-dum"
+   },
+   {
+    "episode": "s3e07",
+    "place": "khazad-dum"
+   }
+  ]
+ },
+ {
+  "character": "celebrimbor",
+  "steps": [
+   {
+    "episode": "s1e02",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e04",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s1e08",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e08",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e02",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e03",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e05",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e06",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e07",
+    "place": "ost-in-edhil"
+   },
+   {
+    "episode": "s2e08",
+    "place": "ost-in-edhil"
+   }
+  ]
+ },
+ {
+  "character": "bronwyn",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e01",
+    "place": "hordern"
+   },
+   {
+    "episode": "s1e01",
+    "place": "middle-earth"
+   },
+   {
+    "episode": "s1e02",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e04",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e05",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   }
+  ]
+ },
+ {
+  "character": "miriel",
+  "steps": [
+   {
+    "episode": "s1e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e04",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e04",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e05",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s1e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s1e08",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e03",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s2e06",
+    "place": "numenor"
+   },
+   {
+    "episode": "s2e08",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e06",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e07",
+    "place": "armenelos"
+   }
+  ]
+ },
+ {
+  "character": "theo",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e02",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e04",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e05",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e06",
+    "place": "tirharad"
+   },
+   {
+    "episode": "s1e06",
+    "place": "ostirith"
+   },
+   {
+    "episode": "s1e07",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e03",
+    "place": "southlands"
+   },
+   {
+    "episode": "s2e04",
+    "place": "southlands"
+   },
+   {
+    "episode": "s3e01",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e01",
+    "place": "pelargir"
+   },
+   {
+    "episode": "s3e02",
+    "place": "barad-dur"
+   },
+   {
+    "episode": "s3e04",
+    "place": "gundabad"
+   },
+   {
+    "episode": "s3e05",
+    "place": "barad-dur"
+   },
+   {
+    "episode": "s3e06",
+    "place": "greenwood"
+   },
+   {
+    "episode": "s3e07",
+    "place": "barad-dur"
+   },
+   {
+    "episode": "s3e08",
+    "place": "barad-dur"
+   }
+  ]
+ },
+ {
+  "character": "gil-galad",
+  "steps": [
+   {
+    "episode": "s1e01",
+    "place": "forlindon"
+   },
+   {
+    "episode": "s1e01",
+    "place": "harlond"
+   },
+   {
+    "episode": "s1e01",
+    "place": "middle-earth"
+   },
+   {
+    "episode": "s1e02",
+    "place": "eregion"
+   },
+   {
+    "episode": "s1e05",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e01",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e02",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e05",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e07",
+    "place": "eregion"
+   },
+   {
+    "episode": "s2e07",
+    "place": "lindon"
+   },
+   {
+    "episode": "s2e08",
+    "place": "rivendell"
+   },
+   {
+    "episode": "s3e02",
+    "place": "lindon"
+   },
+   {
+    "episode": "s3e04",
+    "place": "lindon"
+   },
+   {
+    "episode": "s3e05",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "numenor"
+   },
+   {
+    "episode": "s3e06",
+    "place": "armenelos"
+   },
+   {
+    "episode": "s3e08",
+    "place": "umbar"
+   },
+   {
+    "episode": "s3e08",
+    "place": "mordor"
+   },
+   {
+    "episode": "s3e08",
+    "place": "lothlorien"
+   }
+  ]
+ }
+]

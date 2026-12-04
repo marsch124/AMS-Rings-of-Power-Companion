@@ -10,9 +10,23 @@ struct MapScreen: View {
     @State private var offset: CGSize = .zero
     @State private var dragBase: CGSize = .zero
     @State private var kinds: Set<String> = []
+    @State private var fog = true
+    @State private var pendingEpisode: String?
+    @State private var journeyChar: String?
+    @State private var routeDraw: CGFloat = 1
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    static let officialMapPage = URL(string: "https://the-rings-of-power.fandom.com/wiki/File:Amazon_Prime_Middle-earth.png")!
 
     var allKinds: [String] { Array(Set(model.places.map(\.kind))).sorted() }
-    var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) } }
+    /// With the fog on, places he has not reached yet stay dark: no pin, no name.
+    var fogOn: Bool { fog && model.nowIndex != nil }
+    var reached: Set<String> { Set(model.metPlaces.map(\.id)) }
+    var visible: [Place] { model.places.filter { $0.id != "middle-earth" && (kinds.isEmpty || kinds.contains($0.kind)) && (!fogOn || reached.contains($0.id)) } }
+    var journeyChars: [Character] { model.lib.journeys.compactMap { j in model.character(j.character) }.sorted { $0.name < $1.name } }
+    func routeStops() -> [Place] {
+        guard let c = journeyChar else { return [] }
+        return model.lib.journey(of: c, upTo: model.nowIndex ?? model.limit).compactMap { model.place($0.place) }
+    }
 
     var body: some View {
         NavigationStack {
@@ -30,6 +44,22 @@ struct MapScreen: View {
     var tray: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
+                if model.nowIndex != nil {
+                    Button { withAnimation(.easeInOut(duration: 0.4)) { fog.toggle() } } label: { Chip(text: "Fog of the unseen", symbol: fog ? "cloud.fog.fill" : "cloud.fog", tint: fog ? Theme.indigo : Theme.soft) }
+                        .buttonStyle(.plain).accessibilityIdentifier("fogToggle").accessibilityValue(fog ? "On" : "Off")
+                }
+                if !journeyChars.isEmpty {
+                    Menu {
+                        Button("No route") { journeyChar = nil }
+                        ForEach(journeyChars) { c in Button(c.name) { followRoute(c.id) } }
+                    } label: { Chip(text: journeyChar.flatMap { model.character($0)?.name }.map { "Route: \($0)" } ?? "Journey", symbol: "point.topleft.down.to.point.bottomright.curvepath", tint: journeyChar == nil ? Theme.soft : Theme.gold) }
+                        .accessibilityIdentifier("journeyMenu")
+                }
+                Menu {
+                    ForEach(model.episodes.enumerated().filter { !fogOn || $0.offset <= (model.nowIndex ?? 0) }.map(\.element)) { e in Button("S\(e.season) · E\(e.number) · \(e.title)") { pendingEpisode = e.id } }
+                } label: { Chip(text: "Fly to episode", symbol: "paperplane", tint: Theme.forest) }.accessibilityIdentifier("flyMenu")
+                Link(destination: MapScreen.officialMapPage) { Chip(text: "Official map", symbol: "arrow.up.right.square", tint: Theme.blue) }
+                    .accessibilityIdentifier("officialMap")
                 ForEach(allKinds, id: \.self) { k in
                     Button { if kinds.contains(k) { kinds.remove(k) } else { kinds.insert(k) } } label: {
                         Chip(text: k, symbol: Theme.symbol(forKind: k), tint: Theme.tint(forKind: k)).overlay(Capsule().stroke(kinds.contains(k) ? Theme.tint(forKind: k) : .clear, lineWidth: 1.5))
@@ -40,8 +70,9 @@ struct MapScreen: View {
     }
 
     @State private var view = CGSize(width: 1, height: 1)
-    func clamp(_ o: CGSize, _ w: CGFloat, _ h: CGFloat) -> CGSize {
-        let mx = max(0, (w * zoom - view.width) / 2), my = max(0, (h * zoom - view.height) / 2)
+    func clamp(_ o: CGSize, _ w: CGFloat, _ h: CGFloat, zoom z: CGFloat? = nil) -> CGSize {
+        let zz = z ?? zoom
+        let mx = max(0, (w * zz - view.width) / 2), my = max(0, (h * zz - view.height) / 2)
         return CGSize(width: min(mx, max(-mx, o.width)), height: min(my, max(-my, o.height)))
     }
 
@@ -54,6 +85,26 @@ struct MapScreen: View {
         }.listStyle(.plain).scrollContentBackground(.hidden)
     }
 
+    /// The fly-through: the map sweeps to a place, like the show's map transitions.
+    func fly(to p: Place, _ w: CGFloat, _ h: CGFloat) {
+        if fogOn && !reached.contains(p.id) { return }
+        selected = p.id
+        let z: CGFloat = 2.6
+        let px = (p.x / 1000 - 0.5) * w, py = (p.y / 700 - 0.5) * h
+        let anim: Animation = reduceMotion ? .snappy : .easeInOut(duration: 1.1)
+        withAnimation(anim) { zoom = z; base = z; offset = clamp(CGSize(width: -px * z, height: -py * z), w, h, zoom: z); dragBase = offset }
+    }
+    func followRoute(_ id: String) {
+        journeyChar = id
+        routeDraw = reduceMotion ? 1 : 0
+        if !reduceMotion { DispatchQueue.main.async { withAnimation(.easeInOut(duration: 2.2)) { routeDraw = 1 } } }
+    }
+    func flyToEpisode(_ id: String, _ w: CGFloat, _ h: CGFloat) {
+        guard let e = model.episode(id) else { return }
+        let pid = Pics.episodePlace(e)
+        if let p = model.place(pid) ?? e.places.compactMap({ model.place($0) }).first(where: { $0.id != "middle-earth" }) { fly(to: p, w, h) }
+    }
+
     func zoomBy(_ f: CGFloat, _ w: CGFloat, _ h: CGFloat) { withAnimation(.snappy) { zoom = min(5, max(1, zoom * f)); base = zoom; offset = clamp(offset, w, h); dragBase = offset } }
 
     var mapView: some View {
@@ -64,6 +115,8 @@ struct MapScreen: View {
                 ZStack {
                     MapArt().frame(width: w, height: h)
                         .onTapGesture(count: 2) { if zoom > 1.01 { withAnimation(.snappy) { zoom = 1; base = 1; offset = .zero; dragBase = .zero } } else { zoomBy(2.2, w, h) } }
+                    if fogOn { FogLayer(places: model.metPlaces.filter { $0.id != "middle-earth" }, w: w, h: h).allowsHitTesting(false).transition(.opacity) }
+                    if journeyChar != nil { RouteLayer(stops: routeStops(), w: w, h: h, zoom: zoom, draw: routeDraw).allowsHitTesting(false) }
                     ForEach(visible.filter { selected == $0.id || zoom >= 1.6 || !kinds.isEmpty || !["Region", "Realm"].contains($0.kind) }) { p in
                         let big = selected == p.id
                         VStack(spacing: 1) {
@@ -80,7 +133,7 @@ struct MapScreen: View {
                         .frame(minWidth: zoom >= 2 ? 44 : 30, minHeight: zoom >= 2 ? 44 : 30)
                         .scaleEffect(1 / zoom).contentShape(Rectangle())
                         .position(x: p.x / 1000 * w, y: p.y / 700 * h)
-                        .onTapGesture { selected = p.id }
+                        .onTapGesture { fly(to: p, w, h) }
                         .accessibilityElement(children: .ignore).accessibilityLabel("\(p.name), \(p.kind)").accessibilityAddTraits(.isButton)
                         .accessibilityIdentifier("pin-\(p.id)")
                     }
@@ -93,6 +146,7 @@ struct MapScreen: View {
                 .frame(width: geo.size.width, height: geo.size.height, alignment: .center).clipped()
                 .onAppear { view = geo.size }.onChange(of: geo.size) { _, n in view = n; offset = clamp(offset, w, h); dragBase = offset }
                 .sensoryFeedback(.impact(weight: .medium), trigger: selected)
+                .onChange(of: pendingEpisode) { _, id in if let id { flyToEpisode(id, w, h); pendingEpisode = nil } }
                 .accessibilityZoomAction { action in zoomBy(action.direction == .zoomIn ? 1.5 : 1 / 1.5, w, h) }
                 VStack(spacing: 8) {
                     zoomButton("plus", "Zoom in") { zoomBy(1.5, w, h) }
@@ -105,7 +159,7 @@ struct MapScreen: View {
                             HStack { Text(p.name).font(.headline); Chip(text: p.kind, symbol: Theme.symbol(forKind: p.kind), tint: Theme.tint(forKind: p.kind)); Spacer(); Image(systemName: "chevron.right") }
                             Text(p.who).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(2)
                             let evs = model.events(at: p.id)
-                            if !evs.isEmpty { Label("\(evs.count) scenes here — open for what happened, who and what it led to", systemImage: "list.bullet.rectangle").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold) }
+                            if !evs.isEmpty { Label("\(evs.count) \(evs.count == 1 ? "scene" : "scenes") here — open for what happened, who and what it led to", systemImage: "list.bullet.rectangle").font(.footnote.weight(.semibold)).foregroundStyle(Theme.gold) }
                         }.padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)).padding(8)
                     }.buttonStyle(.plain).foregroundStyle(Theme.ink)
                 }
@@ -120,15 +174,64 @@ struct MapScreen: View {
     }
 }
 
-/// A thin double rule around the painted map (the compass rose is part of the painting).
+/// The leather edge of the map: a dark band, a stitched thread and a gold rule (original drawing).
 struct MapFrame: View {
     var scale: CGFloat = 1
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            Rectangle().strokeBorder(Color(light: 0x5A4128, dark: 0x5A4128), lineWidth: 3 / scale)
-            Rectangle().strokeBorder(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: 1 / scale).padding(5 / scale)
-            EmptyView()
+        ZStack {
+            Rectangle().strokeBorder(Color(light: 0x3A2412, dark: 0x3A2412), lineWidth: 9 / scale)
+            Rectangle().strokeBorder(Color(light: 0xE3C27A, dark: 0xE3C27A), style: StrokeStyle(lineWidth: 1.6 / scale, dash: [5 / scale, 4 / scale])).padding(11 / scale)
+            Rectangle().strokeBorder(Color(light: 0xD9B25C, dark: 0xD9B25C), lineWidth: 1 / scale).padding(6.5 / scale)
         }
+    }
+}
+
+/// Fog over the places he has not reached: dark ink with soft holes around the places he has.
+struct FogLayer: View {
+    let places: [Place]
+    let w: CGFloat, h: CGFloat
+    var body: some View {
+        Canvas { ctx, size in
+            ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(light: 0x1A1510, dark: 0x0B0907).opacity(0.84)))
+            ctx.blendMode = .destinationOut
+            for p in places {
+                let big = ["Region", "Realm"].contains(p.kind)
+                let r = (big ? 150.0 : 85.0) / 1000 * Double(size.width)
+                let c = CGPoint(x: p.x / 1000 * size.width, y: p.y / 700 * size.height)
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)),
+                         with: .radialGradient(Gradient(colors: [.black, .black, .black.opacity(0)]), center: c, startRadius: 0, endRadius: r))
+            }
+        }
+        .frame(width: w, height: h).compositingGroup()
+        .accessibilityHidden(true)
+    }
+}
+
+/// A character's route as a gold dotted line, with a ring on where he is now.
+struct RouteLayer: View, Animatable {
+    let stops: [Place]
+    let w: CGFloat, h: CGFloat, zoom: CGFloat
+    var draw: CGFloat
+    var animatableData: CGFloat { get { draw } set { draw = newValue } }
+    var body: some View {
+        Canvas { ctx, size in
+            let pts = stops.map { CGPoint(x: $0.x / 1000 * size.width, y: $0.y / 700 * size.height) }
+            guard pts.count > 1 else { return }
+            var path = Path(); path.move(to: pts[0])
+            for i in 1..<pts.count {
+                let a = pts[i - 1], b = pts[i], m = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+                let dx = b.x - a.x, dy = b.y - a.y, len = max(1, (dx * dx + dy * dy).squareRoot())
+                path.addQuadCurve(to: b, control: CGPoint(x: m.x - dy / len * len * 0.12, y: m.y + dx / len * len * 0.12))
+            }
+            let line = path.trimmedPath(from: 0, to: draw)
+            ctx.stroke(line, with: .color(.black.opacity(0.35)), style: StrokeStyle(lineWidth: 5 / zoom, lineCap: .round, dash: [0.1, 9 / zoom]))
+            ctx.stroke(line, with: .color(Color(light: 0xE8B923, dark: 0xF0C63C)), style: StrokeStyle(lineWidth: 3.4 / zoom, lineCap: .round, dash: [0.1, 9 / zoom]))
+            if draw >= 1, let last = pts.last { let r = 9 / zoom
+                ctx.stroke(Path(ellipseIn: CGRect(x: last.x - r, y: last.y - r, width: r * 2, height: r * 2)), with: .color(Color(light: 0xE8B923, dark: 0xF0C63C)), lineWidth: 2.2 / zoom)
+                let r0 = pts[0]; ctx.fill(Path(ellipseIn: CGRect(x: r0.x - 4 / zoom, y: r0.y - 4 / zoom, width: 8 / zoom, height: 8 / zoom)), with: .color(Color(light: 0x2B2014, dark: 0x2B2014)))
+            }
+        }
+        .frame(width: w, height: h).accessibilityHidden(true)
     }
 }
 

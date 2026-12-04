@@ -22,6 +22,25 @@ final class CoreTests: XCTestCase {
     }
 }
 
+final class V07Tests: XCTestCase {
+    var dir: URL { URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data") }
+    func testJourneysAreRealAndCutAtTheStop() {
+        let lib = Library.load(directory: dir)
+        XCTAssertGreaterThan(lib.journeys.count, 5)
+        XCTAssertEqual(lib.missingIDs(), [])
+        let all = lib.journey(of: "galadriel", upTo: nil), cut = lib.journey(of: "galadriel", upTo: 1)
+        XCTAssertLessThan(cut.count, all.count)
+        XCTAssertTrue(cut.allSatisfy { s in (lib.episodes.firstIndex { $0.id == s.episode } ?? 99) <= 1 })
+    }
+    func testNextToWatchRule() {
+        let lib = Library.load(directory: dir), eps = lib.episodes
+        XCTAssertEqual(NextToWatch.pick(episodes: eps, bookmark: nil) { _ in true }?.episodeID, eps[0].id)
+        XCTAssertEqual(NextToWatch.pick(episodes: eps, bookmark: Bookmark(episodeID: eps[2].id, seconds: 600, device: "x")) { _ in true }, NextToWatch(episodeID: eps[2].id, seconds: 600, started: true))
+        XCTAssertEqual(NextToWatch.pick(episodes: eps, bookmark: Bookmark(episodeID: eps[2].id, seconds: 0, device: "x")) { _ in true }?.episodeID, eps[3].id)
+        XCTAssertEqual(NextToWatch.pick(episodes: eps, bookmark: Bookmark(episodeID: eps[2].id, seconds: 0, device: "x")) { _ in false }?.episodeID, eps[2].id)
+    }
+}
+
 final class NotesTests: XCTestCase {
     func testClockParsesAndNotesAndBookmarkRoundTrip() {
         XCTAssertEqual(Clock.parse("24:10"), 1450); XCTAssertEqual(Clock.parse("24"), 1440); XCTAssertEqual(Clock.parse("1:02:03"), 3723); XCTAssertNil(Clock.parse("ab"))

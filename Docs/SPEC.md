@@ -1,4 +1,4 @@
-# AMS Rings of Power Companion — specification (0.6)
+# AMS Rings of Power Companion — specification (0.7)
 
 Unofficial fan companion for *The Lord of the Rings: The Rings of Power* (seasons 1–3). iPad mini first (sidebar + large detail), also iPhone and split view next to a video. One iOS target, SwiftUI, iOS 17+. Public repository: nothing private in it.
 
@@ -58,6 +58,17 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Keyboard and pointer: ⌘F = Search, ⌘1…⌘9 = the nine areas in sidebar order (My notes has none); `hoverEffect(.highlight)` on cards. Chips have a 6-pt larger hit area. Reading width capped at 720 pt.
 - Text: hero credit is a `caption2` white text on a dark capsule; episode number and map names use text styles; season numeral and hero heights scale (`ScaledMetric`).
 - Data checks (4 Dec): season 3 predictions and families checked against Wikipedia and the fan wiki; 4 new series pictures (gundabale, blue-mountains, greenwood, mount-doom). Pictures for 27 characters/places remain drawn badges/paintings because the wiki has no usable page or picture (or it spoils a twist).
+
+## 0.7 trees, banners, Next to watch, leather map
+- Families: `FamilyTree` (V07Views.swift) = one row per generation (gold roman numeral), `anchorPreference` collects each person's frame, and a curved line is drawn for every link between two visible people (links deduped by unordered pair; a person hidden by the spoiler setting drops its lines). Kin words (father, brother, cousin, married…) = solid line, others (friend of…) = dashed; the link text sits on the line (same row: an arc under the names, deeper for wider spans). Rows scroll sideways when wide. "All connections as a list" keeps the old list. `Crest` = `ShieldShape` in the colour/symbol of the house's most common people (`Family.mainPeople`).
+- Banners: `ArtBanner` (120 pt, serif title + gold subtitle) with `ArtCanvas` art: quiz = crop of map.jpg (scale 2.6 around Lindon/Eriador), notes = scroll + quill, predictions = night sky, moon, rune ring. All drawn in code, no images from the series. `EmptyArt` shows the same art as an empty state in My notes and Predictions. `RuneBadge` = round gold-rimmed serif letter A–D before each quiz answer.
+- Next to watch: `NextToWatch.pick` (Core, tested): stop mark with time > 0 → that episode "Continue at m:ss"; mark at 0:00 → next episode if visible, else the same; no mark → episode 1. First card on Episodes (`NextToWatchCard`, id `nextToWatch`).
+- Map look: tools/make_map.py repainted as aged leather (parchment land on dark leather, burnt edges, stitched border, inked coasts with hatching, engraved lettering, compass); same 1000×700 coordinates. `MapFrame` adds the leather band, stitched thread and gold rule over it.
+- Map fly: tap a pin or choose Fly to episode → `fly(to:)` animates zoom 2.6 and offset so the place is centred (0.4 s snap with Reduce Motion, else 1.1 s ease). Episode → `Pics.episodePlace`.
+- Fog of the unseen (`FogLayer`, Canvas, destinationOut): dark layer with soft holes (85 units, 150 for Region/Realm) around reached places (`metPlaces`); unreached pins are hidden. Only when a progress point exists (`nowIndex`); toggle chip `fogToggle`, on by default.
+- Journey: `Data/journeys.json` (13 characters; steps = episode + place taken ONLY from the scene files, never invented). `Library.journey(of:upTo:)` cuts at the episode he is at. `RouteLayer` draws a gold dotted line (quad curves), animated trim 2.2 s, a ring on the last stop. Menu chip `journeyMenu`. Data test: ids exist and the cut works.
+- Official map: not an overlay. The only full map on the fan wiki (File:Amazon_Prime_Middle-earth.png) sits behind a Cloudflare check that refuses non-browser downloads, so a link-only layer cannot be fetched by the app and pins cannot be aligned. The chip `officialMap` opens the file page in the browser.
+- Tests: V07Tests (journeys valid and cut at the stop; NextToWatch rule). Not tried: real iPad/Mac, two-device iCloud sync.
 
 ## Colours (one meaning each)
 Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
