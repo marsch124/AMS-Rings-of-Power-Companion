@@ -9,7 +9,12 @@ struct QuizHome: View {
     @State private var questions: [Question] = []
     @State private var playing = false
 
-    var limit: Int? { scope.flatMap { model.index(of: $0) } ?? model.nowIndex }
+    var limit: Int? {
+        let i = scope.flatMap { model.index(of: $0) } ?? model.nowIndex
+        guard let i else { return nil }
+        if let cap = model.limit { return min(i, cap) }
+        return i
+    }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -19,7 +24,7 @@ struct QuizHome: View {
                         Text("Questions from the episodes up to").font(.headline).foregroundStyle(Theme.amber)
                         Picker("Up to", selection: Binding(get: { scope ?? model.nowIndex.map { model.lib.episodes[$0].id } }, set: { scope = $0 })) {
                             Text("Choose…").tag(String?.none)
-                            ForEach(model.allEpisodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
+                            ForEach(model.episodes) { e in Text("S\(e.season) · E\(e.number) · \(e.title)").tag(String?.some(e.id)) }
                         }.pickerStyle(.menu).accessibilityIdentifier("quizScope")
                         if scope == nil && model.nowIndex != nil { Text("Following your “I stopped at” mark.").font(.footnote).foregroundStyle(Theme.soft) }
                     }

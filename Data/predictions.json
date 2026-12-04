@@ -29,9 +29,9 @@
   "question": "Is Halbrand exactly who he says he is?",
   "hints": [
    "Galadriel is searching for Sauron, who can take any shape.",
-   "Who is the one person who has been with her the whole way?"
+   "Think about who has been close to her since the sea."
   ],
-  "answer": "Galadriel finds records in Eregion showing Halbrand is not who he claims. She confronts him, and he reveals that he is Sauron. He refuses to join her and flees to Mordor.",
+  "answer": "Galadriel learns that Halbrand is Sauron. He reveals himself, offers to rule beside her, and when she refuses he leaves for Mordor.",
   "answerEpisode": "s1e08",
   "who": [
    "halbrand",
@@ -183,7 +183,7 @@
   "hints": [
    "His horse might still be out there."
   ],
-  "answer": "Isildur survives. His horse Berek finds him alive among giant spiders, and they escape. Soon after he meets Estrid, a young woman who bears Adar's brand.",
+  "answer": "Isildur survives. His horse Berek finds him alive, and soon after he meets Estrid, a young woman who bears Adar's brand.",
   "answerEpisode": "s2e03",
   "who": [
    "isildur",
@@ -233,7 +233,7 @@
   "askAt": "s2e02",
   "revealAfter": "s2e08",
   "title": "Can Celebrimbor's death be stopped?",
-  "setup": "Galadriel has foreseen Celebrimbor's death and travels toward Eregion. Sauron, posing as Annatar, is already close to the smith. Time is short.",
+  "setup": "Galadriel has foreseen Celebrimbor's death and travels toward Eregion. Time is short.",
   "question": "Who will end Celebrimbor's life?",
   "hints": [
    "Think about who is closest to him in the forge."
@@ -290,7 +290,7 @@
   "setup": "Kemen, the son of Ar-Pharazon, has cracked down on the Faithful and killed Valandil. Elendil was blamed for the riot and arrested. Pharazon rules in Numenor.",
   "question": "How does Elendil leave Numenor alive?",
   "hints": [
-   "Miriel has not forgotten her friends."
+   "Not everyone in the court has turned against the Faithful."
   ],
   "answer": "Elendil refuses to swear loyalty and is sentenced to the Sea Worm, but Miriel takes his place and is spared. Later Pharazon learns from the palantir that Halbrand is Sauron. Elendil escapes west with Narsil.",
   "answerEpisode": "s2e08",
@@ -386,7 +386,7 @@
   "setup": "Five years into the war Galadriel is haunted by Sauron and grieves for Celeborn. Sauron has conquered much of the west. Galadriel believes she has lost him.",
   "question": "Is Celeborn really gone?",
   "hints": [
-   "Gundabad is a dark place to hide a prisoner."
+   "Sauron keeps his prisoners far from help."
   ],
   "answer": "Maitalle is dead, but Celeborn is found alive in a nearby cell. Galadriel and Celeborn escape on the Great Eagle Landroval.",
   "answerEpisode": "s3e04",
@@ -441,7 +441,7 @@
   "setup": "Durin IV hides the Dwarven rings in Khazad-dum. A Dwarf named Thrain has secretly agreed to help the Nazgnagol get them. Thrain wants more than the rings.",
   "question": "Will Durin IV stay king?",
   "hints": [
-   "A trial by combat can end a reign."
+   "Dwarves settle some disputes in a very old-fashioned way."
   ],
   "answer": "Disa reveals that a ring drove Durin III mad, doubting Durin IV's claim. Thrain challenges him and Durin IV is forced into a trial by combat, which he loses. Thrain is named king.",
   "answerEpisode": "s3e04",
@@ -460,7 +460,7 @@
   "setup": "Miriel lost her sight in the eruption in the Southlands. Gil-galad wants Numenor's help in the war and sends Elrond to ask. Her people still look to her.",
   "question": "Can the Elves heal her sight?",
   "hints": [
-   "Gil-galad wears a ring that restores."
+   "Who among the Elves is known for healing?"
   ],
   "answer": "Gil-galad restores Miriel's sight with his ring. Pharazon then proposes marriage to unite the factions against Sauron.",
   "answerEpisode": "s3e06",
@@ -497,7 +497,7 @@
   "setup": "Theo regrets his service to Sauron and asks Galadriel to help him destroy his ring. Sauron is the maker of the rings, and Barad-dur is his fortress.",
   "question": "Does the ring really disappear?",
   "hints": [
-   "Rings made by Sauron are hard to undo."
+   "Sauron's work is hard to undo."
   ],
   "answer": "Galadriel and Theo try to destroy the ring at Barad-dur. They leave believing it is destroyed, but it is not.",
   "answerEpisode": "s3e07",
@@ -531,10 +531,10 @@
   "askAt": "s3e01",
   "revealAfter": "s3e07",
   "title": "How will Sauron forge the master ring?",
-  "setup": "Sauron has conquered much of western Middle-earth but cannot make a master ring. He lacks knowledge of how the Elven rings were made, so he corrupts rings for Men and creates the Nazgnagol.",
+  "setup": "Sauron has conquered much of western Middle-earth but cannot make a master ring. He lacks knowledge of how the Elven rings were made, so he corrupts rings for Men.",
   "question": "How will Sauron finally craft the ring?",
   "hints": [
-   "Think of the fire under Mordor."
+   "Sauron needs a great source of heat and power."
   ],
   "answer": "Learning from the Balrog how to harness the volcano, Sauron forges the One Ring at Mount Doom and infuses it with his own spirit. The Elven ring-bearers feel this and remove their rings.",
   "answerEpisode": "s3e07",

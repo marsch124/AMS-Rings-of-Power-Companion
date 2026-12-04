@@ -31,7 +31,7 @@ struct FamilyDetail: View {
                 ForEach(Array(family.gens.enumerated()), id: \.offset) { i, g in
                     let people = g.compactMap { model.character($0) }
                     if !people.isEmpty {
-                        if i > 0 { Image(systemName: "arrow.down").foregroundStyle(Theme.soft).frame(maxWidth: .infinity) }
+                        if i > 0 { Divider() }
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 10)], spacing: 10) {
                             ForEach(people) { c in NavigationLink(value: Route.character(c.id)) { CharacterTile(c: c) }.buttonStyle(.plain) }
                         }

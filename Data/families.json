@@ -360,8 +360,7 @@
    [
     "vrath",
     "glug",
-    "damrod",
-    "waldreg"
+    "damrod"
    ]
   ],
   "links": [
@@ -377,11 +376,6 @@
    },
    {
     "from": "damrod",
-    "to": "adar",
-    "how": "servant of"
-   },
-   {
-    "from": "waldreg",
     "to": "adar",
     "how": "servant of"
    }
