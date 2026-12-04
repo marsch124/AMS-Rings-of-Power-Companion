@@ -100,6 +100,29 @@ public struct SpoilerSetting: Codable, Hashable, Sendable {
     }
 }
 
+/// His own guess for a prediction, and how he scored it once the answer was shown (0 missed, 1 close, 2 nailed it).
+public struct Guess: Codable, Hashable, Sendable {
+    public var id: String, text: String, rating: Int?, updated: Date
+    public init(id: String, text: String, rating: Int? = nil, updated: Date = Date()) { self.id = id; self.text = text; self.rating = rating; self.updated = updated }
+}
+
+public extension SpoilerSetting {
+    /// Where he is in the series, whether or not hiding is on: the chosen episode, else the "I stopped at" mark. nil = not told yet.
+    func current(episodes: [Episode], bookmark: Bookmark?) -> Int? {
+        guard let id = upTo ?? bookmark?.episodeID else { return nil }
+        return episodes.firstIndex(where: { $0.id == id })
+    }
+}
+
+public extension NoteStore {
+    static let guessPrefix = "guess."
+    func guesses() -> [Guess] {
+        backing.allKeys().filter { $0.hasPrefix(Self.guessPrefix) }.compactMap { k in backing.data(forKey: k).flatMap { try? JSONDecoder.iso.decode(Guess.self, from: $0) } }
+    }
+    func save(_ g: Guess) { var g = g; g.updated = Date(); if let d = try? JSONEncoder.iso.encode(g) { backing.set(d, forKey: Self.guessPrefix + g.id) } }
+    func remove(_ g: Guess) { backing.set(nil, forKey: Self.guessPrefix + g.id) }
+}
+
 public extension NoteStore {
     static let progressKey = "progress"
     func progress() -> SpoilerSetting { backing.data(forKey: Self.progressKey).flatMap { try? JSONDecoder.iso.decode(SpoilerSetting.self, from: $0) } ?? SpoilerSetting() }

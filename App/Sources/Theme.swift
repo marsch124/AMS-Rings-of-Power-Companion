@@ -16,6 +16,8 @@ enum Theme {
     static let violet = Color(light: 0x7459A3, dark: 0xB9A2E0)    // Who's who
     static let forest = Color(light: 0x4C7C55, dark: 0x93C79B)    // Map
     static let blue = Color(light: 0x3E6EA8, dark: 0x8DB6E8)      // Search
+    static let amber = Color(light: 0xC2571A, dark: 0xF0A06A)     // Quiz
+    static let indigo = Color(light: 0x4F5BB3, dark: 0xA3ABEB)    // Predictions
     static let rose = Color(light: 0xA2466F, dark: 0xE59AB9)      // My notes
     static let rust = Color(light: 0xA8523A, dark: 0xE09479)      // spoiler reveal
     static let paper = Color(light: 0xFAF6EC, dark: 0x1B1A22)

@@ -3,23 +3,25 @@ import RopCore
 
 struct SearchView: View {
     @EnvironmentObject var model: AppModel
-    var jump: (Area) -> Void
+    var metOnly = false
     @State private var q = ""
     @FocusState private var focus: Bool
-    var hits: [Search.Hit] { Search.run(q, in: Library(characters: model.characters, places: model.places, episodes: model.episodes)) }
+    var hits: [Search.Hit] { Search.run(q, in: metOnly ? Library(characters: model.metCharacters, places: model.metPlaces, episodes: []) : Library(characters: model.characters, places: model.places, episodes: model.episodes)) }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Theme.blue)
-                    TextField("A character, a place or an episode", text: $q).font(.title3).focused($focus).autocorrectionDisabled().textInputAutocapitalization(.never).accessibilityIdentifier("searchField")
+                    TextField(metOnly ? "First letters of the name you just heard" : "A character, a place or an episode", text: $q).font(.title3).focused($focus).autocorrectionDisabled().textInputAutocapitalization(.never).accessibilityIdentifier("searchField")
                     if !q.isEmpty { Button { q = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.soft) } }
                 }.padding(12).background(Theme.card, in: RoundedRectangle(cornerRadius: 12)).padding()
-                if q.trimmingCharacters(in: .whitespaces).isEmpty {
+                if metOnly && model.nowIndex == nil {
+                    NeedProgress()
+                } else if q.trimmingCharacters(in: .whitespaces).isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "text.magnifyingglass").font(.system(size: 44)).foregroundStyle(Theme.blue)
-                        Text("Type a name you just heard.").font(.title3).foregroundStyle(Theme.ink)
+                        Text(metOnly ? "Only people and places you have met so far." : "Type a name you just heard.").font(.title3).foregroundStyle(Theme.ink)
                         Text("Other names and the actor's name work too — for example Morfydd, Galadriel or Eregion.").font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.center)
                     }.padding(30).frame(maxHeight: .infinity, alignment: .top)
                 } else if hits.isEmpty {
@@ -34,7 +36,7 @@ struct SearchView: View {
                     }.listStyle(.plain)
                 }
             }
-            .background(Theme.paper).navigationTitle("Search").navigationBarTitleDisplayMode(.inline).ropDestinations()
+            .background(Theme.paper).navigationTitle(metOnly ? "Who was that?" : "Search").navigationBarTitleDisplayMode(.inline).ropDestinations()
             .onAppear { focus = true }
         }
     }

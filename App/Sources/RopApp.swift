@@ -4,6 +4,20 @@ import RopCore
 @main
 struct RopApp: App {
     @StateObject private var model = AppModel()
+    init() {
+        // Serif titles (Apple's New York) give the screens the look of the show's title cards.
+        func serif(_ style: UIFont.TextStyle, _ weight: UIFont.Weight) -> UIFont {
+            let base = UIFont.preferredFont(forTextStyle: style)
+            let d = UIFont.systemFont(ofSize: base.pointSize, weight: weight).fontDescriptor.withDesign(.serif) ?? base.fontDescriptor
+            return UIFont(descriptor: d, size: base.pointSize)
+        }
+        let a = UINavigationBarAppearance()
+        a.configureWithDefaultBackground()
+        a.largeTitleTextAttributes = [.font: serif(.largeTitle, .bold)]
+        a.titleTextAttributes = [.font: serif(.headline, .semibold)]
+        UINavigationBar.appearance().standardAppearance = a
+        UINavigationBar.appearance().scrollEdgeAppearance = a
+    }
     var body: some Scene {
         WindowGroup {
             RootView().environmentObject(model).tint(Theme.gold)
@@ -28,6 +42,7 @@ final class AppModel: ObservableObject {
     @Published var notes: [Note] = []
     @Published var bookmark: Bookmark?
     @Published var progress = SpoilerSetting()
+    @Published var guesses: [Guess] = []
     init() {
         lib = Library.load(directory: Bundle.main.resourceURL ?? URL(fileURLWithPath: "/"))
         let demo = CommandLine.arguments.contains("-demo")
@@ -44,7 +59,16 @@ final class AppModel: ObservableObject {
         notes = store.notes().sorted { ($0.episodeID, $0.seconds ?? Int.max, $0.created) < ($1.episodeID, $1.seconds ?? Int.max, $1.created) }
         bookmark = store.bookmark()
         progress = store.progress()
+        guesses = store.guesses()
     }
+    func save(_ g: Guess) { store.save(g); reload() }
+    /// Where he is in the series (chosen episode, else the stop mark), also when hiding is off. nil = not told yet.
+    var nowIndex: Int? { progress.current(episodes: lib.episodes, bookmark: bookmark) }
+    func index(of episodeID: String) -> Int? { lib.episodes.firstIndex { $0.id == episodeID } }
+    func guess(for id: String) -> Guess? { guesses.first { $0.id == id } }
+    private func met(_ firstSeen: String) -> Bool { guard let n = nowIndex, let i = index(of: firstSeen) else { return false }; return i <= n }
+    var metCharacters: [Character] { lib.characters.filter { met($0.firstSeen) } }
+    var metPlaces: [Place] { lib.places.filter { met($0.firstSeen) } }
     func setProgress(_ p: SpoilerSetting) { store.saveProgress(p); reload() }
 
     // What he may see: with the spoiler setting on, nothing after the episode he is up to.
@@ -102,10 +126,24 @@ final class CloudBacking: KeyValueBacking {
 enum Route: Hashable { case character(String), place(String), episode(String) }
 
 enum Area: String, CaseIterable, Identifiable {
-    case search = "Search", episodes = "Episodes", who = "Who's who", map = "Map", mine = "My notes"
+    case search = "Search", whoWas = "Who was that?", now = "On screen now"
+    case episodes = "Episodes", who = "Who's who", families = "Families", map = "Map"
+    case quiz = "Quiz", predictions = "Predictions", mine = "My notes"
     var id: String { rawValue }
-    var symbol: String { switch self { case .search: return "magnifyingglass"; case .episodes: return "tv"; case .who: return "person.2"; case .map: return "map"; case .mine: return "pencil.and.list.clipboard" } }
-    var tint: Color { switch self { case .search: return Theme.blue; case .episodes: return Theme.gold; case .who: return Theme.violet; case .map: return Theme.forest; case .mine: return Theme.rose } }
+    var symbol: String {
+        switch self {
+        case .search: return "magnifyingglass"; case .whoWas: return "questionmark.bubble"; case .now: return "rectangle.stack.person.crop"
+        case .episodes: return "tv"; case .who: return "person.2"; case .families: return "figure.2.and.child.holdinghands"; case .map: return "map"
+        case .quiz: return "graduationcap"; case .predictions: return "lightbulb"; case .mine: return "pencil.and.list.clipboard"
+        }
+    }
+    var tint: Color {
+        switch self {
+        case .search, .whoWas: return Theme.blue; case .now, .who, .families: return Theme.violet; case .episodes: return Theme.gold
+        case .map: return Theme.forest; case .quiz: return Theme.amber; case .predictions: return Theme.indigo; case .mine: return Theme.rose
+        }
+    }
+    static let groups: [(String, [Area])] = [("While watching", [.search, .whoWas, .now]), ("The story", [.episodes, .who, .families, .map]), ("Play", [.quiz, .predictions]), ("Mine", [.mine])]
 }
 
 struct RootView: View {
@@ -116,15 +154,26 @@ struct RootView: View {
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
-            List(Area.allCases, selection: $area) { a in
-                Label(a.rawValue, systemImage: a.symbol).foregroundStyle(a.tint).font(.title3)
-                    .padding(.vertical, 6).tag(a).accessibilityIdentifier("area-\(a.rawValue)")
+            List(selection: $area) {
+                ForEach(Area.groups, id: \.0) { g in
+                    Section(g.0) {
+                        ForEach(g.1) { a in
+                            Label(a.rawValue, systemImage: a.symbol).foregroundStyle(a.tint).font(.title3)
+                                .padding(.vertical, 4).tag(a).accessibilityIdentifier("area-\(a.rawValue)")
+                        }
+                    }
+                }
             }
             .navigationTitle("Rings of Power")
             .toolbar { ToolbarItem(placement: .bottomBar) { Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.accessibilityIdentifier("settings") } }
         } detail: {
             switch area ?? .episodes {
-            case .search: SearchView(jump: { area = $0 })
+            case .search: SearchView()
+            case .whoWas: SearchView(metOnly: true)
+            case .now: OnScreenView()
+            case .families: FamiliesView()
+            case .quiz: QuizHome()
+            case .predictions: PredictionsView()
             case .episodes: EpisodesView()
             case .who: CharactersView()
             case .map: MapScreen()

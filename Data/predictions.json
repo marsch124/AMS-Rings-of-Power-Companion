@@ -1,0 +1,582 @@
+[
+ {
+  "id": "p-s1-stranger",
+  "askAt": "s1e03",
+  "revealAfter": "s1e08",
+  "title": "What is the Stranger?",
+  "setup": "The Harfoot Nori found a silent man in a meteor crater, and the Harfoots have now let him join their migration. He can make fireflies move and seems to search the stars for something. Nobody, not even he, knows who he is.",
+  "question": "What do you think the Stranger really is?",
+  "hints": [
+   "He shows power over living things and stares at the stars.",
+   "Watch who starts to hunt for him."
+  ],
+  "answer": "Three mysterious women find the Stranger and tell him he is Sauron. He refuses this, and after Nori encourages him he banishes the women. He then reveals that he is a Wizard, not the Dark Lord, and sets out for Rhun with Nori.",
+  "answerEpisode": "s1e08",
+  "who": [
+   "the-stranger",
+   "nori",
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller"
+  ]
+ },
+ {
+  "id": "p-s1-halbrand",
+  "askAt": "s1e04",
+  "revealAfter": "s1e08",
+  "title": "Who is Halbrand really?",
+  "setup": "Galadriel and Halbrand survived a shipwreck and a sea monster together and reached Numenor. Halbrand has been revealed as the lost heir to the Southlands. Galadriel trusts him, yet she is still hunting the one enemy who could be hiding anywhere.",
+  "question": "Is Halbrand exactly who he says he is?",
+  "hints": [
+   "Galadriel is searching for Sauron, who can take any shape.",
+   "Who is the one person who has been with her the whole way?"
+  ],
+  "answer": "Galadriel finds records in Eregion showing Halbrand is not who he claims. She confronts him, and he reveals that he is Sauron. He refuses to join her and flees to Mordor.",
+  "answerEpisode": "s1e08",
+  "who": [
+   "halbrand",
+   "galadriel",
+   "sauron"
+  ]
+ },
+ {
+  "id": "p-s1-adar",
+  "askAt": "s1e03",
+  "revealAfter": "s1e06",
+  "title": "Who is Adar the Orc leader?",
+  "setup": "Arondir was taken before Adar, the leader of the Orcs in the Southlands. His name means \"father\" in Elvish. He seems to command his Orcs through respect, not only fear.",
+  "question": "Who or what do you think Adar is?",
+  "hints": [
+   "Think about what the name \"father\" might mean."
+  ],
+  "answer": "Galadriel and Halbrand capture Adar. He admits he is one of the first Elves, twisted by Morgoth long ago, and the Orcs are his children. He claims he killed Sauron because Sauron tortured too many Orcs.",
+  "answerEpisode": "s1e06",
+  "who": [
+   "adar",
+   "galadriel",
+   "halbrand"
+  ]
+ },
+ {
+  "id": "p-s1-sword",
+  "askAt": "s1e04",
+  "revealAfter": "s1e06",
+  "title": "What is the broken sword for?",
+  "setup": "Theo found a broken sword marked with Sauron's sign, and Orcs are hunting for it. Waldreg tells Theo it is a gift from Sauron. Nobody in the Southlands knows what it does.",
+  "question": "What does the sword actually do?",
+  "hints": [
+   "Orcs want it badly, but not as a weapon."
+  ],
+  "answer": "The sword turns out to be a key. Theo reveals where it is hidden to save his mother Bronwyn, and Waldreg uses it to open a dam. The water floods the Orc tunnels and a lava chamber under Mount Doom, and the volcano erupts over the Southlands.",
+  "answerEpisode": "s1e06",
+  "who": [
+   "theo",
+   "waldreg",
+   "bronwyn",
+   "adar"
+  ]
+ },
+ {
+  "id": "p-s1-waldreg",
+  "askAt": "s1e04",
+  "revealAfter": "s1e06",
+  "title": "Whose side is Waldreg on?",
+  "setup": "Waldreg is a Southlander who stays close to Theo and Bronwyn. He told Theo that the sword is a gift from Sauron. The villagers see him as one of their own.",
+  "question": "Can the villagers trust Waldreg?",
+  "hints": [
+   "Why would a friend say the sword is Sauron's gift so calmly?"
+  ],
+  "answer": "Waldreg persuades half the refugees to join the Orcs. In the end he uses the sword to open a dam, and the flood leads to the eruption that covers the Southlands.",
+  "answerEpisode": "s1e06",
+  "who": [
+   "waldreg",
+   "theo",
+   "bronwyn"
+  ]
+ },
+ {
+  "id": "p-s1-numenor-ships",
+  "askAt": "s1e03",
+  "revealAfter": "s1e05",
+  "title": "Will Numenor send help?",
+  "setup": "Queen Regent Miriel refused to give Galadriel a ship back to Middle-earth. Galadriel and Halbrand want help for the Southlands, but Numenor wants to stay out of the war.",
+  "question": "Will Numenor change its mind?",
+  "hints": [
+   "Galadriel is not the kind to give up quickly."
+  ],
+  "answer": "Miriel first refuses and imprisons Galadriel. Then the White Tree's petals fall, which she takes as a sign, and she decides to go with Galadriel. Numenor's ships set sail for the Southlands.",
+  "answerEpisode": "s1e05",
+  "who": [
+   "miriel",
+   "galadriel",
+   "elendil",
+   "halbrand"
+  ]
+ },
+ {
+  "id": "p-s1-mithril",
+  "askAt": "s1e04",
+  "revealAfter": "s1e07",
+  "title": "What price will the mithril cost?",
+  "setup": "Elrond has learned that the Dwarf prince Durin IV has mined a rare silver metal, mithril. He has promised to keep it secret from the Dwarf king Durin III. Elrond believes it might save the Elves.",
+  "question": "What do you think happens to this secret?",
+  "hints": [
+   "Dwarves dig deep for what they love."
+  ],
+  "answer": "Elrond and Durin IV are caught mining mithril. Elrond is banished with only a small piece, Durin IV loses his royal status, and the mine is sealed. A Balrog lives deep below.",
+  "answerEpisode": "s1e07",
+  "who": [
+   "elrond",
+   "durin-iv",
+   "durin-iii",
+   "durins-bane",
+   "disa"
+  ]
+ },
+ {
+  "id": "p-s1-hunters",
+  "askAt": "s1e05",
+  "revealAfter": "s1e07",
+  "title": "Who is hunting the Stranger?",
+  "setup": "The Stranger saved the Harfoots from wolves and was hurt. While healing himself with magic he nearly harmed Nori. The Harfoots are growing afraid of what he can do.",
+  "question": "Will someone come looking for the Stranger?",
+  "hints": [
+   "His power is bright. Others might see it from far away."
+  ],
+  "answer": "Three mysterious women arrive and destroy the Harfoots' caravans after Nori misdirects them. The Stranger had tried to restore a dead orchard and was sent away, but the orchard regrew the next day.",
+  "answerEpisode": "s1e07",
+  "who": [
+   "the-stranger",
+   "nori",
+   "the-nomad",
+   "the-ascetic",
+   "the-dweller"
+  ]
+ },
+ {
+  "id": "p-s1-rings",
+  "askAt": "s1e05",
+  "revealAfter": "s1e08",
+  "title": "What will Celebrimbor forge?",
+  "setup": "Gil-galad believes mithril could counter the fading of the Elves. Celebrimbor is the great smith of Eregion. Halbrand and Galadriel are heading to Eregion, hunting a way to stop Sauron.",
+  "question": "What do you think they will make with the mithril?",
+  "hints": [
+   "Think about the title of the show."
+  ],
+  "answer": "Halbrand suggests an alloy to create a small object. Galadriel secretly urges Celebrimbor to make three instead of one. Elrond realizes too late what happened, and the three Rings of Power are forged.",
+  "answerEpisode": "s1e08",
+  "who": [
+   "celebrimbor",
+   "galadriel",
+   "halbrand",
+   "elrond",
+   "gil-galad"
+  ]
+ },
+ {
+  "id": "p-s2-isildur",
+  "askAt": "s2e01",
+  "revealAfter": "s2e03",
+  "title": "Did Isildur survive?",
+  "setup": "The volcano of Mount Doom erupted and covered the Southlands in ash and fire. Isildur was presumed dead after the blast. His family in Numenor does not know.",
+  "question": "Is Isildur really gone?",
+  "hints": [
+   "His horse might still be out there."
+  ],
+  "answer": "Isildur survives. His horse Berek finds him alive among giant spiders, and they escape. Soon after he meets Estrid, a young woman who bears Adar's brand.",
+  "answerEpisode": "s2e03",
+  "who": [
+   "isildur",
+   "estrid"
+  ]
+ },
+ {
+  "id": "p-s2-annatar",
+  "askAt": "s2e03",
+  "revealAfter": "s2e07",
+  "title": "What is Annatar's real plan?",
+  "setup": "Halbrand has been exposed as Sauron, yet he presents himself in Eregion as Annatar, the Lord of Gifts and an emissary of the Valar. Celebrimbor is listening and Durin III gives mithril for more rings.",
+  "question": "What is Sauron hiding behind these gifts?",
+  "hints": [
+   "He needs the smith, not the Elves' love."
+  ],
+  "answer": "Celebrimbor realizes he is trapped in an illusion. Annatar ends it and reveals that the nine rings were made with Sauron's blood, not mithril. Celebrimbor stays behind to delay him while Galadriel takes the nine rings away.",
+  "answerEpisode": "s2e07",
+  "who": [
+   "sauron",
+   "celebrimbor",
+   "galadriel",
+   "durin-iii"
+  ]
+ },
+ {
+  "id": "p-s2-gandalf",
+  "askAt": "s2e04",
+  "revealAfter": "s2e08",
+  "title": "What will the Stranger become?",
+  "setup": "The Stranger's staff broke in a sandstorm, and Nori and Poppy were swept away. He has met Tom Bombadil and is still without a name or a past. He seeks a new staff.",
+  "question": "What do you think his name will be?",
+  "hints": [
+   "He is old in spirit and has great power.",
+   "His staff is broken."
+  ],
+  "answer": "The Stranger rejects the Dark Wizard's offer to replace Sauron. He finds a staff and realizes he will become known as Gandalf.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "the-stranger",
+   "the-dark-wizard",
+   "tom-bombadil"
+  ]
+ },
+ {
+  "id": "p-s2-celebrimbor",
+  "askAt": "s2e02",
+  "revealAfter": "s2e08",
+  "title": "Can Celebrimbor's death be stopped?",
+  "setup": "Galadriel has foreseen Celebrimbor's death and travels toward Eregion. Sauron, posing as Annatar, is already close to the smith. Time is short.",
+  "question": "Who will end Celebrimbor's life?",
+  "hints": [
+   "Think about who is closest to him in the forge."
+  ],
+  "answer": "In Eregion, Sauron kills Celebrimbor and takes the nine rings from Galadriel. The surviving Elves escape to a valley north of the city.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "celebrimbor",
+   "sauron",
+   "galadriel"
+  ]
+ },
+ {
+  "id": "p-s2-crown",
+  "askAt": "s2e04",
+  "revealAfter": "s2e06",
+  "title": "What does Adar want from Galadriel?",
+  "setup": "Galadriel gave Nenya to Elrond and was captured by Adar. Adar hates Sauron as much as she does, yet he is no friend to the Elves.",
+  "question": "Why does Adar keep her alive?",
+  "hints": [
+   "They share an enemy."
+  ],
+  "answer": "Adar tells Galadriel that Morgoth's crown could destroy Sauron's physical form, and that the crown and the Elven rings together could finish him. She also realizes Sauron lured Adar's army to Eregion.",
+  "answerEpisode": "s2e06",
+  "who": [
+   "adar",
+   "galadriel",
+   "sauron"
+  ]
+ },
+ {
+  "id": "p-s2-adar-end",
+  "askAt": "s2e06",
+  "revealAfter": "s2e08",
+  "title": "What happens to Adar?",
+  "setup": "Adar has begun the siege of Eregion with his Orc army. He wants Sauron dead, but his Orcs follow him as children follow a father.",
+  "question": "Will Adar survive the war?",
+  "hints": [
+   "Orcs can disappoint their leaders."
+  ],
+  "answer": "Disillusioned Orcs kill Adar. In the same battle Sauron kills Celebrimbor.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "adar",
+   "sauron",
+   "celebrimbor"
+  ]
+ },
+ {
+  "id": "p-s2-elendil",
+  "askAt": "s2e05",
+  "revealAfter": "s2e08",
+  "title": "Will Elendil escape?",
+  "setup": "Kemen, the son of Ar-Pharazon, has cracked down on the Faithful and killed Valandil. Elendil was blamed for the riot and arrested. Pharazon rules in Numenor.",
+  "question": "How does Elendil leave Numenor alive?",
+  "hints": [
+   "Miriel has not forgotten her friends."
+  ],
+  "answer": "Elendil refuses to swear loyalty and is sentenced to the Sea Worm, but Miriel takes his place and is spared. Later Pharazon learns from the palantir that Halbrand is Sauron. Elendil escapes west with Narsil.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "elendil",
+   "miriel",
+   "pharazon",
+   "kemen",
+   "valandil"
+  ]
+ },
+ {
+  "id": "p-s2-durin-balrog",
+  "askAt": "s2e05",
+  "revealAfter": "s2e08",
+  "title": "What lies under the mines?",
+  "setup": "Durin III wears a Dwarven ring and has rebuilt Khazad-dum. The ring makes him greedy and he ignores Disa's warning that something evil sleeps below.",
+  "question": "What will wake up in the mines?",
+  "hints": [
+   "Remember what Elrond found deep below."
+  ],
+  "answer": "The Balrog attacks Durin III. He names Durin IV king and fights back as the cavern collapses. Durin IV later sends his army to help the Elves.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "durin-iii",
+   "durin-iv",
+   "durins-bane",
+   "disa"
+  ]
+ },
+ {
+  "id": "p-s2-ents",
+  "askAt": "s2e03",
+  "revealAfter": "s2e04",
+  "title": "Who took Theo?",
+  "setup": "Theo and the Wild Men were captured by an unknown force in the forest. Arondir is hunting for them, and the forest is quieter than it should be.",
+  "question": "Who or what holds them captive?",
+  "hints": [
+   "The captors care about trees, not gold."
+  ],
+  "answer": "Ents captured them over tree-felling. They agree to free the prisoners when Arondir promises to protect the forest. Hagen, Estrid's betrothed, is among them.",
+  "answerEpisode": "s2e04",
+  "who": [
+   "theo",
+   "arondir",
+   "hagen",
+   "estrid"
+  ]
+ },
+ {
+  "id": "p-s2-durin-army",
+  "askAt": "s2e07",
+  "revealAfter": "s2e08",
+  "title": "Will the Dwarves help the Elves?",
+  "setup": "Elrond asked Durin IV for aid, but he refused when his father wanted more mithril. The Elves in Eregion are close to falling.",
+  "question": "Will the Dwarves come to the rescue?",
+  "hints": [
+   "Durin IV is Elrond's old friend."
+  ],
+  "answer": "Durin IV sends his army to help the Elves. Gil-galad, Elrond, Arondir, Galadriel and other survivors escape to a valley north of Eregion.",
+  "answerEpisode": "s2e08",
+  "who": [
+   "durin-iv",
+   "elrond",
+   "gil-galad",
+   "arondir",
+   "galadriel"
+  ]
+ },
+ {
+  "id": "p-s3-dark-wizard",
+  "askAt": "s3e01",
+  "revealAfter": "s3e03",
+  "title": "Who is the Dark Wizard?",
+  "setup": "The Dark Wizard was Gandalf's enemy in Rhun, and Khamul now promises Sauron an army from Rhun. Nobody knows the Dark Wizard's real name or past.",
+  "question": "Who was the Dark Wizard before he turned?",
+  "hints": [
+   "He knew Gandalf's kind once."
+  ],
+  "answer": "Gandalf gets a vision from the Secret Fire. It shows that the Dark Wizard was once Pallando, a Wizard who turned Rhun into a desert by murdering a fellow Wizard.",
+  "answerEpisode": "s3e03",
+  "who": [
+   "the-dark-wizard",
+   "khamul",
+   "the-stranger"
+  ]
+ },
+ {
+  "id": "p-s3-celeborn",
+  "askAt": "s3e01",
+  "revealAfter": "s3e04",
+  "title": "Is Celeborn alive?",
+  "setup": "Five years into the war Galadriel is haunted by Sauron and grieves for Celeborn. Sauron has conquered much of the west. Galadriel believes she has lost him.",
+  "question": "Is Celeborn really gone?",
+  "hints": [
+   "Gundabad is a dark place to hide a prisoner."
+  ],
+  "answer": "Maitalle is dead, but Celeborn is found alive in a nearby cell. Galadriel and Celeborn escape on the Great Eagle Landroval.",
+  "answerEpisode": "s3e04",
+  "who": [
+   "celeborn",
+   "galadriel",
+   "maitalle"
+  ]
+ },
+ {
+  "id": "p-s3-marnukh",
+  "askAt": "s3e01",
+  "revealAfter": "s3e03",
+  "title": "Can an Orc be trusted?",
+  "setup": "The Orc Marnukh has surrendered to the Dwarves of Khazad-dum. Orcs and Elves are at war. Marnukh seems to have something to tell.",
+  "question": "Is Marnukh honest, or is he a trap?",
+  "hints": [
+   "He gave up when he could have fought."
+  ],
+  "answer": "Marnukh tells the Elves about the master ring and that the last Elven-smith, Maitalle, is hidden in Gundabad. Arondir at first doubts him, then realizes he is honest, and they travel to Gundabad with Galadriel.",
+  "answerEpisode": "s3e03",
+  "who": [
+   "marnukh",
+   "arondir",
+   "galadriel",
+   "maitalle"
+  ]
+ },
+ {
+  "id": "p-s3-theo-ring",
+  "askAt": "s3e02",
+  "revealAfter": "s3e04",
+  "title": "What will Theo's ring cost?",
+  "setup": "Theo has gone to Mordor with other Men. Sauron offers him a ring and tells him Bronwyn killed his father. Theo is angry and alone.",
+  "question": "What price does Sauron want for the ring?",
+  "hints": [
+   "Think of who Theo cares about."
+  ],
+  "answer": "Theo becomes one of the Nazgnagol, ring-wearers bound to Sauron. At Gundabad, Sauron forces Theo to kill Arondir, who dies.",
+  "answerEpisode": "s3e04",
+  "who": [
+   "theo",
+   "sauron",
+   "arondir"
+  ]
+ },
+ {
+  "id": "p-s3-thrain",
+  "askAt": "s3e02",
+  "revealAfter": "s3e04",
+  "title": "Who will be king of Khazad-dum?",
+  "setup": "Durin IV hides the Dwarven rings in Khazad-dum. A Dwarf named Thrain has secretly agreed to help the Nazgnagol get them. Thrain wants more than the rings.",
+  "question": "Will Durin IV stay king?",
+  "hints": [
+   "A trial by combat can end a reign."
+  ],
+  "answer": "Disa reveals that a ring drove Durin III mad, doubting Durin IV's claim. Thrain challenges him and Durin IV is forced into a trial by combat, which he loses. Thrain is named king.",
+  "answerEpisode": "s3e04",
+  "who": [
+   "thrain",
+   "durin-iv",
+   "disa",
+   "gamli"
+  ]
+ },
+ {
+  "id": "p-s3-miriel-sight",
+  "askAt": "s3e04",
+  "revealAfter": "s3e06",
+  "title": "Will Miriel see again?",
+  "setup": "Miriel lost her sight in the eruption in the Southlands. Gil-galad wants Numenor's help in the war and sends Elrond to ask. Her people still look to her.",
+  "question": "Can the Elves heal her sight?",
+  "hints": [
+   "Gil-galad wears a ring that restores."
+  ],
+  "answer": "Gil-galad restores Miriel's sight with his ring. Pharazon then proposes marriage to unite the factions against Sauron.",
+  "answerEpisode": "s3e06",
+  "who": [
+   "miriel",
+   "gil-galad",
+   "pharazon"
+  ]
+ },
+ {
+  "id": "p-s3-celeborn-captured",
+  "askAt": "s3e04",
+  "revealAfter": "s3e07",
+  "title": "Can they stay free?",
+  "setup": "Galadriel and Celeborn have escaped Gundabad on the back of the Great Eagle. The Eagle flies to a hidden destination, and Sauron is hunting them.",
+  "question": "Do they reach safety together?",
+  "hints": [
+   "Sauron has ways to make Orcs talk."
+  ],
+  "answer": "Sauron tortures Marnukh into revealing the Eagle's destination, the Greenwood. Celeborn surrenders to protect Galadriel and is taken to Mordor. She later rescues him at Barad-dur.",
+  "answerEpisode": "s3e07",
+  "who": [
+   "celeborn",
+   "galadriel",
+   "marnukh",
+   "sauron"
+  ]
+ },
+ {
+  "id": "p-s3-theo-ring-destroy",
+  "askAt": "s3e06",
+  "revealAfter": "s3e07",
+  "title": "Can Theo's ring be destroyed?",
+  "setup": "Theo regrets his service to Sauron and asks Galadriel to help him destroy his ring. Sauron is the maker of the rings, and Barad-dur is his fortress.",
+  "question": "Does the ring really disappear?",
+  "hints": [
+   "Rings made by Sauron are hard to undo."
+  ],
+  "answer": "Galadriel and Theo try to destroy the ring at Barad-dur. They leave believing it is destroyed, but it is not.",
+  "answerEpisode": "s3e07",
+  "who": [
+   "theo",
+   "galadriel",
+   "sauron"
+  ]
+ },
+ {
+  "id": "p-s3-dwarven-rings",
+  "askAt": "s3e04",
+  "revealAfter": "s3e07",
+  "title": "Will Thrain find the Dwarven rings?",
+  "setup": "Thrain is now king of Khazad-dum after beating Durin IV. The Dwarven rings are hidden, and Disa's secret is out.",
+  "question": "Who ends up with the Dwarven rings?",
+  "hints": [
+   "Disa might not stay quiet."
+  ],
+  "answer": "Thrain blackmails Disa into finding the rings, but she helps Durin IV escape instead. Narvi helps them flee, yet Thrain catches them, finds six rings and banishes Durin IV's family. They secretly keep the seventh ring.",
+  "answerEpisode": "s3e07",
+  "who": [
+   "thrain",
+   "durin-iv",
+   "disa",
+   "narvi"
+  ]
+ },
+ {
+  "id": "p-s3-one-ring",
+  "askAt": "s3e01",
+  "revealAfter": "s3e07",
+  "title": "How will Sauron forge the master ring?",
+  "setup": "Sauron has conquered much of western Middle-earth but cannot make a master ring. He lacks knowledge of how the Elven rings were made, so he corrupts rings for Men and creates the Nazgnagol.",
+  "question": "How will Sauron finally craft the ring?",
+  "hints": [
+   "Think of the fire under Mordor."
+  ],
+  "answer": "Learning from the Balrog how to harness the volcano, Sauron forges the One Ring at Mount Doom and infuses it with his own spirit. The Elven ring-bearers feel this and remove their rings.",
+  "answerEpisode": "s3e07",
+  "who": [
+   "sauron",
+   "durins-bane"
+  ]
+ },
+ {
+  "id": "p-s3-pallando",
+  "askAt": "s3e05",
+  "revealAfter": "s3e08",
+  "title": "What happens to the Dark Wizard?",
+  "setup": "Gandalf tried to turn the Dark Wizard but failed. The Dark Wizard fears Sauron will win and has put Gandalf down for Khamul to deliver.",
+  "question": "Can the Dark Wizard be saved?",
+  "hints": [
+   "His name was taken from him."
+  ],
+  "answer": "Gandalf removes the Dark Wizard's ring, restoring his name, Pallando. They fight Khamul and throw him from Barad-dur. Pallando dies, which breaks Sauron's hold on his followers.",
+  "answerEpisode": "s3e08",
+  "who": [
+   "the-dark-wizard",
+   "the-stranger",
+   "khamul",
+   "sauron"
+  ]
+ },
+ {
+  "id": "p-s3-sauron-end",
+  "askAt": "s3e07",
+  "revealAfter": "s3e08",
+  "title": "How does Sauron meet Numenor?",
+  "setup": "Sauron has forged the One Ring and holds sway over the Orcs and many Men. The Numenorean armada is sailing for Middle-earth under a king who needs a victory.",
+  "question": "Does Sauron fight or does he do something else?",
+  "hints": [
+   "He is cleverer than a simple fighter."
+  ],
+  "answer": "The Numenorean army lands at Umbar. Outnumbered after his followers desert him, Sauron removes the One Ring and seemingly surrenders to Pharazon.",
+  "answerEpisode": "s3e08",
+  "who": [
+   "sauron",
+   "pharazon"
+  ]
+ }
+]

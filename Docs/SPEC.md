@@ -33,8 +33,15 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Stop mark: one per account; episode + time; shows when and on which device it was saved. Newest save wins. It is manual: the app cannot see what a streaming app is playing.
 - Storage: iCloud key-value store (one key per comment, one for the mark), so devices follow each other; works without iCloud on one device. `-demo` launch argument seeds invented notes in memory.
 
+## 0.4 screens
+- On screen now: characters of the episode at the stop mark / chosen limit, sorted by appearances so far; arrows step back, never past "now". Who was that?: Search restricted to metCharacters/metPlaces.
+- Families (families.json, 12): generations, links (from, to, how), unlockAt, spoiler text behind a Show spoiler box.
+- Quiz: QuizMaker (seeded SplitMix) builds questions from episodes up to the limit; names scrubbed from clues; topics people/places/scenes/episodes; 5/10/15; misses listed under To remember.
+- Predictions (predictions.json, 31): askAt, revealAfter, setup, question, hints, answer. Guess saved with key `guess.<id>`, rating 0 missed / 1 close / 2 nailed it.
+- Titles: serif navigation bar via UINavigationBarAppearance. No stills or photos from the series are used (copyright); characters stay drawn badges.
+
 ## Colours (one meaning each)
-Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler.
+Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
 
 ## Build / tests
 `xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.

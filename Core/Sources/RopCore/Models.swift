@@ -118,12 +118,61 @@ public struct PlaceEvent: Codable, Identifiable, Hashable, Sendable {
     enum K: String, CodingKey { case place, episode, scene, time, what, who, result }
 }
 
+public struct FamilyLink: Codable, Hashable, Sendable {
+    public var from: String, to: String, how: String
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        from = (try? c.decode(String.self, forKey: .from)) ?? ""; to = (try? c.decode(String.self, forKey: .to)) ?? ""; how = (try? c.decode(String.self, forKey: .how)) ?? ""
+    }
+    enum K: String, CodingKey { case from, to, how }
+}
+
+public struct Family: Codable, Identifiable, Hashable, Sendable {
+    public var id: String, name: String, intro: String, unlockAt: String, spoiler: String
+    public var gens: [[String]]
+    public var links: [FamilyLink]
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        id = (try? c.decode(String.self, forKey: .id)) ?? UUID().uuidString
+        name = (try? c.decode(String.self, forKey: .name)) ?? id
+        intro = (try? c.decode(String.self, forKey: .intro)) ?? ""
+        unlockAt = (try? c.decode(String.self, forKey: .unlockAt)) ?? ""
+        spoiler = (try? c.decode(String.self, forKey: .spoiler)) ?? ""
+        gens = (try? c.decode([[String]].self, forKey: .gens)) ?? []
+        links = (try? c.decode([FamilyLink].self, forKey: .links)) ?? []
+    }
+    enum K: String, CodingKey { case id, name, intro, unlockAt, spoiler, gens, links }
+}
+
+/// A "guess what happens" moment: asked after `askAt`, answered once the viewer is past `revealAfter`.
+public struct Prediction: Codable, Identifiable, Hashable, Sendable {
+    public var id: String, askAt: String, revealAfter: String, title: String, setup: String, question: String, answer: String, answerEpisode: String
+    public var hints: [String], who: [String]
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        id = (try? c.decode(String.self, forKey: .id)) ?? UUID().uuidString
+        askAt = (try? c.decode(String.self, forKey: .askAt)) ?? ""
+        revealAfter = (try? c.decode(String.self, forKey: .revealAfter)) ?? ""
+        title = (try? c.decode(String.self, forKey: .title)) ?? ""
+        setup = (try? c.decode(String.self, forKey: .setup)) ?? ""
+        question = (try? c.decode(String.self, forKey: .question)) ?? ""
+        answer = (try? c.decode(String.self, forKey: .answer)) ?? ""
+        answerEpisode = (try? c.decode(String.self, forKey: .answerEpisode)) ?? ""
+        hints = (try? c.decode([String].self, forKey: .hints)) ?? []
+        who = (try? c.decode([String].self, forKey: .who)) ?? []
+    }
+    enum K: String, CodingKey { case id, askAt, revealAfter, title, setup, question, answer, answerEpisode, hints, who }
+}
+
 public struct Library: Sendable {
     public var characters: [Character]
     public var places: [Place]
     public var episodes: [Episode]
     public var events: [PlaceEvent]
-    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = []) {
+    public var families: [Family]
+    public var predictions: [Prediction]
+    public init(characters: [Character], places: [Place], episodes: [Episode], events: [PlaceEvent] = [], families: [Family] = [], predictions: [Prediction] = []) {
+        self.families = families; self.predictions = predictions
         self.events = events.sorted { ($0.episode, $0.scene) < ($1.episode, $1.scene) }
         self.characters = characters.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         self.places = places.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
@@ -134,7 +183,7 @@ public struct Library: Sendable {
             guard let data = try? Data(contentsOf: directory.appendingPathComponent(n)) else { return [] }
             return (try? JSONDecoder().decode([T].self, from: data)) ?? []
         }
-        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self))
+        return Library(characters: read("characters.json", Character.self), places: read("places.json", Place.self), episodes: read("episodes.json", Episode.self), events: read("events_s1.json", PlaceEvent.self) + read("events_s23.json", PlaceEvent.self), families: read("families.json", Family.self), predictions: read("predictions.json", Prediction.self))
     }
     public func character(_ id: String) -> Character? { characters.first { $0.id == id } }
     public func place(_ id: String) -> Place? { places.first { $0.id == id } }
@@ -147,6 +196,8 @@ public struct Library: Sendable {
         var m = Set<String>()
         for e in episodes { for c in e.characters where character(c) == nil { m.insert("character:\(c)") }; for p in e.places where place(p) == nil { m.insert("place:\(p)") } }
         for ev in events { if place(ev.place) == nil { m.insert("event-place:\(ev.place)") }; if !episodes.contains(where: { $0.id == ev.episode }) { m.insert("event-episode:\(ev.episode)") }; for w in ev.who where character(w) == nil { m.insert("event-character:\(w)") } }
+        for f in families { for g in f.gens { for i in g where character(i) == nil { m.insert("family-character:\(i)") } }; for l in f.links { for i in [l.from, l.to] where character(i) == nil { m.insert("link-character:\(i)") } }; if !f.unlockAt.isEmpty, !episodes.contains(where: { $0.id == f.unlockAt }) { m.insert("family-episode:\(f.unlockAt)") } }
+        for p in predictions { for e in [p.askAt, p.revealAfter, p.answerEpisode] where !episodes.contains(where: { $0.id == e }) { m.insert("prediction-episode:\(e)") }; for i in p.who where character(i) == nil { m.insert("prediction-character:\(i)") } }
         for c in characters { for r in c.relations where character(r.id) == nil { m.insert("relation:\(r.id)") }; for p in c.places where place(p) == nil { m.insert("place:\(p)") } }
         return m.sorted()
     }

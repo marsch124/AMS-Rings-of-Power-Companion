@@ -34,14 +34,37 @@ enum Guide {
             "Characters, places, scenes and search results first seen later are hidden too.",
             "A card tells only what you know by that point.",
             "Later twists sit behind Show spoiler; tap it only if you want to know."]),
+        GuideSection(id: "now", title: "On screen now", symbol: "play.rectangle", tint: Theme.blue, lines: [
+            "Shows who is in the episode you are up to, most-seen first.",
+            "Use the arrows to step to the episode before.",
+            "Who was that? searches only people you have already met."]),
+        GuideSection(id: "families", title: "Families", symbol: "person.3.sequence", tint: Theme.violet, lines: [
+            "A family tree for each house, by generation.",
+            "A family unlocks when you reach its episode; later twists sit behind Show spoiler."]),
+        GuideSection(id: "quiz", title: "Quiz", symbol: "questionmark.circle", tint: Theme.amber, lines: [
+            "Pick topics and how many questions; the questions are made fresh each time.",
+            "Questions only use episodes up to where you are, so nothing is spoiled.",
+            "Wrong answers are collected under To remember."]),
+        GuideSection(id: "predictions", title: "Predictions", symbol: "lightbulb", tint: Theme.indigo, lines: [
+            "A moment in the story where you guess what comes next.",
+            "Write your guess; the answer unlocks once you have watched past it.",
+            "Then mark it Nailed it, Close or Missed."]),
         GuideSection(id: "signs", title: "Signs in this app", symbol: "info.circle", tint: Theme.soft, lines: [
-            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler.",
+            "Gold = episodes and seasons. Violet = characters. Green = places and the map. Blue = search. Red-brown = spoiler. Orange = quiz. Indigo = predictions.",
             "A round badge with letters = a character; its colour shows the people they belong to.",
             "A round pin with a symbol on the map = a place; the symbol shows the kind (city, sea, mountains, forest, island, realm).",
             "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
             "The little number with two people = how many characters are in that episode."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.4", date: "4 Dec 2026", items: [
+            "New: On screen now — who is in the episode you are up to, most-seen first, with arrows to the episode before.",
+            "New: Who was that? — a search that only finds people you have already met.",
+            "New: Families — 12 family trees by generation, unlocked as you watch.",
+            "New: Quiz — fresh questions on people, places, scenes and episodes, only from what you have watched; wrong answers are kept under To remember.",
+            "New: Predictions — 31 moments to guess what happens next; the answer opens once you are past it, and you score your own guess.",
+            "Changed: titles use a serif type (Apple's New York) for a look closer to the show's title cards.",
+            "Changed: the sidebar is grouped: While watching, The story, Play, Mine."]),
         WhatsNewEntry(id: "0.3", date: "4 Dec 2026", items: [
             "New: Settings › Hide what I haven't watched yet. Later episodes show as a locked line; characters, places, scenes and search results from later episodes are hidden too.",
             "Choose the episode you are up to, or let it follow your “I stopped at” mark.",

@@ -37,3 +37,19 @@ final class SpoilerTests: XCTestCase {
         XCTAssertEqual(SpoilerSetting(enabled: true).limit(episodes: eps, bookmark: nil), 0)
     }
 }
+
+final class QuizTests: XCTestCase {
+    func testQuestionsAreValidAndDoNotLeakOrSpoil() {
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Data")
+        let lib = Library.load(directory: dir)
+        for limit in [0, 3, 8, 23] {
+            let qs = QuizMaker(lib: lib, limit: limit).make(topics: Set(QuizTopic.allCases), count: 40, seed: 7)
+            XCTAssertGreaterThan(qs.count, 5, "limit \(limit)")
+            let seenChars = Set(lib.characters.filter { c in lib.episodes.prefix(limit + 1).contains { $0.id == c.firstSeen } }.map(\.name))
+            for q in qs {
+                XCTAssertTrue(q.options.indices.contains(q.answer)); XCTAssertEqual(Set(q.options).count, q.options.count, q.prompt)
+                if q.format == "Who is it?" { XCTAssertTrue(q.options.allSatisfy { seenChars.contains($0) }, "\(q.prompt) \(q.options)") }
+            }
+        }
+    }
+}

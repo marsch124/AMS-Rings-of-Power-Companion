@@ -1,0 +1,463 @@
+[
+ {
+  "id": "galadriels-family",
+  "name": "Galadriel's Family",
+  "intro": "Galadriel is an Elf commander whose bond with her older brother Finrod drives her hunt for the great enemy.",
+  "gens": [
+   [
+    "finrod",
+    "galadriel"
+   ]
+  ],
+  "links": [
+   {
+    "from": "finrod",
+    "to": "galadriel",
+    "how": "brother of"
+   },
+   {
+    "from": "galadriel",
+    "to": "finrod",
+    "how": "sister of"
+   }
+  ],
+  "unlockAt": "s1e01",
+  "spoiler": "Finrod dies hunting Sauron in the first episode."
+ },
+ {
+  "id": "galadriel-celeborn",
+  "name": "Galadriel and Celeborn",
+  "intro": "Galadriel is married to the Elf Celeborn, the one she thinks she lost.",
+  "gens": [
+   [
+    "galadriel",
+    "celeborn"
+   ]
+  ],
+  "links": [
+   {
+    "from": "celeborn",
+    "to": "galadriel",
+    "how": "married to"
+   }
+  ],
+  "unlockAt": "s3e04",
+  "spoiler": "She believed him dead for most of the story; in Season 3 they are reunited."
+ },
+ {
+  "id": "court-of-lindon",
+  "name": "The Court of Lindon",
+  "intro": "The High King of the Elves and the people who advise and serve him in Lindon.",
+  "gens": [
+   [
+    "gil-galad",
+    "cirdan"
+   ],
+   [
+    "elrond",
+    "galadriel"
+   ]
+  ],
+  "links": [
+   {
+    "from": "elrond",
+    "to": "gil-galad",
+    "how": "servant of"
+   },
+   {
+    "from": "galadriel",
+    "to": "gil-galad",
+    "how": "servant of"
+   },
+   {
+    "from": "cirdan",
+    "to": "gil-galad",
+    "how": "friend of"
+   },
+   {
+    "from": "elrond",
+    "to": "galadriel",
+    "how": "friend of"
+   }
+  ],
+  "unlockAt": "s1e01",
+  "spoiler": "Gil-galad and Círdan both carry Elven Rings of Power from Season 2."
+ },
+ {
+  "id": "elrond-elros",
+  "name": "Elrond and Elros",
+  "intro": "Elrond is a half-Elf; his brother is a half-Elf too, but chose another road.",
+  "gens": [
+   [
+    "elros",
+    "elrond"
+   ]
+  ],
+  "links": [
+   {
+    "from": "elros",
+    "to": "elrond",
+    "how": "brother of"
+   },
+   {
+    "from": "elrond",
+    "to": "elros",
+    "how": "brother of"
+   }
+  ],
+  "unlockAt": "s3e05",
+  "spoiler": "Elros chose a mortal life and became the first king of Númenor; Elrond chose to be an Elf."
+ },
+ {
+  "id": "house-of-durin",
+  "name": "House of Durin",
+  "intro": "The royal Dwarf family of Khazad-dûm, a great city under the mountain.",
+  "gens": [
+   [
+    "durin-iii"
+   ],
+   [
+    "durin-iv",
+    "disa",
+    "thrain",
+    "narvi"
+   ],
+   [
+    "gerda",
+    "gamli"
+   ]
+  ],
+  "links": [
+   {
+    "from": "durin-iii",
+    "to": "durin-iv",
+    "how": "father of"
+   },
+   {
+    "from": "durin-iv",
+    "to": "disa",
+    "how": "married to"
+   },
+   {
+    "from": "durin-iii",
+    "to": "thrain",
+    "how": "father of"
+   },
+   {
+    "from": "durin-iv",
+    "to": "thrain",
+    "how": "brother of"
+   },
+   {
+    "from": "disa",
+    "to": "gerda",
+    "how": "mother of"
+   },
+   {
+    "from": "disa",
+    "to": "gamli",
+    "how": "mother of"
+   },
+   {
+    "from": "durin-iv",
+    "to": "gerda",
+    "how": "father of"
+   },
+   {
+    "from": "durin-iv",
+    "to": "gamli",
+    "how": "father of"
+   },
+   {
+    "from": "narvi",
+    "to": "durin-iv",
+    "how": "servant of"
+   }
+  ],
+  "unlockAt": "s1e05",
+  "spoiler": "In Season 3 Thrain takes the throne from his brother Durin IV."
+ },
+ {
+  "id": "numenor-royal-line",
+  "name": "Númenor's Royal Line",
+  "intro": "The ruling family of the island kingdom of Númenor, and the advisers around the throne.",
+  "gens": [
+   [
+    "tar-palantir"
+   ],
+   [
+    "miriel",
+    "pharazon"
+   ],
+   [
+    "kemen"
+   ]
+  ],
+  "links": [
+   {
+    "from": "tar-palantir",
+    "to": "miriel",
+    "how": "father of"
+   },
+   {
+    "from": "pharazon",
+    "to": "miriel",
+    "how": "servant of"
+   },
+   {
+    "from": "pharazon",
+    "to": "kemen",
+    "how": "father of"
+   }
+  ],
+  "unlockAt": "s1e03",
+  "spoiler": "Míriel is blinded, and in Season 3 chooses to marry Pharazôn, who seizes power."
+ },
+ {
+  "id": "house-of-elendil",
+  "name": "Elendil's House",
+  "intro": "A Númenórean sea captain and his children, who see danger coming for their island.",
+  "gens": [
+   [
+    "elendil"
+   ],
+   [
+    "isildur",
+    "earien",
+    "anarion"
+   ],
+   [
+    "valandil",
+    "ontamo"
+   ]
+  ],
+  "links": [
+   {
+    "from": "elendil",
+    "to": "isildur",
+    "how": "father of"
+   },
+   {
+    "from": "elendil",
+    "to": "earien",
+    "how": "father of"
+   },
+   {
+    "from": "elendil",
+    "to": "anarion",
+    "how": "father of"
+   },
+   {
+    "from": "isildur",
+    "to": "earien",
+    "how": "brother of"
+   },
+   {
+    "from": "isildur",
+    "to": "anarion",
+    "how": "brother of"
+   },
+   {
+    "from": "isildur",
+    "to": "valandil",
+    "how": "friend of"
+   },
+   {
+    "from": "isildur",
+    "to": "ontamo",
+    "how": "friend of"
+   }
+  ],
+  "unlockAt": "s1e03",
+  "spoiler": "In Tolkien's wider story Isildur takes the One Ring; Eärien dies in Season 3 protecting the Faithful."
+ },
+ {
+  "id": "bronwyn-theo-arondir",
+  "name": "Bronwyn, Theo and Arondir",
+  "intro": "A healer, her son and the Elf she loves, living through the dark days in the Southlands.",
+  "gens": [
+   [
+    "bronwyn",
+    "arondir"
+   ],
+   [
+    "theo"
+   ]
+  ],
+  "links": [
+   {
+    "from": "bronwyn",
+    "to": "theo",
+    "how": "mother of"
+   },
+   {
+    "from": "arondir",
+    "to": "bronwyn",
+    "how": "loves"
+   },
+   {
+    "from": "arondir",
+    "to": "theo",
+    "how": "friend of"
+   }
+  ],
+  "unlockAt": "s1e01",
+  "spoiler": "Arondir is killed at Gundabad in Season 3."
+ },
+ {
+  "id": "brandyfoots",
+  "name": "The Brandyfoots and Friends",
+  "intro": "Nori's Harfoot family, with her best friend Poppy always at her side.",
+  "gens": [
+   [
+    "largo",
+    "marigold"
+   ],
+   [
+    "nori",
+    "dilly",
+    "poppy"
+   ]
+  ],
+  "links": [
+   {
+    "from": "largo",
+    "to": "marigold",
+    "how": "married to"
+   },
+   {
+    "from": "largo",
+    "to": "nori",
+    "how": "father of"
+   },
+   {
+    "from": "marigold",
+    "to": "nori",
+    "how": "stepmother of"
+   },
+   {
+    "from": "nori",
+    "to": "dilly",
+    "how": "sister of"
+   },
+   {
+    "from": "poppy",
+    "to": "nori",
+    "how": "friend of"
+   }
+  ],
+  "unlockAt": "s1e01",
+  "spoiler": ""
+ },
+ {
+  "id": "orcs-of-adar",
+  "name": "The Orcs of Adar",
+  "intro": "The leader of the Orcs and the followers who serve him in the Southlands.",
+  "gens": [
+   [
+    "adar"
+   ],
+   [
+    "vrath",
+    "glug",
+    "damrod",
+    "waldreg"
+   ]
+  ],
+  "links": [
+   {
+    "from": "vrath",
+    "to": "adar",
+    "how": "servant of"
+   },
+   {
+    "from": "glug",
+    "to": "adar",
+    "how": "servant of"
+   },
+   {
+    "from": "damrod",
+    "to": "adar",
+    "how": "servant of"
+   },
+   {
+    "from": "waldreg",
+    "to": "adar",
+    "how": "servant of"
+   }
+  ],
+  "unlockAt": "s1e03",
+  "spoiler": "Adar is an Elf twisted by the first Dark Lord Morgoth; he dies in Season 2."
+ },
+ {
+  "id": "saurons-followers",
+  "name": "Sauron's Followers",
+  "intro": "The dark servants of the great enemy Sauron.",
+  "gens": [
+   [
+    "morgoth"
+   ],
+   [
+    "sauron"
+   ],
+   [
+    "marnukh",
+    "khamul"
+   ]
+  ],
+  "links": [
+   {
+    "from": "sauron",
+    "to": "morgoth",
+    "how": "servant of"
+   },
+   {
+    "from": "marnukh",
+    "to": "sauron",
+    "how": "servant of"
+   },
+   {
+    "from": "khamul",
+    "to": "sauron",
+    "how": "servant of"
+   }
+  ],
+  "unlockAt": "s3e01",
+  "spoiler": "Sauron first appears as Halbrand; Khamûl becomes a Ringwraith and Marnûkh turns on his master."
+ },
+ {
+  "id": "stranger-and-tom",
+  "name": "The Stranger and Tom Bombadil",
+  "intro": "The mysterious man who fell from the sky and the strange forest dweller who guides him.",
+  "gens": [
+   [
+    "tom-bombadil",
+    "goldberry"
+   ],
+   [
+    "the-stranger",
+    "snaggleroot",
+    "winterbloom"
+   ]
+  ],
+  "links": [
+   {
+    "from": "tom-bombadil",
+    "to": "goldberry",
+    "how": "married to"
+   },
+   {
+    "from": "tom-bombadil",
+    "to": "the-stranger",
+    "how": "guide of"
+   },
+   {
+    "from": "snaggleroot",
+    "to": "winterbloom",
+    "how": "friend of"
+   }
+  ],
+  "unlockAt": "s2e04",
+  "spoiler": "The Stranger is the wizard Gandalf."
+ }
+]
