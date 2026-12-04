@@ -15,8 +15,8 @@ struct CharactersView: View {
                             Button { filter = p } label: { Chip(text: p, tint: filter == p ? Theme.violet : Theme.soft).overlay(Capsule().stroke(filter == p ? Theme.violet : .clear, lineWidth: 1.5)) }.buttonStyle(.plain)
                         } }
                     }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), spacing: 10)], spacing: 10) {
-                        ForEach(shown) { c in NavigationLink(value: Route.character(c.id)) { CharacterTile(c: c) }.buttonStyle(.plain).accessibilityIdentifier("char-\(c.id)") }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                        ForEach(shown) { c in NavigationLink(value: Route.character(c.id)) { PersonCard(c: c) }.buttonStyle(.plain).accessibilityIdentifier("char-\(c.id)") }
                     }
                 }.padding()
             }
@@ -32,13 +32,22 @@ struct CharacterDetail: View {
         if let c = model.character(id) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HStack(spacing: 16) {
-                        Portrait(name: c.name, people: c.people, size: 96)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(c.role).font(.title3).foregroundStyle(Theme.ink)
-                            FlowChips { Chip(text: c.people, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people)); if !c.group.isEmpty { Chip(text: c.group, tint: Theme.violet) } }
-                            if !c.actor.isEmpty { Label("Played by \(c.actor)", systemImage: "theatermasks").font(.subheadline).foregroundStyle(Theme.soft) }
-                        }
+                    HeroHeader(key: "chars/\(c.id)", image: Pics.character(c.id), title: c.name, subtitle: c.role, credit: Credits.forFile("chars/\(c.id).jpg"), height: 360, portrait: true)
+                    FlowChips {
+                        Chip(text: c.people, symbol: Theme.symbol(for: c.people), tint: Theme.tint(for: c.people))
+                        if !c.group.isEmpty { Chip(text: c.group, tint: Theme.violet) }
+                    }
+                    if !c.actor.isEmpty {
+                        HStack(spacing: 10) {
+                            if let a = Pics.character(c.id) {
+                                Image(uiImage: a).resizable().scaledToFill().frame(width: 44, height: 44).clipShape(Circle())
+                                    .overlay(Circle().strokeBorder(Theme.goldLight, lineWidth: 1))
+                            } else { Image(systemName: "theatermasks").foregroundStyle(Theme.gold).frame(width: 44) }
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text("Played by").font(.caption).foregroundStyle(Theme.soft)
+                                Text(c.actor).font(.system(.headline, design: .serif)).foregroundStyle(Theme.ink)
+                            }
+                        }.accessibilityElement(children: .combine)
                     }
                     if !c.aka.isEmpty { Text("Also called: " + c.aka.joined(separator: ", ")).font(.subheadline).foregroundStyle(Theme.soft) }
                     Text(c.who).font(.body).foregroundStyle(Theme.ink)
@@ -49,7 +58,7 @@ struct CharacterDetail: View {
                             ForEach(c.relations, id: \.self) { r in
                                 if let o = model.character(r.id) {
                                     NavigationLink(value: Route.character(o.id)) {
-                                        HStack(spacing: 8) { Portrait(name: o.name, people: o.people, size: 40)
+                                        HStack(spacing: 8) { Portrait(name: o.name, people: o.people, size: 44, id: o.id)
                                             VStack(alignment: .leading) { Text(o.name).font(.subheadline.weight(.semibold)); Text(r.how).font(.caption).foregroundStyle(Theme.soft) }
                                             Spacer(minLength: 0) }
                                             .padding(8).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
@@ -70,7 +79,35 @@ struct CharacterDetail: View {
                     }
                 }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
             }
-            .background(Theme.paper).navigationTitle(c.name).navigationBarTitleDisplayMode(.large)
+            .background(Theme.paper).navigationTitle(c.name).navigationBarTitleDisplayMode(.inline)
         }
+    }
+}
+
+/// A character as a tall picture card: the actor's photo (or the drawn badge), name and role over a dark fade.
+struct PersonCard: View {
+    let c: Character
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            if Pics.hasCharacter(c.id) {
+                PicView(key: "chars/\(c.id)", fallback: Pics.character(c.id), alignment: .top)
+            } else {
+                ZStack { LinearGradient(colors: [Theme.tint(for: c.people).opacity(0.55), Theme.night], startPoint: .top, endPoint: .bottom)
+                    Portrait(name: c.name, people: c.people, size: 84).offset(y: -24) }
+            }
+            LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .center, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(c.name).font(.system(.headline, design: .serif)).foregroundStyle(.white).lineLimit(2)
+                Text(c.role).font(.caption).foregroundStyle(.white.opacity(0.75)).lineLimit(2)
+            }.padding(10)
+        }
+        .frame(height: 210).frame(maxWidth: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.tint(for: c.people).opacity(0.8), lineWidth: 1.2))
+        .overlay(alignment: .topTrailing) {
+            Image(systemName: Theme.symbol(for: c.people)).font(.caption.weight(.bold)).foregroundStyle(.white)
+                .frame(width: 26, height: 26).background(Theme.tint(for: c.people), in: Circle()).padding(8)
+        }
+        .shadow(color: .black.opacity(0.25), radius: 5, y: 3)
     }
 }

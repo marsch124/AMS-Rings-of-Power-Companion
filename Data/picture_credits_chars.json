@@ -1,0 +1,282 @@
+[
+ {
+  "id": "galadriel",
+  "file": "chars/galadriel.jpg",
+  "subject": "Photo of Morfydd Clark",
+  "author": "O Bolseiro (The Baggins)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Morfydd_Clark_LotR-RoP_Premiere_2022.jpg"
+ },
+ {
+  "id": "elrond",
+  "file": "chars/elrond.jpg",
+  "subject": "Photo of Robert Aramayo",
+  "author": "Danielle G. Campbell",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Aramayo_at_TIFF_2025_(cropped).jpg"
+ },
+ {
+  "id": "gil-galad",
+  "file": "chars/gil-galad.jpg",
+  "subject": "Photo of Benjamin Walker",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Walker_at_San_Diego_Comic_Con_2026-1.jpg"
+ },
+ {
+  "id": "celebrimbor",
+  "file": "chars/celebrimbor.jpg",
+  "subject": "Photo of Charles Edwards",
+  "author": "O Bolseiro (The Baggins)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Edwards_at_World_Premiere_London,_The_Rings_of_Power_2022.jpg"
+ },
+ {
+  "id": "cirdan",
+  "file": "chars/cirdan.jpg",
+  "subject": "Photo of Ben Daniels",
+  "author": "Luigi Novi",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:10.8.17BenDanielsByLuigiNovi1_2017_(cropped-J1).jpg"
+ },
+ {
+  "id": "celeborn",
+  "file": "chars/celeborn.jpg",
+  "subject": "Photo of Jamie Campbell Bower",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jamie_Campbell_Bower_at_San_Diego_Comic_Con_2026-1.jpg"
+ },
+ {
+  "id": "arondir",
+  "file": "chars/arondir.jpg",
+  "subject": "Photo of Ismael Cruz Córdova",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ismael_Cruz_C%C3%B3rdova_at_San_Diego_Comic_Con_2026.jpg"
+ },
+ {
+  "id": "elendil",
+  "file": "chars/elendil.jpg",
+  "subject": "Photo of Lloyd Owen",
+  "author": "O Bolseiro (The Baggins)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lloyd_Owen_LotR-TRoP_Premiere_2022.jpg"
+ },
+ {
+  "id": "miriel",
+  "file": "chars/miriel.jpg",
+  "subject": "Photo of Cynthia Addai-Robinson",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Addai-Robinson_at_53rd_Saturn_Awards_2026.jpg"
+ },
+ {
+  "id": "isildur",
+  "file": "chars/isildur.jpg",
+  "subject": "Photo of Maxim Baldry",
+  "author": "Raboe001",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stuttgart_2022_-Comic_Con_Germany_-_Maxim_Baldry-_by-RaBoe_219.jpg"
+ },
+ {
+  "id": "earien",
+  "file": "chars/earien.jpg",
+  "subject": "Photo of Ema Horvath",
+  "author": "Margaret Gardiner",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ema_Horvath_in_2022.png"
+ },
+ {
+  "id": "elros",
+  "file": "chars/elros.jpg",
+  "subject": "Photo of Robert Aramayo",
+  "author": "Danielle G. Campbell",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Aramayo_at_TIFF_2025_(cropped).jpg"
+ },
+ {
+  "id": "kemen",
+  "file": "chars/kemen.jpg",
+  "subject": "Photo of Leon Wadham",
+  "author": "The Cafe (Archive)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leon_Wadham_on_The_Cafe.jpg"
+ },
+ {
+  "id": "valandil",
+  "file": "chars/valandil.jpg",
+  "subject": "Photo of Alex Tarrant",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alex_Tarrant_-_DMV.jpg"
+ },
+ {
+  "id": "sail-master",
+  "file": "chars/sail-master.jpg",
+  "subject": "Photo of Antonio Te Maioha",
+  "author": "Colleen Tunnifliffe",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Antonio_Te_Maicha.jpg"
+ },
+ {
+  "id": "belzagar",
+  "file": "chars/belzagar.jpg",
+  "subject": "Photo of Will Keen",
+  "author": "Harald Krichel",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Will_Keen-7740.jpg"
+ },
+ {
+  "id": "durin-iv",
+  "file": "chars/durin-iv.jpg",
+  "subject": "Photo of Owain Arthur",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Owain_Arthur_at_San_Diego_Comic_Con_2026.jpg"
+ },
+ {
+  "id": "durin-iii",
+  "file": "chars/durin-iii.jpg",
+  "subject": "Photo of Peter Mullan",
+  "author": "Andymiah",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PeterMullan.JPG"
+ },
+ {
+  "id": "disa",
+  "file": "chars/disa.jpg",
+  "subject": "Photo of Sophia Nomvete",
+  "author": "O Bolseiro (The Baggins)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sophia_Nomvete_at_World_Premiere_London,_The_Rings_of_Power_2022.jpg"
+ },
+ {
+  "id": "narvi",
+  "file": "chars/narvi.jpg",
+  "subject": "Photo of Kevin Eldon",
+  "author": "Christopher William Adach from London, UK",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kevin_Eldon_2013.jpg"
+ },
+ {
+  "id": "thrain",
+  "file": "chars/thrain.jpg",
+  "subject": "Photo of Eddie Marsan",
+  "author": "Sassy",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eddie_Marsan_in_2013.jpg"
+ },
+ {
+  "id": "bronwyn",
+  "file": "chars/bronwyn.jpg",
+  "subject": "Photo of Nazanin Boniadi",
+  "author": "BB Entertainment",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nazanin_Boniadi_LotR-TRoP_Asia_2022.jpg"
+ },
+ {
+  "id": "halbrand",
+  "file": "chars/halbrand.jpg",
+  "subject": "Photo of Charlie Vickers",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charlie_Vickers_at_San_Diego_Comic_Con_2026-1.jpg"
+ },
+ {
+  "id": "sadoc-burrows",
+  "file": "chars/sadoc-burrows.jpg",
+  "subject": "Photo of Lenny Henry",
+  "author": "Dudley Council",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sir_Lenny_Henry_signing_books_(2)_-_Copy.jpg"
+ },
+ {
+  "id": "marigold",
+  "file": "chars/marigold.jpg",
+  "subject": "Photo of Sara Zwangobani",
+  "author": "Margaret Gardiner",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sara_Zwangobani_2022.png"
+ },
+ {
+  "id": "nori",
+  "file": "chars/nori.jpg",
+  "subject": "Photo of Markella Kavenagh",
+  "author": "O Bolseiro (The Baggins)",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Markella_Kavenagh_at_World_Premiere_London,_The_Rings_of_Power_2022.jpg"
+ },
+ {
+  "id": "poppy",
+  "file": "chars/poppy.jpg",
+  "subject": "Photo of Megan Richards",
+  "author": "BB Entertainment",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Megan_Richards_LotR-TRoP_Asia_2022.jpg"
+ },
+ {
+  "id": "gundabale",
+  "file": "chars/gundabale.jpg",
+  "subject": "Photo of Tanya Moodie",
+  "author": "Raph_PH",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:EmpireOfLightBFI121022_(22_of_33)_(52448304293)_(cropped)_(cropped).jpg"
+ },
+ {
+  "id": "adar",
+  "file": "chars/adar.jpg",
+  "subject": "Photo of Joseph Mawle",
+  "author": "Dublin International Film Festival",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph_Mawle_in_Shell_2012.jpg"
+ },
+ {
+  "id": "vrath",
+  "file": "chars/vrath.jpg",
+  "subject": "Photo of Jed Brophy",
+  "author": "Malachi108",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:JedBrophy.jpg"
+ },
+ {
+  "id": "sauron",
+  "file": "chars/sauron.jpg",
+  "subject": "Photo of Charlie Vickers",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charlie_Vickers_at_San_Diego_Comic_Con_2026-1.jpg"
+ },
+ {
+  "id": "the-stranger",
+  "file": "chars/the-stranger.jpg",
+  "subject": "Photo of Daniel Weyman",
+  "author": "Kevin Paul",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Daniel_Weyman_at_San_Diego_Comic_Con_2026-2.jpg"
+ },
+ {
+  "id": "the-dark-wizard",
+  "file": "chars/the-dark-wizard.jpg",
+  "subject": "Photo of Ciarán Hinds",
+  "author": "WelcomeScreenUK",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ciar%C3%A1n_Hinds_in_2022.jpg"
+ },
+ {
+  "id": "tom-bombadil",
+  "file": "chars/tom-bombadil.jpg",
+  "subject": "Photo of Rory Kinnear",
+  "author": "Sonnenuntergang",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rory_Kinnear_2012_(cropped).jpg"
+ },
+ {
+  "id": "goldberry",
+  "file": "chars/goldberry.jpg",
+  "subject": "Photo of Raya Yarbrough",
+  "author": "Gage Skidmore",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raya_Yarbrough_by_Gage_Skidmore.jpg"
+ }
+]

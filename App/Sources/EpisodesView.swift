@@ -5,36 +5,60 @@ struct EpisodesView: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         NavigationStack {
-            List {
-                Section { BookmarkCard() }
-                ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
-                    Section {
-                        ForEach(model.allEpisodes.filter { $0.season == s }) { e in
-                            if !model.isVisible(episode: e.id) {
-                                HStack(spacing: 12) {
-                                    Text("\(e.number)").font(.title2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.soft).frame(width: 34)
-                                    Text("Hidden until you get here").foregroundStyle(Theme.soft)
-                                    Spacer(); Image(systemName: "lock.fill").foregroundStyle(Theme.soft)
-                                }.padding(.vertical, 4).accessibilityIdentifier("locked-\(e.id)")
-                            } else {
-                            NavigationLink(value: Route.episode(e.id)) {
-                                HStack(spacing: 12) {
-                                    Text("\(e.number)").font(.title2.weight(.bold).monospacedDigit()).foregroundStyle(Theme.gold).frame(width: 34)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(e.title).font(.headline).foregroundStyle(Theme.ink)
-                                        Text(e.airDate).font(.footnote).foregroundStyle(Theme.soft)
-                                    }
-                                    Spacer()
-                                    Label("\(e.characters.filter { model.character($0) != nil }.count)", systemImage: "person.2").font(.footnote).foregroundStyle(Theme.violet)
-                                }.padding(.vertical, 4)
-                            }.accessibilityIdentifier("episode-\(e.id)")
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 18) {
+                    BookmarkCard()
+                    ForEach(Array(Set(model.allEpisodes.map(\.season))).sorted(), id: \.self) { s in
+                        HeroHeader(key: "places/\(Pics.seasonPlace(s))", image: Pics.place(Pics.seasonPlace(s)), title: "Season \(s)", subtitle: "\(model.allEpisodes.filter { $0.season == s }.count) episodes", height: 170)
+                            .accessibilityIdentifier("season-\(s)")
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 12)], spacing: 12) {
+                            ForEach(model.allEpisodes.filter { $0.season == s }) { e in
+                                if !model.isVisible(episode: e.id) {
+                                    HStack(spacing: 12) {
+                                        Text("\(e.number)").font(.system(.title, design: .serif).weight(.bold)).foregroundStyle(Theme.soft).frame(width: 40)
+                                        Text("Hidden until you get here").foregroundStyle(Theme.soft)
+                                        Spacer(); Image(systemName: "lock.fill").foregroundStyle(Theme.soft)
+                                    }.padding(14).frame(maxWidth: .infinity, minHeight: 84).background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
+                                    .accessibilityIdentifier("locked-\(e.id)")
+                                } else {
+                                    NavigationLink(value: Route.episode(e.id)) { EpisodeCard(e: e) }.buttonStyle(.plain).accessibilityIdentifier("episode-\(e.id)")
+                                }
                             }
                         }
-                    } header: { Text("Season \(s)").font(.title3.weight(.bold)).foregroundStyle(Theme.gold).textCase(nil) }
-                }
+                    }
+                }.padding()
             }
+            .background(Theme.paper)
             .navigationTitle("Episodes").ropDestinations()
         }
+    }
+}
+
+/// An episode as a picture card: the painting of its main place, the number and title over it.
+struct EpisodeCard: View {
+    @EnvironmentObject var model: AppModel
+    let e: Episode
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            let pid = Pics.episodePlace(e)
+            Theme.night
+            PicView(key: "places/\(pid)", fallback: Pics.place(pid))
+            LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
+            HStack(alignment: .bottom, spacing: 10) {
+                Text("\(e.number)").font(.system(size: 40, weight: .bold, design: .serif)).foregroundStyle(Theme.goldLight)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(e.title).font(.system(.headline, design: .serif)).foregroundStyle(.white).lineLimit(2)
+                    Text(e.airDate).font(.caption).foregroundStyle(.white.opacity(0.7))
+                }
+                Spacer()
+                Label("\(e.characters.filter { model.character($0) != nil }.count)", systemImage: "person.2.fill").font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 8).padding(.vertical, 4).background(.black.opacity(0.4), in: Capsule())
+            }.padding(12)
+        }
+        .frame(height: 150).frame(maxWidth: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.goldLight.opacity(0.35), lineWidth: 0.8))
+        .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
     }
 }
 
@@ -45,7 +69,7 @@ struct EpisodeDetail: View {
         if let e = model.episode(id) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Season \(e.season) · Episode \(e.number) · \(e.airDate)").font(.subheadline).foregroundStyle(Theme.soft)
+                    HeroHeader(key: "places/\(Pics.episodePlace(e))", image: Pics.place(Pics.episodePlace(e)), title: e.title, subtitle: "Season \(e.season) · Episode \(e.number) · \(e.airDate)", height: 260)
                     Text(e.summary).font(.body).foregroundStyle(Theme.ink)
                     EpisodeNotes(episodeID: e.id)
                     if !e.keyMoments.isEmpty {
@@ -64,7 +88,7 @@ struct EpisodeDetail: View {
                     } }
                 }.padding().frame(maxWidth: 820, alignment: .leading).frame(maxWidth: .infinity)
             }
-            .background(Theme.paper).navigationTitle(e.title).navigationBarTitleDisplayMode(.large)
+            .background(Theme.paper).navigationTitle(e.title).navigationBarTitleDisplayMode(.inline)
         }
     }
 }
@@ -79,7 +103,7 @@ struct CharacterTile: View {
     let c: Character
     var body: some View {
         HStack(spacing: 8) {
-            Portrait(name: c.name, people: c.people, size: 44)
+            Portrait(name: c.name, people: c.people, size: 56, id: c.id)
             VStack(alignment: .leading, spacing: 1) {
                 Text(c.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 Text(c.role).font(.caption).foregroundStyle(Theme.soft).lineLimit(2)

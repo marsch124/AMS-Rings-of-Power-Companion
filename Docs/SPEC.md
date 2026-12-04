@@ -40,6 +40,12 @@ Sidebar: Search · Episodes · Who's who · Map · My notes; gear (Settings) at 
 - Predictions (predictions.json, 31): askAt, revealAfter, setup, question, hints, answer. Guess saved with key `guess.<id>`, rating 0 missed / 1 close / 2 nailed it.
 - Titles: serif navigation bar via UINavigationBarAppearance. No stills or photos from the series are used (copyright); characters stay drawn badges.
 
+## 0.5 pictures and map
+- Map: `tools/make_map.py` paints Data/Pictures/map.jpg (3000×2100, original artwork, app coordinates 1000×700). In the app it fills the height (cover), drags and zooms 1–5×, and Region/Realm pins show from 1.6× zoom, when a kind filter is on, or when selected.
+- Series pictures: `tools/wiki_images.py` stores only links (Data/wiki_images.json, keys chars/<id>, places/<id>) to the infobox pictures of the-rings-of-power.fandom.com. WikiPics downloads each once into Caches/wiki and keeps it; the app prefetches all at start. Priority: series picture → actor photo / painting → drawn badge or symbol. Actor photo also shows small under "Played by".
+- Pictures: Data/Pictures is a folder resource (chars/<id>.jpg, places/<id>.jpg). Character photos are free (CC/PD) photos of the actors from Wikimedia Commons; place pictures are public-domain paintings matched to the mood. Credits are in picture_credits_chars.json and picture_credits_places.json, shown in Settings › Picture credits. No stills or promo images from the series.
+- Look: HeroHeader (picture, dark fade, serif title, credit), EpisodeCard (place painting with the number and title), PersonCard (photo card with a people badge), season banners (S1 Númenor, S2 Eregion, S3 Mordor).
+
 ## Colours (one meaning each)
 Gold episodes · violet characters · green places/map · blue search · rose my notes and the stop mark · red-brown spoiler · orange quiz · indigo predictions.
 

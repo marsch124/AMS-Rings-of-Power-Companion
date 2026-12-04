@@ -29,7 +29,7 @@ struct SearchView: View {
                 } else {
                     List(hits) { h in
                         switch h {
-                        case .character(let c): NavigationLink(value: Route.character(c.id)) { HStack(spacing: 10) { Portrait(name: c.name, people: c.people, size: 42); VStack(alignment: .leading) { Text(c.name).font(.headline); Text(c.role).font(.footnote).foregroundStyle(Theme.soft) } } }
+                        case .character(let c): NavigationLink(value: Route.character(c.id)) { HStack(spacing: 10) { Portrait(name: c.name, people: c.people, size: 46, id: c.id); VStack(alignment: .leading) { Text(c.name).font(.headline); Text(c.role).font(.footnote).foregroundStyle(Theme.soft) } } }
                         case .place(let p): NavigationLink(value: Route.place(p.id)) { HStack(spacing: 10) { Image(systemName: Theme.symbol(forKind: p.kind)).foregroundStyle(Theme.tint(forKind: p.kind)).frame(width: 42); VStack(alignment: .leading) { Text(p.name).font(.headline); Text(p.kind).font(.footnote).foregroundStyle(Theme.soft) } } }
                         case .episode(let e): NavigationLink(value: Route.episode(e.id)) { HStack(spacing: 10) { Image(systemName: "tv").foregroundStyle(Theme.gold).frame(width: 42); VStack(alignment: .leading) { Text(e.title).font(.headline); Text("Season \(e.season) · Episode \(e.number)").font(.footnote).foregroundStyle(Theme.soft) } } }
                         }

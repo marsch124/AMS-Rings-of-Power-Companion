@@ -10,8 +10,8 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.4"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "0.5"
+    CURRENT_PROJECT_VERSION: "5"
 packages:
   RopCore:
     path: Core
@@ -23,6 +23,11 @@ targets:
       - path: App/Sources
       - path: App/Resources/Assets.xcassets
       - path: Data
+        buildPhase: resources
+        excludes:
+          - "Pictures/**"
+      - path: Data/Pictures
+        type: folder
         buildPhase: resources
     dependencies:
       - package: RopCore

@@ -20,7 +20,7 @@ struct RopApp: App {
     }
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(model).tint(Theme.gold)
+            RootView().environmentObject(model).tint(Theme.gold).task { await WikiPics.prefetchAll() }.onAppear { Pics.pickEpisodePlaces(model.lib.episodes) }
         }
     }
 }
@@ -155,6 +155,18 @@ struct RootView: View {
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
             List(selection: $area) {
+                Section {
+                    ZStack(alignment: .bottomLeading) {
+                        Color.clear.overlay(Group { if let m = Pics.map { Image(uiImage: m).resizable().scaledToFill() } }).clipped()
+                        LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text("THE RINGS OF POWER").font(.system(size: 17, weight: .bold, design: .serif)).kerning(2).foregroundStyle(Theme.goldLight)
+                            Text("A companion for the Second Age").font(.system(.caption, design: .serif)).italic().foregroundStyle(.white.opacity(0.85))
+                        }.padding(12)
+                    }
+                    .frame(height: 120).clipShape(RoundedRectangle(cornerRadius: 14))
+                    .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)).listRowBackground(Color.clear)
+                }
                 ForEach(Area.groups, id: \.0) { g in
                     Section(g.0) {
                         ForEach(g.1) { a in

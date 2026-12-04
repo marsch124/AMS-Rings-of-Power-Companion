@@ -24,6 +24,7 @@ struct SettingsView: View {
                 Section("About") {
                     NavigationLink { HowItWorksView() } label: { Label("How it works", systemImage: "questionmark.circle") }
                     NavigationLink { WhatsNewView() } label: { Label("What's new", systemImage: "sparkles") }
+                    NavigationLink { CreditsView() } label: { Label("Picture credits", systemImage: "photo.on.rectangle") }
                     LabeledContent("Version", value: AppModel.version)
                 }
                 Section { Text("Unofficial fan companion. Based on the public Tolkien lore and the series; it is not made by or connected to Amazon, Prime Video or the Tolkien Estate.").font(.footnote).foregroundStyle(Theme.soft) }

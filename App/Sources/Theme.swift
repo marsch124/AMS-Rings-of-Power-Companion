@@ -20,8 +20,10 @@ enum Theme {
     static let indigo = Color(light: 0x4F5BB3, dark: 0xA3ABEB)    // Predictions
     static let rose = Color(light: 0xA2466F, dark: 0xE59AB9)      // My notes
     static let rust = Color(light: 0xA8523A, dark: 0xE09479)      // spoiler reveal
-    static let paper = Color(light: 0xFAF6EC, dark: 0x1B1A22)
-    static let card = Color(light: 0xF0E8D6, dark: 0x27262F)
+    static let paper = Color(light: 0xF6EEDC, dark: 0x0F0D13)
+    static let card = Color(light: 0xEDE2C8, dark: 0x1D1A22)
+    static let night = Color(light: 0x2A2230, dark: 0x0B0A0F)
+    static let goldLight = Color(light: 0xD9B25C, dark: 0xE8C878)
     static let ink = Color(light: 0x2F2A22, dark: 0xF1ECE0)
     static let soft = Color(light: 0x7A6F5C, dark: 0xB1A994)
 
@@ -85,13 +87,21 @@ struct MainButtonStyle: ButtonStyle {
 
 /// A drawn badge instead of a photo: the colour and mark say which people the character belongs to; the letters are the name.
 struct Portrait: View {
-    let name: String; let people: String; var size: CGFloat = 46
+    let name: String; let people: String; var size: CGFloat = 46; var id: String = ""
     var initials: String {
         let w = name.split(separator: " ").filter { $0.first?.isLetter == true }
         return String((w.first?.first.map(String.init) ?? "") + (w.count > 1 ? String(w.last!.first!) : ""))
     }
     var body: some View {
         let t = Theme.tint(for: people)
+        if !id.isEmpty, Pics.hasCharacter(id) {
+            PicView(key: "chars/\(id)", fallback: Pics.character(id), alignment: .top).frame(width: size, height: size).clipShape(Circle())
+                .overlay(Circle().strokeBorder(Theme.goldLight, lineWidth: max(1.5, size / 30)))
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: Theme.symbol(for: people)).font(.system(size: size * 0.16, weight: .bold)).foregroundStyle(.white)
+                        .frame(width: size * 0.3, height: size * 0.3).background(t, in: Circle()).overlay(Circle().stroke(.white, lineWidth: 1))
+                }
+        } else {
         ZStack {
             Circle().fill(t.opacity(0.18))
             Circle().strokeBorder(t, lineWidth: 2)
@@ -100,6 +110,7 @@ struct Portrait: View {
                 Text(initials).font(.system(size: size * 0.34, weight: .semibold, design: .serif)).foregroundStyle(Theme.ink)
             }
         }.frame(width: size, height: size)
+        }
     }
 }
 

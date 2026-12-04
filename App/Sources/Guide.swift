@@ -18,6 +18,8 @@ enum Guide {
             "The buttons at the top show one people only.",
             "A card shows who they are, who they are connected to, and where you saw them."]),
         GuideSection(id: "map", title: "Map", symbol: "map", tint: Theme.forest, lines: [
+            "A painted map of the whole Second Age; drag it and pinch to zoom.",
+            "Realm and region pins appear when you zoom in.",
             "A drawn map of Middle-earth in the Second Age; pinch or use + and − to zoom, drag to move.",
             "Tap a pin to read about the place; tap the card to open it.",
             "A place page lists what happened there: the episode, the scene, who was involved and what it led to.",
@@ -54,9 +56,22 @@ enum Guide {
             "A round badge with letters = a character; its colour shows the people they belong to.",
             "A round pin with a symbol on the map = a place; the symbol shows the kind (city, sea, mountains, forest, island, realm).",
             "Rose = my notes and the stop mark; a bookmark means \"I stopped at\".",
-            "The little number with two people = how many characters are in that episode."])
+            "The little number with two people = how many characters are in that episode.",
+            "A photo has a small coloured badge: the people the character belongs to (leaf Elf, hammer Dwarf, crown Men, walker Harfoot).",
+            "Place pictures are old paintings chosen for the mood; they are not pictures from the series."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.5", date: "4 Dec 2026", items: [
+            "New: a painted map of the whole Second Age, from Valinor and Númenor in the west to Rhûn in the east and Harad in the south. It fills the screen, and you can drag and zoom it.",
+            "New: every character shows their picture from the series, as they look on screen. The pictures come from the Rings of Power fan wiki and are kept on your iPad after the first time, so they also show without internet.",
+            "New: a character's page also shows a small photo of the actor under \u{201C}Played by\u{201D} (free photos from Wikimedia Commons).",
+            "New: places show a picture from the series where the wiki has one; otherwise a classic painting chosen to match the mood, such as fiery skies for Mordor or stormy seas for the Great Sea.",
+            "New: Episodes is now a wall of picture cards, with a large banner for each season.",
+            "New: character, place and episode pages open with a large picture and the name over it.",
+            "New: the sidebar starts with a banner taken from the map.",
+            "New: Settings › Picture credits lists who made each picture and its licence.",
+            "Changed: on the map, realms and regions are written on the map itself; their pins appear when you zoom in.",
+            "Changed: night colours are darker and warmer."]),
         WhatsNewEntry(id: "0.4", date: "4 Dec 2026", items: [
             "New: On screen now — who is in the episode you are up to, most-seen first, with arrows to the episode before.",
             "New: Who was that? — a search that only finds people you have already met.",
