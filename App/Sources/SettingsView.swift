@@ -51,7 +51,13 @@ struct HowItWorksView: View {
         return UIImage(contentsOfFile: url.path)
     }
     var body: some View {
-        List(Guide.howItWorks) { s in
+        List {
+            // 0.10.1: the first line opens the course (a practice screen in the browser).
+            Link("Course: learn it with a practice screen", destination: URL(string: "https://claude.ai/artifact/EX8KJyxmMnaRkJGRYUcYYb")!)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.gold)
+                .accessibilityIdentifier("guide-course")
+            ForEach(Guide.howItWorks) { s in
             Section {
                 if !s.points.isEmpty, let img = picture(s) {
                     Button { big = s } label: { GuidePicture(image: img, points: s.points) }
@@ -66,6 +72,7 @@ struct HowItWorksView: View {
                     }
                 }
             } header: { Label(s.title, systemImage: s.symbol).foregroundStyle(s.tint).font(.headline).textCase(nil) }
+            }
         }
         .navigationTitle("How it works")
         .fullScreenCover(item: $big) { s in

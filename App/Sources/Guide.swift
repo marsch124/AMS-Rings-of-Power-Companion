@@ -97,6 +97,10 @@ enum Guide {
             "The speech-bubble button Wait, who? = look up the last person or place you opened."])
     ]
     static let whatsNew: [WhatsNewEntry] = [
+        WhatsNewEntry(id: "0.10.1", date: "8 Dec 2026", items: [
+            "New: How it works starts with a line, \u{201C}Course: learn it with a practice screen\u{201D}, that opens this app\u{2019}s course in the browser. Before: the guide began with Search. Now: tap the first line and a practice screen opens where you try every part without touching your own notes or stop mark.",
+            "Nothing else changes. Your notes and stop mark are untouched.",
+        ]),
         WhatsNewEntry(id: "0.10", date: "4 Dec 2026", items: [
             "New: names inside the texts are links. Tap Finrod, Sauron, Galadriel, Eregion or any other character or place to open its card; Back brings you to where you were.",
             "Where: episode recaps and Things to notice, character and place texts, the spoiler texts, What happened here (the scene and what it led to), family introductions and How they are connected, and Predictions (setup, question, hints and answer).",

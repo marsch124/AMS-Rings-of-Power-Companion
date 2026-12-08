@@ -104,3 +104,6 @@ Gold episodes · violet characters · green places/map · blue search and tappab
 
 ## Build / tests
 `xcodegen generate`; `swift test --package-path Core` (data links, search, clock + notes, name links). Bundle id com.schabbauer.AMSRingsOfPowerCompanion.
+
+## 0.10.1 course line
+- Settings > How it works: the first line, "Course: learn it with a practice screen" (`guide-course`), opens https://claude.ai/artifact/EX8KJyxmMnaRkJGRYUcYYb in the browser. Guide: What's new 0.10.1.
